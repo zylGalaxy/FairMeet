@@ -36,7 +36,7 @@ progress update. Do not mark an item `done` without its acceptance check.
      weather responses.
    - Acceptance: met by `tests/test_ranker.py`; the ranker consumes normalized
      fixture data and imports no network client.
-2. **Amap adapters** (`in progress`)
+2. **Amap adapters** (`planned`)
    - Read the API key only from an environment variable.
    - Implement geocoding, public-transit route planning, weather, and POI
      normalization with timestamps and source metadata.
