@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shanghai Meal Planner"
+  short_description: "Plan fair Shanghai group meals with transit and weather"
+  default_prompt: "Use $shanghai-meal-planner to choose a fair Shanghai dining area for this group chat."

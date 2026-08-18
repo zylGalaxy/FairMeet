@@ -1,0 +1,50 @@
+{
+  "request": {
+    "participants": [
+      {"name": "alice", "origin": "Hongqiao", "max_travel_minutes": 70},
+      {"name": "bob", "origin": "Pudong", "max_travel_minutes": 70},
+      {"name": "carol", "origin": "Yangpu", "max_travel_minutes": 70},
+      {"name": "dave", "origin": "Xuhui", "max_travel_minutes": 70}
+    ],
+    "meeting_at": "2026-08-22T18:30:00+08:00",
+    "budget_per_person": 120,
+    "weather": {
+      "condition": "rain",
+      "temperature_c": 30,
+      "precipitation_probability": 0.8
+    },
+    "preferred_cuisines": ["chinese", "hotpot", "japanese"],
+    "excluded_cuisines": [],
+    "max_outdoor_walk_meters": 700
+  },
+  "candidates": [
+    {
+      "area": "People's Square",
+      "routes": {
+        "alice": {"travel_minutes": 38, "transfers": 1, "outdoor_walk_meters": 120},
+        "bob": {"travel_minutes": 35, "transfers": 1, "outdoor_walk_meters": 130},
+        "carol": {"travel_minutes": 32, "transfers": 0, "outdoor_walk_meters": 100},
+        "dave": {"travel_minutes": 29, "transfers": 0, "outdoor_walk_meters": 90}
+      }
+    },
+    {
+      "area": "Zhongshan Park",
+      "routes": {
+        "alice": {"travel_minutes": 31, "transfers": 0, "outdoor_walk_meters": 80},
+        "bob": {"travel_minutes": 52, "transfers": 1, "outdoor_walk_meters": 110},
+        "carol": {"travel_minutes": 48, "transfers": 1, "outdoor_walk_meters": 100},
+        "dave": {"travel_minutes": 24, "transfers": 0, "outdoor_walk_meters": 70}
+      }
+    },
+    {
+      "area": "Xintiandi",
+      "routes": {
+        "alice": {"travel_minutes": 44, "transfers": 1, "outdoor_walk_meters": 190},
+        "bob": {"travel_minutes": 37, "transfers": 1, "outdoor_walk_meters": 180},
+        "carol": {"travel_minutes": 39, "transfers": 1, "outdoor_walk_meters": 170},
+        "dave": {"travel_minutes": 28, "transfers": 0, "outdoor_walk_meters": 160}
+      }
+    }
+  ]
+}
+
