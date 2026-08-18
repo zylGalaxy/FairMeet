@@ -3,9 +3,10 @@ from __future__ import annotations
 import unittest
 from datetime import datetime
 
-from fairmeet.catalog import get_area
+from fairmeet.catalog import PLANNING_CENTERS, get_area
 from fairmeet.models import AreaCandidate, Participant, PlanningRequest, RouteEstimate, Weather
 from fairmeet.ranker import rank_areas
+from fairmeet.fixtures import FIXTURE_TIME, FixtureTransit, FixtureWeather, sample_providers
 
 
 PARTICIPANTS = tuple(
@@ -23,6 +24,15 @@ def candidate(area: str, values: tuple[tuple[int, int, int], ...]) -> AreaCandid
 
 
 class RankAreasTests(unittest.TestCase):
+    def test_planning_registry_has_all_29_municipal_centers(self) -> None:
+        self.assertEqual(len(PLANNING_CENTERS), 29)
+        self.assertEqual(
+            sum(area.planning_phase == "long_term" for area in PLANNING_CENTERS),
+            10,
+        )
+        self.assertEqual(get_area("Lingang New Area").name, "临港新片区")
+        self.assertEqual(get_area("Lujiazui").name, "小陆家嘴-张杨路")
+
     def request(self, weather: Weather | None = None, budget: int = 120) -> PlanningRequest:
         return PlanningRequest(
             participants=PARTICIPANTS,
@@ -38,7 +48,7 @@ class RankAreasTests(unittest.TestCase):
 
         result = rank_areas((uneven, balanced), self.request())
 
-        self.assertEqual([item.area for item in result.ranked], ["People's Square", "Zhongshan Park"])
+        self.assertEqual([item.area for item in result.ranked], ["People's Square", "中山公园"])
 
     def test_adverse_weather_rejects_excessive_outdoor_walk(self) -> None:
         exposed = candidate("Xintiandi", ((30, 0, 160), (30, 0, 160), (30, 0, 160)))
@@ -67,7 +77,39 @@ class RankAreasTests(unittest.TestCase):
 
         self.assertEqual(result.rejected[0].reasons, ("missing route for c",))
 
+    def test_ranker_can_consume_fixture_transit_without_network(self) -> None:
+        _, transit, _, _ = sample_providers()
+        response = transit.route_matrix(
+            tuple(participant.origin for participant in PARTICIPANTS),
+            ("People's Square",),
+        )
+        self.assertTrue(response.usable)
+        routes = {
+            participant.name: response.data[(participant.origin, "People's Square")]
+            for participant in PARTICIPANTS
+        }
+        result = rank_areas((AreaCandidate(get_area("People's Square"), routes),), self.request())
+        self.assertEqual(len(result.ranked), 1)
+
+    def test_provider_failure_states_are_explicit(self) -> None:
+        _, transit, _, poi = sample_providers()
+        timeout = type(poi)(poi.records, "timeout").search("People's Square")
+        self.assertEqual(timeout.status, "timeout")
+        self.assertFalse(timeout.usable)
+
+        unavailable = FixtureTransit(transit.matrix, "unavailable").route_matrix(
+            ("west",), ("People's Square",)
+        )
+        self.assertEqual(unavailable.status, "unavailable")
+        self.assertFalse(unavailable.usable)
+
+        stale = FixtureWeather(Weather("clear", 27, 0.1), "stale").forecast(
+            location=sample_providers()[0].records["west"], at=FIXTURE_TIME
+        )
+        self.assertEqual(stale.status, "stale")
+        self.assertFalse(stale.usable)
+        self.assertIsNotNone(stale.data)
+
 
 if __name__ == "__main__":
     unittest.main()
-

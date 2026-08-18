@@ -14,27 +14,29 @@ clarification, negotiation, and explanation.
   `d19063a`.
 - Environment: `.venv` is managed by `uv`; Python 3.12.11; `uv.lock` is checked
   in.
-- Completed: offline domain models, 12-area seed catalog, hard-constraint
+- Completed: offline domain models, a 29-center municipal registry from the
+  official 2022-2035 plan, four explicitly labeled meal hubs, hard-constraint
   filtering, explainable area ranking, JSON CLI, demo request, local Codex
-  Skill, and four unit tests.
+  Skill, and five unit tests.
 - Not started: live map/weather adapters, restaurant-stage search, QQ adapter,
   and model/reasoning-effort evaluation.
-- Current focus: make the area-selection core ready for provider adapters
-  without allowing live facts to leak into seed data or prompts.
+- Current focus: keep the area-selection core ready for provider adapters
+  without allowing live facts to leak into planning metadata, seed metrics, or
+  prompts. Provider contracts and deterministic fixtures are now in place.
 
 ## Roadmap
 
 Track each item as `planned`, `in progress`, `blocked`, or `done` in the next
 progress update. Do not mark an item `done` without its acceptance check.
 
-1. **Provider contracts and fixtures** (`planned`)
+1. **Provider contracts and fixtures** (`done`)
    - Define typed contracts for geocoding, transit matrix, weather, and POI
      providers.
    - Add recorded fixtures for success, timeout, unavailable route, and stale
      weather responses.
-   - Acceptance: the ranker runs entirely against fixtures and never imports a
-     network client.
-2. **Amap adapters** (`planned`)
+   - Acceptance: met by `tests/test_ranker.py`; the ranker consumes normalized
+     fixture data and imports no network client.
+2. **Amap adapters** (`in progress`)
    - Read the API key only from an environment variable.
    - Implement geocoding, public-transit route planning, weather, and POI
      normalization with timestamps and source metadata.
@@ -92,4 +94,3 @@ report:
 Keep this file aligned with the actual Git history. A roadmap item is not
 complete merely because code exists; tests, fixtures, and acceptance evidence
 must be present.
-

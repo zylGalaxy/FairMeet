@@ -70,6 +70,10 @@ class AreaProfile:
     station_to_indoor_walk_meters: int
     cuisines: tuple[str, ...] = ()
     backup_area: str | None = None
+    official_tier: str = "meal_hub"
+    planning_phase: str = "not_applicable"
+    planning_source: str | None = None
+    aliases: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         if self.price_floor_per_person < 0 or self.price_ceiling_per_person < self.price_floor_per_person:
@@ -80,7 +84,12 @@ class AreaProfile:
             raise ValueError("sheltered_access_score must be between 0 and 1")
         if self.station_to_indoor_walk_meters < 0:
             raise ValueError("station_to_indoor_walk_meters cannot be negative")
+        if self.official_tier not in {"municipal", "regional", "meal_hub"}:
+            raise ValueError("official_tier must be municipal, regional, or meal_hub")
+        if self.planning_phase not in {"current", "long_term", "not_applicable"}:
+            raise ValueError("invalid planning_phase")
         object.__setattr__(self, "cuisines", _normalized(self.cuisines))
+        object.__setattr__(self, "aliases", _normalized(self.aliases))
 
 
 @dataclass(frozen=True, slots=True)
@@ -118,4 +127,3 @@ class PlanningRequest:
     @property
     def effective_outdoor_limit(self) -> int:
         return min(self.max_outdoor_walk_meters, 400) if self.weather.is_adverse else self.max_outdoor_walk_meters
-
