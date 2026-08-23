@@ -15,7 +15,8 @@ dependencies = []
 [project.scripts]
 fairmeet = "fairmeet.cli:main"
 fairmeet-demo = "fairmeet.demo:main"
+fairmeet-qq-shadow = "fairmeet.qq_shadow_cli:main"
+fairmeet-sim-eval = "fairmeet.sim_eval_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-

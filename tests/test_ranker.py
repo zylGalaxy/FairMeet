@@ -51,7 +51,7 @@ class RankAreasTests(unittest.TestCase):
         self.assertEqual([item.area for item in result.ranked], ["People's Square", "中山公园"])
 
     def test_adverse_weather_rejects_excessive_outdoor_walk(self) -> None:
-        exposed = candidate("Xintiandi", ((30, 0, 160), (30, 0, 160), (30, 0, 160)))
+        exposed = candidate("Xintiandi", ((30, 0, 300), (30, 0, 300), (30, 0, 300)))
         rainy = Weather("heavy rain", 29, 0.9)
 
         result = rank_areas((exposed,), self.request(weather=rainy))

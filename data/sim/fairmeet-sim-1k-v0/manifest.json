@@ -1,0 +1,72 @@
+{
+  "dataset": "FairMeet-Sim-1K",
+  "schema_version": "0.1.0",
+  "generated_at": "deterministic",
+  "seed": 20260820,
+  "rules": [
+    "docs/datasets/FairMeet_Hidden_Space_Rules.md",
+    "docs/datasets/FairMeet_Sim_1K_Taxonomy_Rules.md"
+  ],
+  "summary": {
+    "splits": {
+      "dev": 600,
+      "test": 200,
+      "validation": 200
+    },
+    "categories": {
+      "A_clean_dining": 100,
+      "B_normal_noise": 170,
+      "C_high_noise": 120,
+      "D_mixed_message": 130,
+      "E_correction_supersession": 110,
+      "F_contextual_ellipsis": 90,
+      "G_repetition_meme": 70,
+      "H_multi_topic": 60,
+      "I_temporal_stale": 60,
+      "J_multiple_meal_sessions": 35,
+      "K_false_positive": 30,
+      "L_missing_conflict": 25
+    },
+    "noise_levels": {
+      "0": 150,
+      "1": 300,
+      "2": 350,
+      "3": 200
+    },
+    "actions": {
+      "ASK_CLARIFICATION": 25,
+      "IGNORE": 30,
+      "PLAN": 945
+    }
+  },
+  "validation_policy": {
+    "noise_ratio": "irrelevant_messages / all_messages",
+    "evidence_age_target": {
+      "0-6h": 0.3,
+      "6-24h": 0.3,
+      "1-2d": 0.25,
+      "2-4d": 0.1,
+      "4-7d": 0.05
+    },
+    "correction_mix": {
+      "location_or_time": 0.5,
+      "budget_or_cuisine": 0.3,
+      "participation_or_availability": 0.2
+    },
+    "template_isolation": "surface wording and normalized conversation-act order are disjoint across splits"
+  },
+  "files": {
+    "dev.jsonl": {
+      "samples": 600,
+      "sha256": "96c65ee1fa691fc8bee9accf67890d3b39061b841c7eb0532b3ced7aa512eb1c"
+    },
+    "validation.jsonl": {
+      "samples": 200,
+      "sha256": "d7f2d7718df7dcb910f39b868ac702c4168022206bfd15794ec1a793230ff0c3"
+    },
+    "test.jsonl": {
+      "samples": 200,
+      "sha256": "030c0421de1c6211536b4a3a877e0aa1d89ff8c155efa60fe510a63fdf5f8c9e"
+    }
+  }
+}

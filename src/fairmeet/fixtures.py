@@ -80,6 +80,17 @@ class FixturePOI:
             FIXTURE_TIME,
         )
 
+    def search_around(
+        self,
+        area: str,
+        location: GeoPoint,
+        query: str = "restaurant",
+        *,
+        radius_meters: int = 1500,
+    ) -> ProviderResponse[tuple[POI, ...]]:
+        del location, radius_meters
+        return self.search(area, query)
+
 
 def sample_providers() -> tuple[FixtureGeocoder, FixtureTransit, FixtureWeather, FixturePOI]:
     """Return a small all-success fixture bundle for deterministic examples."""
@@ -91,7 +102,7 @@ def sample_providers() -> tuple[FixtureGeocoder, FixtureTransit, FixtureWeather,
             minutes = {"west": 28, "east": 31, "north": 34}[origin]
             if area == "中山公园":
                 minutes += {"west": -8, "east": 2, "north": 14}[origin]
-            matrix[(origin, area)] = RouteEstimate(minutes, 1, 70)
+            matrix[(origin, area)] = RouteEstimate(minutes, 1, 70, transit_modes=("metro",))
     pois = (
         POI("Fixture Hotpot", "People's Square", 31.231, 121.475, ("hotpot",), 90, True, 10),
         POI("Fixture Noodles", "中山公园", 31.219, 121.410, ("chinese",), 55, True, 8),

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "metadata": {"generated_at": "2026-08-19T00:00:00+00:00"},
+  "routing_model": {"transfer_minutes": 7},
+  "stations": [
+    {"station_id": "a", "name": "A", "lon": 121.40, "lat": 31.20, "lines": ["1"]},
+    {"station_id": "b", "name": "B", "lon": 121.41, "lat": 31.20, "lines": ["1", "2"]},
+    {"station_id": "c", "name": "C", "lon": 121.42, "lat": 31.20, "lines": ["2"]},
+    {"station_id": "d", "name": "D", "lon": 121.43, "lat": 31.20, "lines": ["2"]}
+  ],
+  "edges": [
+    {"a": "a", "b": "b", "line_id": "1", "estimated_minutes": 5},
+    {"a": "b", "b": "c", "line_id": "2", "estimated_minutes": 5},
+    {"a": "c", "b": "d", "line_id": "2", "estimated_minutes": 5}
+  ]
+}

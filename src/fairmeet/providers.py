@@ -69,6 +69,14 @@ class POI:
     price_per_person: int | None = None
     indoor: bool | None = None
     capacity: int | None = None
+    provider_id: str | None = None
+    address: str | None = None
+    type_name: str | None = None
+    typecode: str | None = None
+    phone: str | None = None
+    opening_hours: str | None = None
+    rating: float | None = None
+    distance_meters: int | None = None
 
 
 # Keyed by the participant origin and normalized area name.
@@ -85,9 +93,32 @@ class TransitMatrixProvider(Protocol):
     ) -> ProviderResponse[TransitMatrix]: ...
 
 
+class PointDrivingProvider(Protocol):
+    def route_matrix_points(
+        self,
+        origins: dict[str, GeoPoint],
+        destinations: dict[str, GeoPoint],
+        *,
+        departure_at: datetime,
+    ) -> ProviderResponse[TransitMatrix]: ...
+
+
 class WeatherProvider(Protocol):
     def forecast(self, location: GeoPoint, at: datetime) -> ProviderResponse[Weather]: ...
 
 
 class POIProvider(Protocol):
     def search(self, area: str, query: str = "restaurant") -> ProviderResponse[tuple[POI, ...]]: ...
+
+
+class AreaPOIProvider(Protocol):
+    """POI provider capable of a radius-bounded search around an area anchor."""
+
+    def search_around(
+        self,
+        area: str,
+        location: GeoPoint,
+        query: str = "restaurant",
+        *,
+        radius_meters: int = 1500,
+    ) -> ProviderResponse[tuple[POI, ...]]: ...

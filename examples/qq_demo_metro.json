@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "fixture",
+  "metadata": {
+    "generated_at": "2026-08-20T00:00:00+00:00",
+    "source_name": "fairmeet-qq-shadow-demo",
+    "warning": "Synthetic travel times for offline workflow testing only."
+  },
+  "routing_model": {"transfer_minutes": 7},
+  "stations": [
+    {"station_id": "hongqiao", "name": "Hongqiao Railway Station", "aliases": ["虹桥火车站"], "lon": 121.327, "lat": 31.200, "lines": ["2"]},
+    {"station_id": "zhongshan", "name": "Zhongshan Park", "aliases": ["中山公园"], "lon": 121.417, "lat": 31.218, "lines": ["2"]},
+    {"station_id": "people", "name": "People's Square", "aliases": ["人民广场"], "lon": 121.475, "lat": 31.233, "lines": ["2", "10"]},
+    {"station_id": "zhangjiang", "name": "Zhangjiang High Technology Park", "aliases": ["张江高科"], "lon": 121.588, "lat": 31.201, "lines": ["2"]},
+    {"station_id": "wujiaochang", "name": "Wujiaochang", "aliases": ["五角场"], "lon": 121.514, "lat": 31.299, "lines": ["10"]},
+    {"station_id": "xujiahui", "name": "Xujiahui", "aliases": ["徐家汇"], "lon": 121.437, "lat": 31.195, "lines": ["11"]}
+  ],
+  "edges": [
+    {"a": "hongqiao", "b": "zhongshan", "line_id": "2", "estimated_minutes": 18},
+    {"a": "zhongshan", "b": "people", "line_id": "2", "estimated_minutes": 10},
+    {"a": "people", "b": "zhangjiang", "line_id": "2", "estimated_minutes": 25},
+    {"a": "wujiaochang", "b": "people", "line_id": "10", "estimated_minutes": 20},
+    {"a": "xujiahui", "b": "zhongshan", "line_id": "11", "estimated_minutes": 12}
+  ]
+}

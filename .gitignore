@@ -21,3 +21,5 @@ build/
 *.bak
 python-installer*.exe
 tmp/
+runs/
+data/l1/metro/raw/

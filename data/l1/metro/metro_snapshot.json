@@ -1,0 +1,8379 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "metadata": {
+    "city": "上海",
+    "purpose": "FairMeet L1 static metro cache for candidate generation and coarse routing",
+    "generated_at": "2026-08-21T03:35:41.006323+00:00",
+    "source_name": "jrchen2026/shanghai-subway-3d",
+    "source_url": "https://raw.githubusercontent.com/jrchen2026/shanghai-subway-3d/master/index.html",
+    "source_license": "MIT",
+    "source_data_as_of": "2025-12",
+    "runtime_network_calls": 0,
+    "scope": "metro+pujiang",
+    "warning": "This is a static heuristic snapshot. It is not a live statement of service, closures, exact travel time, exits, or transfer accessibility. Final FairMeet candidates should be verified with Amap."
+  },
+  "routing_model": {
+    "metro_run_speed_kmh": 38.0,
+    "dwell_minutes": 1.0,
+    "transfer_minutes": 7.0,
+    "transfer_overrides": [
+      {
+        "station": "上海火车站",
+        "a": [
+          "1"
+        ],
+        "b": [
+          "3",
+          "4"
+        ],
+        "minutes": 12.0
+      },
+      {
+        "station": "南京西路",
+        "a": [
+          "2"
+        ],
+        "b": [
+          "12",
+          "13"
+        ],
+        "minutes": 10.0
+      },
+      {
+        "station": "长清路",
+        "a": [
+          "7"
+        ],
+        "b": [
+          "13"
+        ],
+        "minutes": 9.0
+      },
+      {
+        "station": "虹桥2号航站楼",
+        "a": [
+          "2"
+        ],
+        "b": [
+          "10"
+        ],
+        "minutes": 8.0
+      }
+    ],
+    "note": "Heuristic values only; Amap is the final-route source of truth."
+  },
+  "lines": [
+    {
+      "line_id": "1",
+      "name": "1号线",
+      "kind": "metro",
+      "ring": false,
+      "color": "#E3002A",
+      "stations": [
+        "shmetro_d884f3dfb240",
+        "shmetro_9462ca488dda",
+        "shmetro_1e96803d2732",
+        "shmetro_d391791ff5e8",
+        "shmetro_7d52165edc24",
+        "shmetro_1dcd540cbc68",
+        "shmetro_d077399ad2a9",
+        "shmetro_f5aea4777d35",
+        "shmetro_bb5f8df8ffc7",
+        "shmetro_256118bfdc77",
+        "shmetro_5675e6455645",
+        "shmetro_2192a5276f61",
+        "shmetro_4c99e50127af",
+        "shmetro_e7dedf0f7e57",
+        "shmetro_05699dd8cc5a",
+        "shmetro_5478c23ebe80",
+        "shmetro_9717ad01964d",
+        "shmetro_188572f0ebaa",
+        "shmetro_ab2236236b22",
+        "shmetro_1391d61295f3",
+        "shmetro_df990939b024",
+        "shmetro_39f5d6c1cf44",
+        "shmetro_6ca6226f569c",
+        "shmetro_4181de0687a8",
+        "shmetro_8bd41dd022be",
+        "shmetro_f82a5e04c07c",
+        "shmetro_506ab2c74db0",
+        "shmetro_32a5b9a7af78"
+      ]
+    },
+    {
+      "line_id": "2",
+      "name": "2号线",
+      "kind": "metro",
+      "ring": false,
+      "color": "#82BF25",
+      "stations": [
+        "shmetro_44ffd6bb19b0",
+        "shmetro_442c06737351",
+        "shmetro_eb26af47b589",
+        "shmetro_fe71211684c4",
+        "shmetro_78e1268d26b0",
+        "shmetro_c3124f792838",
+        "shmetro_ca0416f86d60",
+        "shmetro_35d03d10f0ee",
+        "shmetro_68ac0f3f3a6c",
+        "shmetro_aa535787c4b9",
+        "shmetro_56943d016702",
+        "shmetro_f9c08f0db046",
+        "shmetro_bee047436a03",
+        "shmetro_8b99c436ec2b",
+        "shmetro_2eba7b1cd378",
+        "shmetro_b7aa1a2ac45d",
+        "shmetro_bdc509ae381b",
+        "shmetro_98a93e09cef9",
+        "shmetro_4c99e50127af",
+        "shmetro_15369c572f9a",
+        "shmetro_cf366e38a73d",
+        "shmetro_6f7a9c21bc8a",
+        "shmetro_f507b4c93610",
+        "shmetro_ebe4858dbbfa",
+        "shmetro_2b92585fcbea",
+        "shmetro_4c131f5c2dd9",
+        "shmetro_437e31ab0e5d",
+        "shmetro_cebb8039f060",
+        "shmetro_895f1d6d5ec1",
+        "shmetro_b4e34630f2b2",
+        "shmetro_dcf1202d17d7"
+      ]
+    },
+    {
+      "line_id": "3",
+      "name": "3号线",
+      "kind": "metro",
+      "ring": false,
+      "color": "#FCD600",
+      "stations": [
+        "shmetro_edcd56019b6b",
+        "shmetro_aa982b189418",
+        "shmetro_be2189ef7d4c",
+        "shmetro_bc4fafbe7ed8",
+        "shmetro_6dc08645219f",
+        "shmetro_211d50dc5e6d",
+        "shmetro_bd9ba37ed22d",
+        "shmetro_b8bffaa43fe6",
+        "shmetro_e77efd1e22e2",
+        "shmetro_a760923efa66",
+        "shmetro_775ce05da2f8",
+        "shmetro_0424d45bd135",
+        "shmetro_74ab69593c60",
+        "shmetro_d6411c9c586f",
+        "shmetro_a238c06619fd",
+        "shmetro_390257dd822b",
+        "shmetro_5478c23ebe80",
+        "shmetro_164be724fd42",
+        "shmetro_e78a8b21b2b2",
+        "shmetro_1e24dd48345c",
+        "shmetro_7a2c6b16c5ac",
+        "shmetro_f507b4c93610",
+        "shmetro_c722965705ba",
+        "shmetro_cd59ae91be0d",
+        "shmetro_f34ac067c29d",
+        "shmetro_f602e9e5dfa5",
+        "shmetro_6697c3e86d8f",
+        "shmetro_0e137c392909",
+        "shmetro_7d52165edc24"
+      ]
+    },
+    {
+      "line_id": "4",
+      "name": "4号线",
+      "kind": "metro",
+      "ring": true,
+      "color": "#461D84",
+      "stations": [
+        "shmetro_f34ac067c29d",
+        "shmetro_cd59ae91be0d",
+        "shmetro_c722965705ba",
+        "shmetro_f507b4c93610",
+        "shmetro_7a2c6b16c5ac",
+        "shmetro_1e24dd48345c",
+        "shmetro_e78a8b21b2b2",
+        "shmetro_164be724fd42",
+        "shmetro_5478c23ebe80",
+        "shmetro_390257dd822b",
+        "shmetro_6df2c2436af3",
+        "shmetro_530793edd469",
+        "shmetro_845ad9092d9c",
+        "shmetro_18106d813d3a",
+        "shmetro_3b008ee76ef4",
+        "shmetro_2eba7b1cd378",
+        "shmetro_525df746e45a",
+        "shmetro_2495ab36b2e6",
+        "shmetro_a3b204309243",
+        "shmetro_50f67ee1fb0d",
+        "shmetro_d9436c6c4197",
+        "shmetro_66ad51b70e09",
+        "shmetro_c327012daf10",
+        "shmetro_18cf1355bc7a",
+        "shmetro_e84688984ca1",
+        "shmetro_d077399ad2a9"
+      ]
+    },
+    {
+      "line_id": "5",
+      "name": "5号线",
+      "kind": "metro",
+      "ring": false,
+      "color": "#96499A",
+      "stations": [
+        "shmetro_d884f3dfb240",
+        "shmetro_4d2144ab8a25",
+        "shmetro_7955ee9c24ec",
+        "shmetro_76e77fbd9bb4",
+        "shmetro_f67b8c9083fc",
+        "shmetro_706d60a71913",
+        "shmetro_e981035069df",
+        "shmetro_ea73b13ff3d3",
+        "shmetro_a2e303188e99",
+        "shmetro_f64e6d73c762",
+        "shmetro_4c1ed0d3eba8",
+        "shmetro_5c3ce2d10885",
+        "shmetro_9d783460b40e",
+        "shmetro_727c97424482",
+        "shmetro_ea40442b0275"
+      ]
+    },
+    {
+      "line_id": "6",
+      "name": "6号线",
+      "kind": "metro",
+      "ring": false,
+      "color": "#D40068",
+      "stations": [
+        "shmetro_e1b87ad6aedd",
+        "shmetro_2ccb2888de44",
+        "shmetro_8cc4718d6b15",
+        "shmetro_98172a09f6f4",
+        "shmetro_89368b493bc6",
+        "shmetro_7fe2265d9e3f",
+        "shmetro_37224be0ebf2",
+        "shmetro_ae62b3687f44",
+        "shmetro_07412be9e526",
+        "shmetro_2495ab36b2e6",
+        "shmetro_6a29ba132d06",
+        "shmetro_2eba7b1cd378",
+        "shmetro_005c6cbae273",
+        "shmetro_7537a1373a04",
+        "shmetro_067b4186546c",
+        "shmetro_a117ba15876f",
+        "shmetro_2199dede8897",
+        "shmetro_70377eddcfae",
+        "shmetro_f2b8c98990f1",
+        "shmetro_efe1615055d3",
+        "shmetro_989d7f6c7524",
+        "shmetro_552964542662",
+        "shmetro_c9d6fedfc0a2",
+        "shmetro_1c62cdd48c82",
+        "shmetro_7e80801f50a7",
+        "shmetro_2f0c9442727d",
+        "shmetro_9192860efdef",
+        "shmetro_17a07142e2d0"
+      ]
+    },
+    {
+      "line_id": "7",
+      "name": "7号线",
+      "kind": "metro",
+      "ring": false,
+      "color": "#ED6F00",
+      "stations": [
+        "shmetro_6d0dba067a6b",
+        "shmetro_f9c08f0db046",
+        "shmetro_c76cd9977f09",
+        "shmetro_af2e884f5558",
+        "shmetro_a57fe3194537",
+        "shmetro_37224be0ebf2",
+        "shmetro_dd138f219699",
+        "shmetro_61451d420b50",
+        "shmetro_b513251cb020",
+        "shmetro_1c8809b60c73",
+        "shmetro_9d44ee86082b",
+        "shmetro_18cf1355bc7a",
+        "shmetro_d9829803659a",
+        "shmetro_256118bfdc77",
+        "shmetro_cf366e38a73d",
+        "shmetro_eb3de33d1c45",
+        "shmetro_ea505f3ac9b7",
+        "shmetro_e78a8b21b2b2",
+        "shmetro_96318e411173",
+        "shmetro_6996dc8e5b63",
+        "shmetro_6bdf174c3b54",
+        "shmetro_1075feeb6f33",
+        "shmetro_78f43071723d",
+        "shmetro_98fcdee2e69c",
+        "shmetro_0d050f6b4142",
+        "shmetro_c39d11efbd58",
+        "shmetro_e72f65cf0155",
+        "shmetro_151102343204",
+        "shmetro_198f326e7a16",
+        "shmetro_4eed84a8ab99",
+        "shmetro_5080f7cc48f8",
+        "shmetro_2a6d391e9510",
+        "shmetro_70d1e3281b2d"
+      ]
+    },
+    {
+      "line_id": "8",
+      "name": "8号线",
+      "kind": "metro",
+      "ring": false,
+      "color": "#01A2E2",
+      "stations": [
+        "shmetro_2742765cce45",
+        "shmetro_1459b093b3dc",
+        "shmetro_c0b2a96ff598",
+        "shmetro_fff26ec71572",
+        "shmetro_bdc44bbd98cd",
+        "shmetro_6921525a8093",
+        "shmetro_e1b87ad6aedd",
+        "shmetro_f2b8fb3a6ba8",
+        "shmetro_2c416f34c1ec",
+        "shmetro_61451d420b50",
+        "shmetro_c92a0683510a",
+        "shmetro_d9436c6c4197",
+        "shmetro_9e7f4472e610",
+        "shmetro_720c0492fc1a",
+        "shmetro_dbee0f2b55b5",
+        "shmetro_4c99e50127af",
+        "shmetro_92665f085d0b",
+        "shmetro_75a9ec63c53c",
+        "shmetro_4bd5b6fb346e",
+        "shmetro_d6411c9c586f",
+        "shmetro_7c1dc927d154",
+        "shmetro_003f585eb451",
+        "shmetro_d7b5507c0044",
+        "shmetro_29d2a5caf605",
+        "shmetro_cd14ad86cf66",
+        "shmetro_c38c4505dc3c",
+        "shmetro_37d7c83cedc3",
+        "shmetro_f55f8c9aa2be",
+        "shmetro_081a4cea3ee4",
+        "shmetro_4c9e852dbcb4"
+      ]
+    },
+    {
+      "line_id": "9",
+      "name": "9号线",
+      "kind": "metro",
+      "ring": false,
+      "color": "#87CAED",
+      "stations": [
+        "shmetro_009d97f73def",
+        "shmetro_c7223db3427d",
+        "shmetro_757b0cda0895",
+        "shmetro_948199cfbacb",
+        "shmetro_6b44e9cdde8b",
+        "shmetro_681d0f4ba53c",
+        "shmetro_c663588e008c",
+        "shmetro_414b8746a29e",
+        "shmetro_0195697e29fb",
+        "shmetro_196e8c4b79a1",
+        "shmetro_2eba7b1cd378",
+        "shmetro_562950ccd0d1",
+        "shmetro_dc26963e8192",
+        "shmetro_9e7f4472e610",
+        "shmetro_b65fedab04e8",
+        "shmetro_1a5c82c2da12",
+        "shmetro_ac1853797b42",
+        "shmetro_d9829803659a",
+        "shmetro_f5aea4777d35",
+        "shmetro_f34ac067c29d",
+        "shmetro_919904423e13",
+        "shmetro_d7917d1484c6",
+        "shmetro_2480ec160155",
+        "shmetro_d4ff042f9d5c",
+        "shmetro_fbaebc2039d6",
+        "shmetro_c1a865de5722",
+        "shmetro_db3fc86b6249",
+        "shmetro_8d25fcd98d59",
+        "shmetro_9e7814ebd957",
+        "shmetro_227918f0b6b9",
+        "shmetro_352c8999de20",
+        "shmetro_69367f81926c",
+        "shmetro_f30042f926d6",
+        "shmetro_40d6b862d1c5",
+        "shmetro_e0c3ca790b4a"
+      ]
+    },
+    {
+      "line_id": "10",
+      "name": "10号线",
+      "kind": "metro",
+      "ring": false,
+      "color": "#C6AFD4",
+      "stations": [
+        "shmetro_314ccb1e0885",
+        "shmetro_17a07142e2d0",
+        "shmetro_de6bae7f6b96",
+        "shmetro_e35bf5af50bc",
+        "shmetro_243854eaecc9",
+        "shmetro_9e0fb5c756df",
+        "shmetro_15d6ba61914b",
+        "shmetro_2b623bf10bce",
+        "shmetro_31c510e92aeb",
+        "shmetro_d58baa0b2f58",
+        "shmetro_e350882f0ec1",
+        "shmetro_e89073fd0dc6",
+        "shmetro_cc40678b4550",
+        "shmetro_003f585eb451",
+        "shmetro_2770c1f2b08e",
+        "shmetro_6df2c2436af3",
+        "shmetro_b7ffdfa44d13",
+        "shmetro_e010b2ad24d9",
+        "shmetro_98a93e09cef9",
+        "shmetro_ed02ad9400b7",
+        "shmetro_720c0492fc1a",
+        "shmetro_91090152fe03",
+        "shmetro_5675e6455645",
+        "shmetro_1d066cb221db",
+        "shmetro_ea5262253178",
+        "shmetro_cd59ae91be0d",
+        "shmetro_074954e90e59",
+        "shmetro_5f30ad53e745",
+        "shmetro_deadc48dda4c",
+        "shmetro_fc1e616aed20",
+        "shmetro_7b32b4ee847a",
+        "shmetro_cb9b0df85c7b",
+        "shmetro_cebb8039f060",
+        "shmetro_895f1d6d5ec1"
+      ]
+    },
+    {
+      "line_id": "11",
+      "name": "11号线",
+      "kind": "metro",
+      "ring": false,
+      "color": "#871C2A",
+      "stations": [
+        "shmetro_14bf83a8abe9",
+        "shmetro_06fcac95acfb",
+        "shmetro_d5d29797ddf4",
+        "shmetro_130ad76f7518",
+        "shmetro_064cb68beb6a",
+        "shmetro_9c42eda8ce23",
+        "shmetro_e28a2ad12b22",
+        "shmetro_7355c289e7ff",
+        "shmetro_f0020db714a5",
+        "shmetro_e1b87ad6aedd",
+        "shmetro_5620c2fc5972",
+        "shmetro_cf88d633b18b",
+        "shmetro_36e906f9de65",
+        "shmetro_3b9c9aaca47e",
+        "shmetro_f5aea4777d35",
+        "shmetro_ea5262253178",
+        "shmetro_6f7a9c21bc8a",
+        "shmetro_490657145cfe",
+        "shmetro_1e24dd48345c",
+        "shmetro_836a24a8ee87",
+        "shmetro_d700863244eb",
+        "shmetro_733ba9fe0411",
+        "shmetro_e57fcc409e87",
+        "shmetro_e93df07357b6",
+        "shmetro_048a87986751",
+        "shmetro_fdcfa4858837",
+        "shmetro_db356a7b7d13",
+        "shmetro_5c2a0bd0f2a7",
+        "shmetro_f62144391560",
+        "shmetro_94e5f5eb4277",
+        "shmetro_a08c727b2da9",
+        "shmetro_8f15fc52bbf6",
+        "shmetro_26553622a420",
+        "shmetro_e3c58255db8a",
+        "shmetro_897c02385149",
+        "shmetro_97294d5fd6a2",
+        "shmetro_5b32c43ee56d"
+      ]
+    },
+    {
+      "line_id": "12",
+      "name": "12号线",
+      "kind": "metro",
+      "ring": false,
+      "color": "#007A61",
+      "stations": [
+        "shmetro_50fa877c6825",
+        "shmetro_e3512d8ddb44",
+        "shmetro_d509cfa68f28",
+        "shmetro_017d24ccc57a",
+        "shmetro_d3eed30da203",
+        "shmetro_574e14a11921",
+        "shmetro_0bf67213f78e",
+        "shmetro_1dcd540cbc68",
+        "shmetro_6697c3e86d8f",
+        "shmetro_36e906f9de65",
+        "shmetro_9d44ee86082b",
+        "shmetro_c327012daf10",
+        "shmetro_ac1853797b42",
+        "shmetro_5675e6455645",
+        "shmetro_15369c572f9a",
+        "shmetro_05699dd8cc5a",
+        "shmetro_92665f085d0b",
+        "shmetro_e010b2ad24d9",
+        "shmetro_0390b4770ee6",
+        "shmetro_d0ad312ce4ef",
+        "shmetro_845ad9092d9c",
+        "shmetro_9dbebb598881",
+        "shmetro_1b14c4f92d23",
+        "shmetro_b0f4028dc2d5",
+        "shmetro_5552aacbdbcd",
+        "shmetro_70c334e78270",
+        "shmetro_c074b621f595",
+        "shmetro_989d7f6c7524",
+        "shmetro_a8343d0db3aa",
+        "shmetro_c93195f82749",
+        "shmetro_7437dc2993b3",
+        "shmetro_948199cfbacb"
+      ]
+    },
+    {
+      "line_id": "13",
+      "name": "13号线",
+      "kind": "metro",
+      "ring": false,
+      "color": "#E999C0",
+      "stations": [
+        "shmetro_3c90ef7843bb",
+        "shmetro_505d59d3d318",
+        "shmetro_44aa66940d23",
+        "shmetro_8e509e509743",
+        "shmetro_1cbd7ae09cef",
+        "shmetro_40225fb59059",
+        "shmetro_7a2c6b16c5ac",
+        "shmetro_490657145cfe",
+        "shmetro_4e94151d7467",
+        "shmetro_ea505f3ac9b7",
+        "shmetro_b5a98f34a8ef",
+        "shmetro_05699dd8cc5a",
+        "shmetro_c96f09a600c3",
+        "shmetro_15369c572f9a",
+        "shmetro_6da4ee14a9e0",
+        "shmetro_91090152fe03",
+        "shmetro_b65fedab04e8",
+        "shmetro_cee7279d4ff6",
+        "shmetro_cc740339d9d9",
+        "shmetro_b513251cb020",
+        "shmetro_2c416f34c1ec",
+        "shmetro_7fe2265d9e3f",
+        "shmetro_9a907ff9fba5",
+        "shmetro_95f0399b78c0",
+        "shmetro_2a48e8f8955d",
+        "shmetro_a1c17f1ecaf1",
+        "shmetro_86819b11f593",
+        "shmetro_cb9afbfafa46",
+        "shmetro_20a1ffd74483",
+        "shmetro_f5861537d93b",
+        "shmetro_258a09045ff4"
+      ]
+    },
+    {
+      "line_id": "14",
+      "name": "14号线",
+      "kind": "metro",
+      "ring": false,
+      "color": "#626020",
+      "stations": [
+        "shmetro_e8ad3c7635da",
+        "shmetro_1962dc6ba184",
+        "shmetro_97186b98a153",
+        "shmetro_1028f64e316b",
+        "shmetro_02d371bfca2b",
+        "shmetro_1381c8c8a82a",
+        "shmetro_4e4f57190f68",
+        "shmetro_d9fa779315a1",
+        "shmetro_d700863244eb",
+        "shmetro_3fb2670325e5",
+        "shmetro_1e24dd48345c",
+        "shmetro_4e94151d7467",
+        "shmetro_5d68042ff823",
+        "shmetro_cf366e38a73d",
+        "shmetro_2192a5276f61",
+        "shmetro_dbee0f2b55b5",
+        "shmetro_ed02ad9400b7",
+        "shmetro_bdc509ae381b",
+        "shmetro_7cb1ed03294b",
+        "shmetro_3b008ee76ef4",
+        "shmetro_b7282ffc2700",
+        "shmetro_2971ac554426",
+        "shmetro_43e72da4b12a",
+        "shmetro_2199dede8897",
+        "shmetro_414b8746a29e",
+        "shmetro_826e8d2567e0",
+        "shmetro_96c4532d1e4c",
+        "shmetro_821dd40e7cee",
+        "shmetro_71c814afb20e",
+        "shmetro_db1d01830299"
+      ]
+    },
+    {
+      "line_id": "15",
+      "name": "15号线",
+      "kind": "metro",
+      "ring": false,
+      "color": "#BCA886",
+      "stations": [
+        "shmetro_198f326e7a16",
+        "shmetro_6fad982d8643",
+        "shmetro_f539a787f8db",
+        "shmetro_07b5b5423761",
+        "shmetro_d64d8779b71b",
+        "shmetro_f300188d62f3",
+        "shmetro_61ae9e84fc27",
+        "shmetro_733ba9fe0411",
+        "shmetro_d9fa779315a1",
+        "shmetro_13deb22e35d5",
+        "shmetro_40225fb59059",
+        "shmetro_5f9cdab3c475",
+        "shmetro_ebe4858dbbfa",
+        "shmetro_1424621f284a",
+        "shmetro_06ef9958f9ad",
+        "shmetro_d8ced2cc3ec2",
+        "shmetro_919904423e13",
+        "shmetro_0bf67213f78e",
+        "shmetro_7d52165edc24",
+        "shmetro_94c4c69b9329",
+        "shmetro_ebfd9055d4cf",
+        "shmetro_e761bceaf4e4",
+        "shmetro_72c21d098af3",
+        "shmetro_7a014f57df7b",
+        "shmetro_35f42e86dd72",
+        "shmetro_5d9638cc9caa",
+        "shmetro_20ba0231fab1",
+        "shmetro_0cab8013dd27",
+        "shmetro_7499c410a8e0",
+        "shmetro_0e14f0cdac8e"
+      ]
+    },
+    {
+      "line_id": "16",
+      "name": "16号线",
+      "kind": "metro",
+      "ring": false,
+      "color": "#98D1C0",
+      "stations": [
+        "shmetro_f9c08f0db046",
+        "shmetro_cb9afbfafa46",
+        "shmetro_130ad76f7518",
+        "shmetro_93a9615afbb0",
+        "shmetro_e9ace412276f",
+        "shmetro_05a649ab9cec",
+        "shmetro_2aa34c303b77",
+        "shmetro_dc7763e3a2b6",
+        "shmetro_ab95f9b57470",
+        "shmetro_308b78f9484e",
+        "shmetro_fd129b77c8e8",
+        "shmetro_2572adb5c8c6",
+        "shmetro_c388b6aa87d0"
+      ]
+    },
+    {
+      "line_id": "17",
+      "name": "17号线",
+      "kind": "metro",
+      "ring": false,
+      "color": "#BC796F",
+      "stations": [
+        "shmetro_895f1d6d5ec1",
+        "shmetro_3c4291f488b1",
+        "shmetro_33bd2b7c8231",
+        "shmetro_10becb0ac85f",
+        "shmetro_7d8ab3047a0f",
+        "shmetro_cf13920ad09b",
+        "shmetro_8e181bf06aac",
+        "shmetro_451578db76d0",
+        "shmetro_f8356be86443",
+        "shmetro_7b6919ebc708",
+        "shmetro_03dbe6f6ed85",
+        "shmetro_a12e5f7a505a",
+        "shmetro_32a2c16b6c39",
+        "shmetro_34bf580c99c2"
+      ]
+    },
+    {
+      "line_id": "18",
+      "name": "18号线",
+      "kind": "metro",
+      "ring": false,
+      "color": "#C4984F",
+      "stations": [
+        "shmetro_de7b37b56448",
+        "shmetro_4181de0687a8",
+        "shmetro_6b1c17ab537a",
+        "shmetro_7208409d2b44",
+        "shmetro_5f7eb9ec18e5",
+        "shmetro_e77efd1e22e2",
+        "shmetro_7310b43d3c92",
+        "shmetro_838513f4af3d",
+        "shmetro_2f08774559a7",
+        "shmetro_e89073fd0dc6",
+        "shmetro_53f613a8127c",
+        "shmetro_29d2a5caf605",
+        "shmetro_9dbebb598881",
+        "shmetro_bfc689b7f46b",
+        "shmetro_5365f76444e0",
+        "shmetro_2971ac554426",
+        "shmetro_7537a1373a04",
+        "shmetro_196e8c4b79a1",
+        "shmetro_879b6058cd28",
+        "shmetro_f9c08f0db046",
+        "shmetro_17eed350aa8c",
+        "shmetro_981420091830",
+        "shmetro_86819b11f593",
+        "shmetro_064cb68beb6a",
+        "shmetro_053bc3b147ff",
+        "shmetro_51e9776f443d",
+        "shmetro_fedd851df53c",
+        "shmetro_fad2e2d227e4",
+        "shmetro_2f5a3a0b3423",
+        "shmetro_886700db0d6e",
+        "shmetro_e8adfe0e0aea"
+      ]
+    },
+    {
+      "line_id": "pujiang",
+      "name": "浦江线",
+      "kind": "automated_metro",
+      "ring": false,
+      "color": "#B5B5B6",
+      "stations": [
+        "shmetro_2742765cce45",
+        "shmetro_fbd497b43342",
+        "shmetro_04c5ed3b8883",
+        "shmetro_43e4e667ed84",
+        "shmetro_e055b9c84155",
+        "shmetro_61c677cec0d1"
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "station_id": "shmetro_91090152fe03",
+      "name": "一大会址·新天地",
+      "lon": 121.47518,
+      "lat": 31.21637,
+      "lines": [
+        "10",
+        "13"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_2192a5276f61",
+      "name": "一大会址·黄陂南路",
+      "lon": 121.4729,
+      "lat": 31.2239,
+      "lines": [
+        "1",
+        "14"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_fbaebc2039d6",
+      "name": "七宝",
+      "lon": 121.34922,
+      "lat": 31.15529,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_50fa877c6825",
+      "name": "七莘路",
+      "lon": 121.36246,
+      "lat": 31.13163,
+      "lines": [
+        "12"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_f0020db714a5",
+      "name": "三林",
+      "lon": 121.5118,
+      "lat": 31.14322,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_7355c289e7ff",
+      "name": "三林东",
+      "lon": 121.523,
+      "lat": 31.14646,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_31c510e92aeb",
+      "name": "三门路",
+      "lon": 121.50834,
+      "lat": 31.31321,
+      "lines": [
+        "10"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_fbd497b43342",
+      "name": "三鲁公路",
+      "lon": 121.52739,
+      "lat": 31.05611,
+      "lines": [
+        "pujiang"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_8cc4718d6b15",
+      "name": "上南路",
+      "lon": 121.50645,
+      "lat": 31.14882,
+      "lines": [
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_0d050f6b4142",
+      "name": "上大路",
+      "lon": 121.40869,
+      "lat": 31.31497,
+      "lines": [
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e84688984ca1",
+      "name": "上海体育场",
+      "lon": 121.44353,
+      "lat": 31.1856,
+      "lines": [
+        "4"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_d077399ad2a9",
+      "name": "上海体育馆",
+      "lon": 121.43742,
+      "lat": 31.18281,
+      "lines": [
+        "1",
+        "4"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_07412be9e526",
+      "name": "上海儿童医学中心",
+      "lon": 121.52348,
+      "lat": 31.20328,
+      "lines": [
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_7b32b4ee847a",
+      "name": "上海动物园",
+      "lon": 121.36814,
+      "lat": 31.19025,
+      "lines": [
+        "10"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_7d52165edc24",
+      "name": "上海南站",
+      "lon": 121.43004,
+      "lat": 31.15458,
+      "lines": [
+        "1",
+        "15",
+        "3"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_1d066cb221db",
+      "name": "上海图书馆",
+      "lon": 121.44436,
+      "lat": 31.20796,
+      "lines": [
+        "10"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e72f65cf0155",
+      "name": "上海大学",
+      "lon": 121.38888,
+      "lat": 31.32059,
+      "lines": [
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e0c3ca790b4a",
+      "name": "上海松江站",
+      "lon": 121.23088,
+      "lat": 30.98482,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_26553622a420",
+      "name": "上海汽车城",
+      "lon": 121.18074,
+      "lat": 31.2854,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_3b9c9aaca47e",
+      "name": "上海游泳馆",
+      "lon": 121.44142,
+      "lat": 31.17912,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_5478c23ebe80",
+      "name": "上海火车站",
+      "lon": 121.45794,
+      "lat": 31.24963,
+      "lines": [
+        "1",
+        "3",
+        "4"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_8b99c436ec2b",
+      "name": "上海科技馆",
+      "lon": 121.54444,
+      "lat": 31.21882,
+      "lines": [
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_733ba9fe0411",
+      "name": "上海西站",
+      "lon": 121.40093,
+      "lat": 31.26269,
+      "lines": [
+        "11",
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_838513f4af3d",
+      "name": "上海财经大学",
+      "lon": 121.49633,
+      "lat": 31.30767,
+      "lines": [
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_a08c727b2da9",
+      "name": "上海赛车场",
+      "lon": 121.2261,
+      "lat": 31.3319,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_ab2236236b22",
+      "name": "上海马戏城",
+      "lon": 121.45202,
+      "lat": 31.27989,
+      "lines": [
+        "1"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_95f0399b78c0",
+      "name": "下南路",
+      "lon": 121.54019,
+      "lat": 31.17929,
+      "lines": [
+        "13"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_886700db0d6e",
+      "name": "下沙",
+      "lon": 121.58899,
+      "lat": 31.0544,
+      "lines": [
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_cee7279d4ff6",
+      "name": "世博会博物馆",
+      "lon": 121.48159,
+      "lat": 31.19757,
+      "lines": [
+        "13"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_cc740339d9d9",
+      "name": "世博大道",
+      "lon": 121.48431,
+      "lat": 31.18279,
+      "lines": [
+        "13"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_bee047436a03",
+      "name": "世纪公园",
+      "lon": 121.55091,
+      "lat": 31.20942,
+      "lines": [
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_2eba7b1cd378",
+      "name": "世纪大道",
+      "lon": 121.52721,
+      "lat": 31.22868,
+      "lines": [
+        "2",
+        "4",
+        "6",
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_017d24ccc57a",
+      "name": "东兰路",
+      "lon": 121.39192,
+      "lat": 31.15583,
+      "lines": [
+        "12"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e055b9c84155",
+      "name": "东城一路",
+      "lon": 121.53209,
+      "lat": 31.03039,
+      "lines": [
+        "pujiang"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_18cf1355bc7a",
+      "name": "东安路",
+      "lon": 121.4549,
+      "lat": 31.19082,
+      "lines": [
+        "4",
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_a238c06619fd",
+      "name": "东宝兴路",
+      "lon": 121.4802,
+      "lat": 31.25989,
+      "lines": [
+        "3"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e981035069df",
+      "name": "东川路",
+      "lon": 121.4199,
+      "lat": 31.0182,
+      "lines": [
+        "5"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e1b87ad6aedd",
+      "name": "东方体育中心",
+      "lon": 121.4803,
+      "lat": 31.15337,
+      "lines": [
+        "11",
+        "6",
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_32a2c16b6c39",
+      "name": "东方绿舟",
+      "lon": 121.01953,
+      "lat": 31.09854,
+      "lines": [
+        "17"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_7fe2265d9e3f",
+      "name": "东明路",
+      "lon": 121.51087,
+      "lat": 31.17265,
+      "lines": [
+        "13",
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_c074b621f595",
+      "name": "东陆路",
+      "lon": 121.57912,
+      "lat": 31.28253,
+      "lines": [
+        "12"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_552964542662",
+      "name": "东靖路",
+      "lon": 121.58874,
+      "lat": 31.29068,
+      "lines": [
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_75a9ec63c53c",
+      "name": "中兴路",
+      "lon": 121.46903,
+      "lat": 31.25323,
+      "lines": [
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_c92a0683510a",
+      "name": "中华艺术宫",
+      "lon": 121.49363,
+      "lat": 31.18524,
+      "lines": [
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_3fb2670325e5",
+      "name": "中宁路",
+      "lon": 121.41454,
+      "lat": 31.24506,
+      "lines": [
+        "14"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_f507b4c93610",
+      "name": "中山公园",
+      "lon": 121.41577,
+      "lat": 31.21795,
+      "lines": [
+        "2",
+        "3",
+        "4"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_9717ad01964d",
+      "name": "中山北路",
+      "lon": 121.4592,
+      "lat": 31.25889,
+      "lines": [
+        "1"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_c1a865de5722",
+      "name": "中春路",
+      "lon": 121.3346,
+      "lat": 31.14977,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_164be724fd42",
+      "name": "中潭路",
+      "lon": 121.441,
+      "lat": 31.25457,
+      "lines": [
+        "3",
+        "4"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_20a1ffd74483",
+      "name": "中科路",
+      "lon": 121.60246,
+      "lat": 31.17886,
+      "lines": [
+        "13"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_44aa66940d23",
+      "name": "丰庄",
+      "lon": 121.35514,
+      "lat": 31.24255,
+      "lines": [
+        "13"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_f539a787f8db",
+      "name": "丰翔路",
+      "lon": 121.38087,
+      "lat": 31.30822,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_530793edd469",
+      "name": "临平路",
+      "lon": 121.5007,
+      "lat": 31.26087,
+      "lines": [
+        "4"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_ae62b3687f44",
+      "name": "临沂新村",
+      "lon": 121.51669,
+      "lat": 31.1932,
+      "lines": [
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_97186b98a153",
+      "name": "临洮路",
+      "lon": 121.33086,
+      "lat": 31.26306,
+      "lines": [
+        "14"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_2572adb5c8c6",
+      "name": "临港大道",
+      "lon": 121.91085,
+      "lat": 30.92352,
+      "lines": [
+        "16"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_5365f76444e0",
+      "name": "丹阳路",
+      "lon": 121.53116,
+      "lat": 31.25381,
+      "lines": [
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_1962dc6ba184",
+      "name": "乐秀路",
+      "lon": 121.3141,
+      "lat": 31.26536,
+      "lines": [
+        "14"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_db3fc86b6249",
+      "name": "九亭",
+      "lon": 121.31942,
+      "lat": 31.13725,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_fd129b77c8e8",
+      "name": "书院",
+      "lon": 121.85052,
+      "lat": 30.95926,
+      "lines": [
+        "16"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_dd138f219699",
+      "name": "云台路",
+      "lon": 121.50044,
+      "lat": 31.18221,
+      "lines": [
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_2199dede8897",
+      "name": "云山路",
+      "lon": 121.57115,
+      "lat": 31.25097,
+      "lines": [
+        "14",
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_cf88d633b18b",
+      "name": "云锦路",
+      "lon": 121.45852,
+      "lat": 31.16649,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_96c4532d1e4c",
+      "name": "云顺路",
+      "lon": 121.60034,
+      "lat": 31.23706,
+      "lines": [
+        "14"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_c9d6fedfc0a2",
+      "name": "五洲大道",
+      "lon": 121.58921,
+      "lat": 31.30257,
+      "lines": [
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_efe1615055d3",
+      "name": "五莲路",
+      "lon": 121.58787,
+      "lat": 31.27202,
+      "lines": [
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e350882f0ec1",
+      "name": "五角场",
+      "lon": 121.51463,
+      "lat": 31.29804,
+      "lines": [
+        "10"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_ea5262253178",
+      "name": "交通大学",
+      "lon": 121.43525,
+      "lat": 31.20221,
+      "lines": [
+        "10",
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_4c99e50127af",
+      "name": "人民广场",
+      "lon": 121.47511,
+      "lat": 31.23269,
+      "lines": [
+        "1",
+        "2",
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_5f30ad53e745",
+      "name": "伊犁路",
+      "lon": 121.4039,
+      "lat": 31.19888,
+      "lines": [
+        "10"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_9e7814ebd957",
+      "name": "佘山",
+      "lon": 121.22969,
+      "lat": 31.1041,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_0cab8013dd27",
+      "name": "元江路",
+      "lon": 121.4319,
+      "lat": 31.06282,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_897c02385149",
+      "name": "兆丰路",
+      "lon": 121.15032,
+      "lat": 31.28905,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_97294d5fd6a2",
+      "name": "光明路",
+      "lon": 121.11719,
+      "lat": 31.29621,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_8bd41dd022be",
+      "name": "共富新村",
+      "lon": 121.43406,
+      "lat": 31.35508,
+      "lines": [
+        "1"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_39f5d6c1cf44",
+      "name": "共康路",
+      "lon": 121.44706,
+      "lat": 31.31894,
+      "lines": [
+        "1"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_6921525a8093",
+      "name": "凌兆新村",
+      "lon": 121.48966,
+      "lat": 31.1413,
+      "lines": [
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_fe71211684c4",
+      "name": "凌空路",
+      "lon": 121.7241,
+      "lat": 31.19286,
+      "lines": [
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_4eed84a8ab99",
+      "name": "刘行",
+      "lon": 121.36238,
+      "lat": 31.35759,
+      "lines": [
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_ca0416f86d60",
+      "name": "创新中路",
+      "lon": 121.67371,
+      "lat": 31.21387,
+      "lines": [
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_706d60a71913",
+      "name": "剑川路",
+      "lon": 121.41658,
+      "lat": 31.02648,
+      "lines": [
+        "5"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_981420091830",
+      "name": "北中路",
+      "lon": 121.56136,
+      "lat": 31.18276,
+      "lines": [
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_4c131f5c2dd9",
+      "name": "北新泾",
+      "lon": 121.374,
+      "lat": 31.21639,
+      "lines": [
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_f67b8c9083fc",
+      "name": "北桥",
+      "lon": 121.41005,
+      "lat": 31.04511,
+      "lines": [
+        "5"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_067b4186546c",
+      "name": "北洋泾路",
+      "lon": 121.55231,
+      "lat": 31.23915,
+      "lines": [
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_2a48e8f8955d",
+      "name": "北蔡",
+      "lon": 121.55202,
+      "lat": 31.18013,
+      "lines": [
+        "13"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_94c4c69b9329",
+      "name": "华东理工大学",
+      "lon": 121.42899,
+      "lat": 31.14426,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_c3124f792838",
+      "name": "华夏东路",
+      "lon": 121.68097,
+      "lat": 31.19657,
+      "lines": [
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_cb9afbfafa46",
+      "name": "华夏中路",
+      "lon": 121.58311,
+      "lat": 31.17576,
+      "lines": [
+        "13",
+        "16"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_98172a09f6f4",
+      "name": "华夏西路",
+      "lon": 121.51454,
+      "lat": 31.14988,
+      "lines": [
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_9a907ff9fba5",
+      "name": "华鹏路",
+      "lon": 121.52657,
+      "lat": 31.17628,
+      "lines": [
+        "13"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_98a93e09cef9",
+      "name": "南京东路",
+      "lon": 121.48463,
+      "lat": 31.2381,
+      "lines": [
+        "10",
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_15369c572f9a",
+      "name": "南京西路",
+      "lon": 121.45997,
+      "lat": 31.22985,
+      "lines": [
+        "12",
+        "13",
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_07b5b5423761",
+      "name": "南大路",
+      "lon": 121.38035,
+      "lat": 31.29926,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_50f67ee1fb0d",
+      "name": "南浦大桥",
+      "lon": 121.49972,
+      "lat": 31.2085,
+      "lines": [
+        "4"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_db356a7b7d13",
+      "name": "南翔",
+      "lon": 121.32314,
+      "lat": 31.29695,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_c39d11efbd58",
+      "name": "南陈路",
+      "lon": 121.39842,
+      "lat": 31.32174,
+      "lines": [
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_f2b8c98990f1",
+      "name": "博兴路",
+      "lon": 121.58669,
+      "lat": 31.26352,
+      "lines": [
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_506ab2c74db0",
+      "name": "友谊西路",
+      "lon": 121.42795,
+      "lat": 31.3813,
+      "lines": [
+        "1"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_be2189ef7d4c",
+      "name": "友谊路",
+      "lon": 121.47592,
+      "lat": 31.40402,
+      "lines": [
+        "3"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_20ba0231fab1",
+      "name": "双柏路",
+      "lon": 121.42175,
+      "lat": 31.08321,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_243854eaecc9",
+      "name": "双江路",
+      "lon": 121.53942,
+      "lat": 31.3536,
+      "lines": [
+        "10"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_f300188d62f3",
+      "name": "古浪路",
+      "lon": 121.39222,
+      "lat": 31.28451,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_c663588e008c",
+      "name": "台儿庄路",
+      "lon": 121.59746,
+      "lat": 31.25283,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_2480ec160155",
+      "name": "合川路",
+      "lon": 121.38477,
+      "lat": 31.16654,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_cc40678b4550",
+      "name": "同济大学",
+      "lon": 121.50636,
+      "lat": 31.28209,
+      "lines": [
+        "10"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_1c8809b60c73",
+      "name": "后滩",
+      "lon": 121.47376,
+      "lat": 31.17192,
+      "lines": [
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_525df746e45a",
+      "name": "向城路",
+      "lon": 121.53208,
+      "lat": 31.22228,
+      "lines": [
+        "4"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_d8ced2cc3ec2",
+      "name": "吴中路",
+      "lon": 121.4139,
+      "lat": 31.18435,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_51e9776f443d",
+      "name": "周浦",
+      "lon": 121.56761,
+      "lat": 31.11413,
+      "lines": [
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_93a9615afbb0",
+      "name": "周浦东",
+      "lon": 121.60689,
+      "lat": 31.11004,
+      "lines": [
+        "16"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_4181de0687a8",
+      "name": "呼兰路",
+      "lon": 121.43771,
+      "lat": 31.3397,
+      "lines": [
+        "1",
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_35d03d10f0ee",
+      "name": "唐镇",
+      "lon": 121.65627,
+      "lat": 31.21411,
+      "lines": [
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_562950ccd0d1",
+      "name": "商城路",
+      "lon": 121.51627,
+      "lat": 31.23026,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_ac1853797b42",
+      "name": "嘉善路",
+      "lon": 121.4607,
+      "lat": 31.20282,
+      "lines": [
+        "12",
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_94e5f5eb4277",
+      "name": "嘉定新城",
+      "lon": 121.25429,
+      "lat": 31.33006,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_1028f64e316b",
+      "name": "嘉怡路",
+      "lon": 121.3457,
+      "lat": 31.25919,
+      "lines": [
+        "14"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_cf13920ad09b",
+      "name": "嘉松中路",
+      "lon": 121.22392,
+      "lat": 31.1641,
+      "lines": [
+        "17"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_b7ffdfa44d13",
+      "name": "四川北路",
+      "lon": 121.48421,
+      "lat": 31.25203,
+      "lines": [
+        "10"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_003f585eb451",
+      "name": "四平路",
+      "lon": 121.50149,
+      "lat": 31.27488,
+      "lines": [
+        "10",
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_3c4291f488b1",
+      "name": "国家会展中心(17号线)",
+      "lon": 121.29304,
+      "lat": 31.19168,
+      "lines": [
+        "17"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_b4e34630f2b2",
+      "name": "国家会展中心(2号线)",
+      "lon": 121.2992,
+      "lat": 31.18837,
+      "lines": [
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_9e0fb5c756df",
+      "name": "国帆路",
+      "lon": 121.51317,
+      "lat": 31.33955,
+      "lines": [
+        "10"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e89073fd0dc6",
+      "name": "国权路",
+      "lon": 121.51002,
+      "lat": 31.28928,
+      "lines": [
+        "10",
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_0390b4770ee6",
+      "name": "国际客运中心",
+      "lon": 121.49816,
+      "lat": 31.25016,
+      "lines": [
+        "12"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_98fcdee2e69c",
+      "name": "场中路",
+      "lon": 121.41346,
+      "lat": 31.30368,
+      "lines": [
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_314ccb1e0885",
+      "name": "基隆路",
+      "lon": 121.59041,
+      "lat": 31.35131,
+      "lines": [
+        "10"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_a3b204309243",
+      "name": "塘桥",
+      "lon": 121.51869,
+      "lat": 31.20976,
+      "lines": [
+        "4"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_70c334e78270",
+      "name": "复兴岛",
+      "lon": 121.56131,
+      "lat": 31.28078,
+      "lines": [
+        "12"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_2f08774559a7",
+      "name": "复旦大学",
+      "lon": 121.49953,
+      "lat": 31.29635,
+      "lines": [
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_9462ca488dda",
+      "name": "外环路",
+      "lon": 121.39302,
+      "lat": 31.1209,
+      "lines": [
+        "1"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_9192860efdef",
+      "name": "外高桥保税区北",
+      "lon": 121.58693,
+      "lat": 31.3478,
+      "lines": [
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_7e80801f50a7",
+      "name": "外高桥保税区南",
+      "lon": 121.60196,
+      "lat": 31.32158,
+      "lines": [
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_dbee0f2b55b5",
+      "name": "大世界",
+      "lon": 121.47918,
+      "lat": 31.22739,
+      "lines": [
+        "14",
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_6bdf174c3b54",
+      "name": "大华三路",
+      "lon": 121.42295,
+      "lat": 31.27405,
+      "lines": [
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_78f43071723d",
+      "name": "大场镇",
+      "lon": 121.41616,
+      "lat": 31.29326,
+      "lines": [
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_c327012daf10",
+      "name": "大木桥路",
+      "lon": 121.46328,
+      "lat": 31.19406,
+      "lines": [
+        "12",
+        "4"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_0424d45bd135",
+      "name": "大柏树",
+      "lon": 121.48322,
+      "lat": 31.28943,
+      "lines": [
+        "3"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_40225fb59059",
+      "name": "大渡河路",
+      "lon": 121.39443,
+      "lat": 31.23175,
+      "lines": [
+        "13",
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_845ad9092d9c",
+      "name": "大连路",
+      "lon": 121.51309,
+      "lat": 31.25794,
+      "lines": [
+        "12",
+        "4"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e010b2ad24d9",
+      "name": "天潼路",
+      "lon": 121.48232,
+      "lat": 31.24382,
+      "lines": [
+        "10",
+        "12"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_4c1ed0d3eba8",
+      "name": "奉浦大道",
+      "lon": 121.44898,
+      "lat": 30.94205,
+      "lines": [
+        "5"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_ea40442b0275",
+      "name": "奉贤新城",
+      "lon": 121.49629,
+      "lat": 30.91392,
+      "lines": [
+        "5"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_06ef9958f9ad",
+      "name": "姚虹路",
+      "lon": 121.40641,
+      "lat": 31.19155,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_2b92585fcbea",
+      "name": "威宁路",
+      "lon": 121.38729,
+      "lat": 31.21487,
+      "lines": [
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_ebe4858dbbfa",
+      "name": "娄山关路",
+      "lon": 121.40406,
+      "lat": 31.21116,
+      "lines": [
+        "15",
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_081a4cea3ee4",
+      "name": "嫩江路",
+      "lon": 121.53195,
+      "lat": 31.3148,
+      "lines": [
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_f5861537d93b",
+      "name": "学林路",
+      "lon": 121.61436,
+      "lat": 31.18348,
+      "lines": [
+        "13"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_1b14c4f92d23",
+      "name": "宁国路",
+      "lon": 121.53235,
+      "lat": 31.26857,
+      "lines": [
+        "12"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e3c58255db8a",
+      "name": "安亭",
+      "lon": 121.16199,
+      "lat": 31.28849,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_074954e90e59",
+      "name": "宋园路",
+      "lon": 121.41208,
+      "lat": 31.19654,
+      "lines": [
+        "10"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_02d371bfca2b",
+      "name": "定边路",
+      "lon": 121.3624,
+      "lat": 31.25639,
+      "lines": [
+        "14"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_f34ac067c29d",
+      "name": "宜山路",
+      "lon": 121.42719,
+      "lat": 31.18672,
+      "lines": [
+        "3",
+        "4",
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_f82a5e04c07c",
+      "name": "宝安公路",
+      "lon": 121.43091,
+      "lat": 31.36955,
+      "lines": [
+        "1"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_390257dd822b",
+      "name": "宝山路",
+      "lon": 121.4763,
+      "lat": 31.25152,
+      "lines": [
+        "3",
+        "4"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_bc4fafbe7ed8",
+      "name": "宝杨路",
+      "lon": 121.47957,
+      "lat": 31.39532,
+      "lines": [
+        "3"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_32a5b9a7af78",
+      "name": "富锦路",
+      "lon": 121.42466,
+      "lat": 31.39226,
+      "lines": [
+        "1"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e8ad3c7635da",
+      "name": "封浜",
+      "lon": 121.29701,
+      "lat": 31.26749,
+      "lines": [
+        "14"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_dc26963e8192",
+      "name": "小南门",
+      "lon": 121.4984,
+      "lat": 31.21687,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_96318e411173",
+      "name": "岚皋路",
+      "lon": 121.42194,
+      "lat": 31.2562,
+      "lines": [
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_78e1268d26b0",
+      "name": "川沙",
+      "lon": 121.69821,
+      "lat": 31.18674,
+      "lines": [
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_989d7f6c7524",
+      "name": "巨峰路",
+      "lon": 121.58836,
+      "lat": 31.28068,
+      "lines": [
+        "12",
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_4c9e852dbcb4",
+      "name": "市光路",
+      "lon": 121.53193,
+      "lat": 31.32272,
+      "lines": [
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_256118bfdc77",
+      "name": "常熟路",
+      "lon": 121.44914,
+      "lat": 31.21352,
+      "lines": [
+        "1",
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_bfc689b7f46b",
+      "name": "平凉路",
+      "lon": 121.5267,
+      "lat": 31.25904,
+      "lines": [
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_68ac0f3f3a6c",
+      "name": "广兰路",
+      "lon": 121.62107,
+      "lat": 31.21105,
+      "lines": [
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_9c42eda8ce23",
+      "name": "康恒路",
+      "lon": 121.5537,
+      "lat": 31.15423,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_de7b37b56448",
+      "name": "康文路",
+      "lon": 121.41933,
+      "lat": 31.33532,
+      "lines": [
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_06fcac95acfb",
+      "name": "康新公路",
+      "lon": 121.6172,
+      "lat": 31.13044,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_053bc3b147ff",
+      "name": "康桥",
+      "lon": 121.56731,
+      "lat": 31.13424,
+      "lines": [
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_c38c4505dc3c",
+      "name": "延吉中路",
+      "lon": 121.53494,
+      "lat": 31.28854,
+      "lines": [
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_c722965705ba",
+      "name": "延安西路",
+      "lon": 121.41706,
+      "lat": 31.20962,
+      "lines": [
+        "3",
+        "4"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_188572f0ebaa",
+      "name": "延长路",
+      "lon": 121.45533,
+      "lat": 31.27167,
+      "lines": [
+        "1"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_bd9ba37ed22d",
+      "name": "张华浜",
+      "lon": 121.49867,
+      "lat": 31.35802,
+      "lines": [
+        "3"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_258a09045ff4",
+      "name": "张江路",
+      "lon": 121.62918,
+      "lat": 31.18913,
+      "lines": [
+        "13"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_56943d016702",
+      "name": "张江高科",
+      "lon": 121.58749,
+      "lat": 31.20187,
+      "lines": [
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_df990939b024",
+      "name": "彭浦新村",
+      "lon": 121.44864,
+      "lat": 31.3066,
+      "lines": [
+        "1"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_f5aea4777d35",
+      "name": "徐家汇",
+      "lon": 121.4366,
+      "lat": 31.19551,
+      "lines": [
+        "1",
+        "11",
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_7d8ab3047a0f",
+      "name": "徐泾北城",
+      "lon": 121.24167,
+      "lat": 31.17552,
+      "lines": [
+        "17"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_10becb0ac85f",
+      "name": "徐盈路",
+      "lon": 121.25398,
+      "lat": 31.1781,
+      "lines": [
+        "17"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_064cb68beb6a",
+      "name": "御桥",
+      "lon": 121.57091,
+      "lat": 31.15813,
+      "lines": [
+        "11",
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_a117ba15876f",
+      "name": "德平路",
+      "lon": 121.56424,
+      "lat": 31.2454,
+      "lines": [
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_ab95f9b57470",
+      "name": "惠南",
+      "lon": 121.76168,
+      "lat": 31.05383,
+      "lines": [
+        "16"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_308b78f9484e",
+      "name": "惠南东",
+      "lon": 121.7938,
+      "lat": 31.02645,
+      "lines": [
+        "16"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_2c416f34c1ec",
+      "name": "成山路",
+      "lon": 121.49622,
+      "lat": 31.17074,
+      "lines": [
+        "13",
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_1a5c82c2da12",
+      "name": "打浦桥",
+      "lon": 121.46868,
+      "lat": 31.20631,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_53f613a8127c",
+      "name": "抚顺路",
+      "lon": 121.51579,
+      "lat": 31.28366,
+      "lines": [
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_d0ad312ce4ef",
+      "name": "提篮桥",
+      "lon": 121.5068,
+      "lat": 31.25352,
+      "lines": [
+        "12"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_2aa34c303b77",
+      "name": "新场",
+      "lon": 121.64898,
+      "lat": 31.04556,
+      "lines": [
+        "16"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_6996dc8e5b63",
+      "name": "新村路",
+      "lon": 121.42267,
+      "lat": 31.26385,
+      "lines": [
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_15d6ba61914b",
+      "name": "新江湾城",
+      "lon": 121.50695,
+      "lat": 31.3285,
+      "lines": [
+        "10"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e7dedf0f7e57",
+      "name": "新闸路",
+      "lon": 121.46815,
+      "lat": 31.23837,
+      "lines": [
+        "1"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_8f15fc52bbf6",
+      "name": "昌吉东路",
+      "lon": 121.20038,
+      "lat": 31.29362,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_eb3de33d1c45",
+      "name": "昌平路",
+      "lon": 121.44262,
+      "lat": 31.23375,
+      "lines": [
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_2971ac554426",
+      "name": "昌邑路",
+      "lon": 121.5401,
+      "lat": 31.24394,
+      "lines": [
+        "14",
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_d4ff042f9d5c",
+      "name": "星中路",
+      "lon": 121.3689,
+      "lat": 31.15811,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_4d2144ab8a25",
+      "name": "春申路",
+      "lon": 121.38582,
+      "lat": 31.09825,
+      "lines": [
+        "5"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_72c21d098af3",
+      "name": "景洪路",
+      "lon": 121.44431,
+      "lat": 31.10982,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_35f42e86dd72",
+      "name": "景西路",
+      "lon": 121.41876,
+      "lat": 31.09973,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_5d9638cc9caa",
+      "name": "曙建路",
+      "lon": 121.4179,
+      "lat": 31.09062,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_92665f085d0b",
+      "name": "曲阜路",
+      "lon": 121.47154,
+      "lat": 31.24231,
+      "lines": [
+        "12",
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_7c1dc927d154",
+      "name": "曲阳路",
+      "lon": 121.49114,
+      "lat": 31.27652,
+      "lines": [
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_1e24dd48345c",
+      "name": "曹杨路",
+      "lon": 121.4177,
+      "lat": 31.2393,
+      "lines": [
+        "11",
+        "14",
+        "3",
+        "4"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_009d97f73def",
+      "name": "曹路",
+      "lon": 121.68315,
+      "lat": 31.2713,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_9d783460b40e",
+      "name": "望园路",
+      "lon": 121.48358,
+      "lat": 30.93194,
+      "lines": [
+        "5"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_a12e5f7a505a",
+      "name": "朱家角",
+      "lon": 121.04899,
+      "lat": 31.10059,
+      "lines": [
+        "17"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e761bceaf4e4",
+      "name": "朱梅路",
+      "lon": 121.4378,
+      "lat": 31.12436,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e57fcc409e87",
+      "name": "李子园",
+      "lon": 121.38997,
+      "lat": 31.26902,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_f2b8fb3a6ba8",
+      "name": "杨思",
+      "lon": 121.49344,
+      "lat": 31.16105,
+      "lines": [
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_18106d813d3a",
+      "name": "杨树浦路",
+      "lon": 121.51721,
+      "lat": 31.25193,
+      "lines": [
+        "4"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_196e8c4b79a1",
+      "name": "杨高中路",
+      "lon": 121.54866,
+      "lat": 31.22751,
+      "lines": [
+        "18",
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_a8343d0db3aa",
+      "name": "杨高北路",
+      "lon": 121.60296,
+      "lat": 31.28009,
+      "lines": [
+        "12"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_a57fe3194537",
+      "name": "杨高南路",
+      "lon": 121.52454,
+      "lat": 31.18761,
+      "lines": [
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_f30042f926d6",
+      "name": "松江体育中心",
+      "lon": 121.23055,
+      "lat": 31.01601,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_352c8999de20",
+      "name": "松江大学城",
+      "lon": 121.23258,
+      "lat": 31.05398,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_69367f81926c",
+      "name": "松江新城",
+      "lon": 121.23074,
+      "lat": 31.03029,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_836a24a8ee87",
+      "name": "枫桥路",
+      "lon": 121.4114,
+      "lat": 31.24185,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_0bf67213f78e",
+      "name": "桂林公园",
+      "lon": 121.41965,
+      "lat": 31.16699,
+      "lines": [
+        "12",
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_919904423e13",
+      "name": "桂林路",
+      "lon": 121.41806,
+      "lat": 31.17479,
+      "lines": [
+        "15",
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_db1d01830299",
+      "name": "桂桥路",
+      "lon": 121.63509,
+      "lat": 31.24942,
+      "lines": [
+        "14"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_fdcfa4858837",
+      "name": "桃浦新村",
+      "lon": 121.34962,
+      "lat": 31.2816,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_13deb22e35d5",
+      "name": "梅岭北路",
+      "lon": 121.397,
+      "lat": 31.2433,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_43e72da4b12a",
+      "name": "歇浦路",
+      "lon": 121.55151,
+      "lat": 31.25073,
+      "lines": [
+        "14"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_61ae9e84fc27",
+      "name": "武威东路",
+      "lon": 121.39209,
+      "lat": 31.27565,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_048a87986751",
+      "name": "武威路",
+      "lon": 121.36468,
+      "lat": 31.27665,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_4e94151d7467",
+      "name": "武宁路",
+      "lon": 121.4305,
+      "lat": 31.23435,
+      "lines": [
+        "13",
+        "14"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_5d68042ff823",
+      "name": "武定路",
+      "lon": 121.43616,
+      "lat": 31.2273,
+      "lines": [
+        "14"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_2b623bf10bce",
+      "name": "殷高东路",
+      "lon": 121.5068,
+      "lat": 31.32177,
+      "lines": [
+        "10"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_a760923efa66",
+      "name": "殷高西路",
+      "lon": 121.48486,
+      "lat": 31.32,
+      "lines": [
+        "3"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_7310b43d3c92",
+      "name": "殷高路",
+      "lon": 121.49556,
+      "lat": 31.32171,
+      "lines": [
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_7537a1373a04",
+      "name": "民生路",
+      "lon": 121.54353,
+      "lat": 31.23585,
+      "lines": [
+        "18",
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_c7223db3427d",
+      "name": "民雷路",
+      "lon": 121.66813,
+      "lat": 31.26834,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_6dc08645219f",
+      "name": "水产路",
+      "lon": 121.48825,
+      "lat": 31.3813,
+      "lines": [
+        "3"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_deadc48dda4c",
+      "name": "水城路",
+      "lon": 121.39226,
+      "lat": 31.19948,
+      "lines": [
+        "10"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_7499c410a8e0",
+      "name": "永德路",
+      "lon": 121.4432,
+      "lat": 31.03915,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_61c677cec0d1",
+      "name": "汇臻路",
+      "lon": 121.52456,
+      "lat": 31.02525,
+      "lines": [
+        "pujiang"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_451578db76d0",
+      "name": "汇金路",
+      "lon": 121.15166,
+      "lat": 31.16122,
+      "lines": [
+        "17"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_05699dd8cc5a",
+      "name": "汉中路",
+      "lon": 121.4587,
+      "lat": 31.24188,
+      "lines": [
+        "1",
+        "12",
+        "13"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_b5a98f34a8ef",
+      "name": "江宁路",
+      "lon": 121.44483,
+      "lat": 31.24428,
+      "lines": [
+        "13"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_ea73b13ff3d3",
+      "name": "江川路",
+      "lon": 121.42347,
+      "lat": 31.00543,
+      "lines": [
+        "5"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_c0b2a96ff598",
+      "name": "江月路",
+      "lon": 121.5086,
+      "lat": 31.08425,
+      "lines": [
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_edcd56019b6b",
+      "name": "江杨北路",
+      "lon": 121.43982,
+      "lat": 31.40786,
+      "lines": [
+        "3"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_9dbebb598881",
+      "name": "江浦公园",
+      "lon": 121.5237,
+      "lat": 31.26457,
+      "lines": [
+        "12",
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_29d2a5caf605",
+      "name": "江浦路",
+      "lon": 121.51838,
+      "lat": 31.27495,
+      "lines": [
+        "18",
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_d58baa0b2f58",
+      "name": "江湾体育场",
+      "lon": 121.51331,
+      "lat": 31.30429,
+      "lines": [
+        "10"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_775ce05da2f8",
+      "name": "江湾镇",
+      "lon": 121.48506,
+      "lat": 31.30557,
+      "lines": [
+        "3"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_6f7a9c21bc8a",
+      "name": "江苏路",
+      "lon": 121.43064,
+      "lat": 31.22041,
+      "lines": [
+        "11",
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_1391d61295f3",
+      "name": "汶水路",
+      "lon": 121.45025,
+      "lat": 31.29256,
+      "lines": [
+        "1"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_2742765cce45",
+      "name": "沈杜公路",
+      "lon": 121.51227,
+      "lat": 31.06143,
+      "lines": [
+        "8",
+        "pujiang"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_fad2e2d227e4",
+      "name": "沈梅路",
+      "lon": 121.58059,
+      "lat": 31.09111,
+      "lines": [
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_8d25fcd98d59",
+      "name": "泗泾",
+      "lon": 121.26025,
+      "lat": 31.11827,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_227918f0b6b9",
+      "name": "洞泾",
+      "lon": 121.23047,
+      "lat": 31.08449,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_1c62cdd48c82",
+      "name": "洲海路",
+      "lon": 121.5894,
+      "lat": 31.31223,
+      "lines": [
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e28a2ad12b22",
+      "name": "浦三路",
+      "lon": 121.53901,
+      "lat": 31.15086,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_44ffd6bb19b0",
+      "name": "浦东1号2号航站楼",
+      "lon": 121.80559,
+      "lat": 31.15096,
+      "lines": [
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_7cb1ed03294b",
+      "name": "浦东南路",
+      "lon": 121.51241,
+      "lat": 31.23853,
+      "lines": [
+        "14"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_b7aa1a2ac45d",
+      "name": "浦东南路(原东昌路)",
+      "lon": 121.51556,
+      "lat": 31.23327,
+      "lines": [
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_3b008ee76ef4",
+      "name": "浦东大道",
+      "lon": 121.5193,
+      "lat": 31.24031,
+      "lines": [
+        "14",
+        "4"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_821dd40e7cee",
+      "name": "浦东足球场",
+      "lon": 121.61543,
+      "lat": 31.24164,
+      "lines": [
+        "14"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_fff26ec71572",
+      "name": "浦江镇",
+      "lon": 121.50627,
+      "lat": 31.09659,
+      "lines": [
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_6a29ba132d06",
+      "name": "浦电路",
+      "lon": 121.52935,
+      "lat": 31.22015,
+      "lines": [
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_43e4e667ed84",
+      "name": "浦航路",
+      "lon": 121.53059,
+      "lat": 31.04099,
+      "lines": [
+        "pujiang"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_6df2c2436af3",
+      "name": "海伦路",
+      "lon": 121.4887,
+      "lat": 31.2593,
+      "lines": [
+        "10",
+        "4"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_442c06737351",
+      "name": "海天三路",
+      "lon": 121.79688,
+      "lat": 31.16846,
+      "lines": [
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_03dbe6f6ed85",
+      "name": "淀山湖大道",
+      "lon": 121.08213,
+      "lat": 31.13446,
+      "lines": [
+        "17"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_b8bffaa43fe6",
+      "name": "淞发路",
+      "lon": 121.50039,
+      "lat": 31.34513,
+      "lines": [
+        "3"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_211d50dc5e6d",
+      "name": "淞滨路",
+      "lon": 121.49282,
+      "lat": 31.37093,
+      "lines": [
+        "3"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_437e31ab0e5d",
+      "name": "淞虹路",
+      "lon": 121.35954,
+      "lat": 31.21823,
+      "lines": [
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_6da4ee14a9e0",
+      "name": "淮海中路",
+      "lon": 121.46436,
+      "lat": 31.22006,
+      "lines": [
+        "13"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_17a07142e2d0",
+      "name": "港城路",
+      "lon": 121.57502,
+      "lat": 31.35322,
+      "lines": [
+        "10",
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_005c6cbae273",
+      "name": "源深体育中心",
+      "lon": 121.53464,
+      "lat": 31.233,
+      "lines": [
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_b7282ffc2700",
+      "name": "源深路",
+      "lon": 121.53102,
+      "lat": 31.24132,
+      "lines": [
+        "14"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_c388b6aa87d0",
+      "name": "滴水湖",
+      "lon": 121.92958,
+      "lat": 30.90724,
+      "lines": [
+        "16"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_1dcd540cbc68",
+      "name": "漕宝路",
+      "lon": 121.43314,
+      "lat": 31.16834,
+      "lines": [
+        "1",
+        "12"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_d7917d1484c6",
+      "name": "漕河泾开发区",
+      "lon": 121.39777,
+      "lat": 31.17064,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_f602e9e5dfa5",
+      "name": "漕溪路",
+      "lon": 121.43841,
+      "lat": 31.17675,
+      "lines": [
+        "3"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_7b6919ebc708",
+      "name": "漕盈路",
+      "lon": 121.09689,
+      "lat": 31.16047,
+      "lines": [
+        "17"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_5080f7cc48f8",
+      "name": "潘广路",
+      "lon": 121.35585,
+      "lat": 31.36418,
+      "lines": [
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_2ccb2888de44",
+      "name": "灵岩南路",
+      "lon": 121.49529,
+      "lat": 31.14867,
+      "lines": [
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_5552aacbdbcd",
+      "name": "爱国路",
+      "lon": 121.55266,
+      "lat": 31.27979,
+      "lines": [
+        "12"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_6b1c17ab537a",
+      "name": "爱辉路",
+      "lon": 121.44933,
+      "lat": 31.34415,
+      "lines": [
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_5c3ce2d10885",
+      "name": "环城东路",
+      "lon": 121.4632,
+      "lat": 30.93117,
+      "lines": [
+        "5"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_7437dc2993b3",
+      "name": "申江路",
+      "lon": 121.62686,
+      "lat": 31.28023,
+      "lines": [
+        "12"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_4e4f57190f68",
+      "name": "真光路",
+      "lon": 121.38416,
+      "lat": 31.25328,
+      "lines": [
+        "14"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_1cbd7ae09cef",
+      "name": "真北路",
+      "lon": 121.38195,
+      "lat": 31.23223,
+      "lines": [
+        "13"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_d700863244eb",
+      "name": "真如",
+      "lon": 121.40722,
+      "lat": 31.25077,
+      "lines": [
+        "11",
+        "14"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_1381c8c8a82a",
+      "name": "真新新村",
+      "lon": 121.37195,
+      "lat": 31.25557,
+      "lines": [
+        "14"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_0e137c392909",
+      "name": "石龙路",
+      "lon": 121.44321,
+      "lat": 31.15795,
+      "lines": [
+        "3"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_151102343204",
+      "name": "祁华路",
+      "lon": 121.37353,
+      "lat": 31.32239,
+      "lines": [
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_d64d8779b71b",
+      "name": "祁安路",
+      "lon": 121.38481,
+      "lat": 31.29156,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_8e509e509743",
+      "name": "祁连山南路",
+      "lon": 121.36728,
+      "lat": 31.23763,
+      "lines": [
+        "13"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e93df07357b6",
+      "name": "祁连山路",
+      "lon": 121.37604,
+      "lat": 31.27165,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_d5d29797ddf4",
+      "name": "秀沿路",
+      "lon": 121.59839,
+      "lat": 31.13813,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_0e14f0cdac8e",
+      "name": "紫竹高新区",
+      "lon": 121.45122,
+      "lat": 31.02319,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_fedd851df53c",
+      "name": "繁荣路",
+      "lon": 121.57055,
+      "lat": 31.10255,
+      "lines": [
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_1424621f284a",
+      "name": "红宝石路",
+      "lon": 121.39837,
+      "lat": 31.19886,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_2a6d391e9510",
+      "name": "罗南新村",
+      "lon": 121.35747,
+      "lat": 31.38883,
+      "lines": [
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_130ad76f7518",
+      "name": "罗山路",
+      "lon": 121.59315,
+      "lat": 31.15326,
+      "lines": [
+        "11",
+        "16"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_ebfd9055d4cf",
+      "name": "罗秀路",
+      "lon": 121.43581,
+      "lat": 31.13155,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_70d1e3281b2d",
+      "name": "美兰湖",
+      "lon": 121.34989,
+      "lat": 31.40189,
+      "lines": [
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_f55f8c9aa2be",
+      "name": "翔殷路",
+      "lon": 121.53197,
+      "lat": 31.305,
+      "lines": [
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_61451d420b50",
+      "name": "耀华路",
+      "lon": 121.49461,
+      "lat": 31.17851,
+      "lines": [
+        "7",
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_720c0492fc1a",
+      "name": "老西门",
+      "lon": 121.48379,
+      "lat": 31.21901,
+      "lines": [
+        "10",
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_1459b093b3dc",
+      "name": "联航路",
+      "lon": 121.51059,
+      "lat": 31.07357,
+      "lines": [
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_d9829803659a",
+      "name": "肇嘉浜路",
+      "lon": 121.45021,
+      "lat": 31.19944,
+      "lines": [
+        "7",
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_c96f09a600c3",
+      "name": "自然博物馆",
+      "lon": 121.46237,
+      "lat": 31.23645,
+      "lines": [
+        "13"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e8adfe0e0aea",
+      "name": "航头",
+      "lon": 121.59608,
+      "lat": 31.0373,
+      "lines": [
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_05a649ab9cec",
+      "name": "航头东",
+      "lon": 121.61749,
+      "lat": 31.05492,
+      "lines": [
+        "16"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_2f0c9442727d",
+      "name": "航津路",
+      "lon": 121.59397,
+      "lat": 31.33537,
+      "lines": [
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_bdc44bbd98cd",
+      "name": "芦恒路",
+      "lon": 121.49826,
+      "lat": 31.11907,
+      "lines": [
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_6d0dba067a6b",
+      "name": "花木路",
+      "lon": 121.56275,
+      "lat": 31.21121,
+      "lines": [
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_5b32c43ee56d",
+      "name": "花桥",
+      "lon": 121.10441,
+      "lat": 31.29879,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_c76cd9977f09",
+      "name": "芳华路",
+      "lon": 121.55012,
+      "lat": 31.19311,
+      "lines": [
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_0195697e29fb",
+      "name": "芳甸路",
+      "lon": 121.55843,
+      "lat": 31.23184,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_17eed350aa8c",
+      "name": "芳芯路",
+      "lon": 121.55923,
+      "lat": 31.19116,
+      "lines": [
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_d884f3dfb240",
+      "name": "莘庄",
+      "lon": 121.38537,
+      "lat": 31.11115,
+      "lines": [
+        "1",
+        "5"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_86819b11f593",
+      "name": "莲溪路",
+      "lon": 121.56641,
+      "lat": 31.16911,
+      "lines": [
+        "13",
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_1e96803d2732",
+      "name": "莲花路",
+      "lon": 121.40291,
+      "lat": 31.1309,
+      "lines": [
+        "1"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_f64e6d73c762",
+      "name": "萧塘",
+      "lon": 121.44186,
+      "lat": 30.96589,
+      "lines": [
+        "5"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_414b8746a29e",
+      "name": "蓝天路",
+      "lon": 121.578,
+      "lat": 31.24103,
+      "lines": [
+        "14",
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_2495ab36b2e6",
+      "name": "蓝村路",
+      "lon": 121.52763,
+      "lat": 31.21167,
+      "lines": [
+        "4",
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_d6411c9c586f",
+      "name": "虹口足球场",
+      "lon": 121.47915,
+      "lat": 31.27139,
+      "lines": [
+        "3",
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_cb9b0df85c7b",
+      "name": "虹桥1号航站楼",
+      "lon": 121.34737,
+      "lat": 31.19136,
+      "lines": [
+        "10"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_cebb8039f060",
+      "name": "虹桥2号航站楼",
+      "lon": 121.32444,
+      "lat": 31.19405,
+      "lines": [
+        "10",
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_895f1d6d5ec1",
+      "name": "虹桥火车站",
+      "lon": 121.31895,
+      "lat": 31.19402,
+      "lines": [
+        "10",
+        "17",
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_cd59ae91be0d",
+      "name": "虹桥路",
+      "lon": 121.42081,
+      "lat": 31.19752,
+      "lines": [
+        "10",
+        "3",
+        "4"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_7a014f57df7b",
+      "name": "虹梅南路",
+      "lon": 121.43306,
+      "lat": 31.10384,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_d3eed30da203",
+      "name": "虹梅路",
+      "lon": 121.39725,
+      "lat": 31.16035,
+      "lines": [
+        "12"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_574e14a11921",
+      "name": "虹漕路",
+      "lon": 121.41055,
+      "lat": 31.16403,
+      "lines": [
+        "12"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e3512d8ddb44",
+      "name": "虹莘路",
+      "lon": 121.38035,
+      "lat": 31.13745,
+      "lines": [
+        "12"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_dcf1202d17d7",
+      "name": "蟠祥路·国家会计学院",
+      "lon": 121.28614,
+      "lat": 31.18139,
+      "lines": [
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_33bd2b7c8231",
+      "name": "蟠龙路",
+      "lon": 121.27864,
+      "lat": 31.18633,
+      "lines": [
+        "17"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_1075feeb6f33",
+      "name": "行知路",
+      "lon": 121.42177,
+      "lat": 31.2845,
+      "lines": [
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_bb5f8df8ffc7",
+      "name": "衡山路",
+      "lon": 121.44642,
+      "lat": 31.20453,
+      "lines": [
+        "1"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_34bf580c99c2",
+      "name": "西岑",
+      "lon": 120.96416,
+      "lat": 31.07053,
+      "lines": [
+        "17"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_a2e303188e99",
+      "name": "西渡",
+      "lon": 121.43244,
+      "lat": 30.98935,
+      "lines": [
+        "5"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_4bd5b6fb346e",
+      "name": "西藏北路",
+      "lon": 121.46882,
+      "lat": 31.26345,
+      "lines": [
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_d9436c6c4197",
+      "name": "西藏南路",
+      "lon": 121.48955,
+      "lat": 31.20197,
+      "lines": [
+        "4",
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_ed02ad9400b7",
+      "name": "豫园",
+      "lon": 121.48743,
+      "lat": 31.228,
+      "lines": [
+        "10",
+        "14"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_74ab69593c60",
+      "name": "赤峰路",
+      "lon": 121.48243,
+      "lat": 31.28125,
+      "lines": [
+        "3"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_8e181bf06aac",
+      "name": "赵巷",
+      "lon": 121.19228,
+      "lat": 31.16125,
+      "lines": [
+        "17"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_879b6058cd28",
+      "name": "迎春路",
+      "lon": 121.551,
+      "lat": 31.221,
+      "lines": [
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_eb26af47b589",
+      "name": "远东大道",
+      "lon": 121.7553,
+      "lat": 31.19938,
+      "lines": [
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_14bf83a8abe9",
+      "name": "迪士尼",
+      "lon": 121.66796,
+      "lat": 31.14126,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_5f7eb9ec18e5",
+      "name": "通南路",
+      "lon": 121.47964,
+      "lat": 31.33768,
+      "lines": [
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_6ca6226f569c",
+      "name": "通河新村",
+      "lon": 121.44155,
+      "lat": 31.33113,
+      "lines": [
+        "1"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_2770c1f2b08e",
+      "name": "邮电新村",
+      "lon": 121.49425,
+      "lat": 31.26843,
+      "lines": [
+        "10"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_40d6b862d1c5",
+      "name": "醉白池",
+      "lon": 121.22936,
+      "lat": 31.00112,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_dc7763e3a2b6",
+      "name": "野生动物园",
+      "lon": 121.69922,
+      "lat": 31.05033,
+      "lines": [
+        "16"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_c93195f82749",
+      "name": "金京路",
+      "lon": 121.61548,
+      "lat": 31.27982,
+      "lines": [
+        "12"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_6b44e9cdde8b",
+      "name": "金吉路",
+      "lon": 121.62874,
+      "lat": 31.2643,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_681d0f4ba53c",
+      "name": "金桥",
+      "lon": 121.61134,
+      "lat": 31.26085,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_70377eddcfae",
+      "name": "金桥路",
+      "lon": 121.58182,
+      "lat": 31.25708,
+      "lines": [
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_505d59d3d318",
+      "name": "金沙江西路",
+      "lon": 121.33516,
+      "lat": 31.24115,
+      "lines": [
+        "13"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_7a2c6b16c5ac",
+      "name": "金沙江路",
+      "lon": 121.4132,
+      "lat": 31.23215,
+      "lines": [
+        "13",
+        "3",
+        "4"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_727c97424482",
+      "name": "金海湖",
+      "lon": 121.49251,
+      "lat": 30.92881,
+      "lines": [
+        "5"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_948199cfbacb",
+      "name": "金海路",
+      "lon": 121.63863,
+      "lat": 31.26314,
+      "lines": [
+        "12",
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_aa535787c4b9",
+      "name": "金科路",
+      "lon": 121.60199,
+      "lat": 31.20421,
+      "lines": [
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_71c814afb20e",
+      "name": "金粤路",
+      "lon": 121.62902,
+      "lat": 31.24209,
+      "lines": [
+        "14"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_3c90ef7843bb",
+      "name": "金运路",
+      "lon": 121.31931,
+      "lat": 31.24099,
+      "lines": [
+        "13"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_aa982b189418",
+      "name": "铁力路",
+      "lon": 121.46114,
+      "lat": 31.40812,
+      "lines": [
+        "3"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_d9fa779315a1",
+      "name": "铜川路",
+      "lon": 121.39704,
+      "lat": 31.25073,
+      "lines": [
+        "14",
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_7955ee9c24ec",
+      "name": "银都路",
+      "lon": 121.39026,
+      "lat": 31.08935,
+      "lines": [
+        "5"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_d391791ff5e8",
+      "name": "锦江乐园",
+      "lon": 121.41411,
+      "lat": 31.14222,
+      "lines": [
+        "1"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_6fad982d8643",
+      "name": "锦秋路",
+      "lon": 121.38177,
+      "lat": 31.32018,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_af2e884f5558",
+      "name": "锦绣路",
+      "lon": 121.54004,
+      "lat": 31.18759,
+      "lines": [
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e78a8b21b2b2",
+      "name": "镇坪路",
+      "lon": 121.42978,
+      "lat": 31.24637,
+      "lines": [
+        "3",
+        "4",
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_ea505f3ac9b7",
+      "name": "长寿路",
+      "lon": 121.43827,
+      "lat": 31.24086,
+      "lines": [
+        "13",
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e77efd1e22e2",
+      "name": "长江南路",
+      "lon": 121.49148,
+      "lat": 31.33206,
+      "lines": [
+        "18",
+        "3"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_7208409d2b44",
+      "name": "长江西路",
+      "lon": 121.47526,
+      "lat": 31.34577,
+      "lines": [
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_b513251cb020",
+      "name": "长清路",
+      "lon": 121.48777,
+      "lat": 31.17445,
+      "lines": [
+        "13",
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_5f9cdab3c475",
+      "name": "长风公园",
+      "lon": 121.39632,
+      "lat": 31.22525,
+      "lines": [
+        "15"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_04c5ed3b8883",
+      "name": "闵瑞路",
+      "lon": 121.53032,
+      "lat": 31.04796,
+      "lines": [
+        "pujiang"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_bdc509ae381b",
+      "name": "陆家嘴",
+      "lon": 121.50213,
+      "lat": 31.23826,
+      "lines": [
+        "14",
+        "2"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_9e7f4472e610",
+      "name": "陆家浜路",
+      "lon": 121.48611,
+      "lat": 31.21179,
+      "lines": [
+        "8",
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_a1c17f1ecaf1",
+      "name": "陈春路",
+      "lon": 121.55819,
+      "lat": 31.17509,
+      "lines": [
+        "13"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_5c2a0bd0f2a7",
+      "name": "陈翔公路",
+      "lon": 121.30679,
+      "lat": 31.30648,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_5675e6455645",
+      "name": "陕西南路",
+      "lon": 121.45874,
+      "lat": 31.21515,
+      "lines": [
+        "1",
+        "10",
+        "12"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_490657145cfe",
+      "name": "隆德路",
+      "lon": 121.42358,
+      "lat": 31.23051,
+      "lines": [
+        "11",
+        "13"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_b0f4028dc2d5",
+      "name": "隆昌路",
+      "lon": 121.54469,
+      "lat": 31.27521,
+      "lines": [
+        "12"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_f8356be86443",
+      "name": "青浦新城",
+      "lon": 121.12567,
+      "lat": 31.15892,
+      "lines": [
+        "17"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_cf366e38a73d",
+      "name": "静安寺",
+      "lon": 121.44653,
+      "lat": 31.22323,
+      "lines": [
+        "14",
+        "2",
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_d7b5507c0044",
+      "name": "鞍山新村",
+      "lon": 121.50969,
+      "lat": 31.27324,
+      "lines": [
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_757b0cda0895",
+      "name": "顾唐路",
+      "lon": 121.65646,
+      "lat": 31.26607,
+      "lines": [
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_d509cfa68f28",
+      "name": "顾戴路",
+      "lon": 121.39185,
+      "lat": 31.14089,
+      "lines": [
+        "12"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_198f326e7a16",
+      "name": "顾村公园",
+      "lon": 121.37301,
+      "lat": 31.34459,
+      "lines": [
+        "15",
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_76e77fbd9bb4",
+      "name": "颛桥",
+      "lon": 121.40187,
+      "lat": 31.06701,
+      "lines": [
+        "5"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_b65fedab04e8",
+      "name": "马当路",
+      "lon": 121.47726,
+      "lat": 31.20952,
+      "lines": [
+        "13",
+        "9"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_f62144391560",
+      "name": "马陆",
+      "lon": 121.27691,
+      "lat": 31.31968,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_de6bae7f6b96",
+      "name": "高桥",
+      "lon": 121.56297,
+      "lat": 31.35262,
+      "lines": [
+        "10"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e35bf5af50bc",
+      "name": "高桥西",
+      "lon": 121.54928,
+      "lat": 31.35149,
+      "lines": [
+        "10"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_37224be0ebf2",
+      "name": "高科西路",
+      "lon": 121.50984,
+      "lat": 31.18576,
+      "lines": [
+        "6",
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_89368b493bc6",
+      "name": "高青路",
+      "lon": 121.51579,
+      "lat": 31.15991,
+      "lines": [
+        "6"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_66ad51b70e09",
+      "name": "鲁班路",
+      "lon": 121.47515,
+      "lat": 31.19922,
+      "lines": [
+        "4"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_e9ace412276f",
+      "name": "鹤沙航城",
+      "lon": 121.61124,
+      "lat": 31.0778,
+      "lines": [
+        "16"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_2f5a3a0b3423",
+      "name": "鹤涛路",
+      "lon": 121.58596,
+      "lat": 31.07186,
+      "lines": [
+        "18"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_37d7c83cedc3",
+      "name": "黄兴公园",
+      "lon": 121.53338,
+      "lat": 31.29539,
+      "lines": [
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_cd14ad86cf66",
+      "name": "黄兴路",
+      "lon": 121.5284,
+      "lat": 31.27881,
+      "lines": [
+        "8"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_826e8d2567e0",
+      "name": "黄杨路",
+      "lon": 121.59101,
+      "lat": 31.234,
+      "lines": [
+        "14"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_36e906f9de65",
+      "name": "龙华",
+      "lon": 121.45296,
+      "lat": 31.17267,
+      "lines": [
+        "11",
+        "12"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_9d44ee86082b",
+      "name": "龙华中路",
+      "lon": 121.45706,
+      "lat": 31.18438,
+      "lines": [
+        "12",
+        "7"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_fc1e616aed20",
+      "name": "龙溪路",
+      "lon": 121.38003,
+      "lat": 31.1944,
+      "lines": [
+        "10"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_6697c3e86d8f",
+      "name": "龙漕路",
+      "lon": 121.44438,
+      "lat": 31.16946,
+      "lines": [
+        "12",
+        "3"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_5620c2fc5972",
+      "name": "龙耀路",
+      "lon": 121.4597,
+      "lat": 31.15972,
+      "lines": [
+        "11"
+      ],
+      "aliases": []
+    },
+    {
+      "station_id": "shmetro_f9c08f0db046",
+      "name": "龙阳路",
+      "lon": 121.55763,
+      "lat": 31.20358,
+      "lines": [
+        "16",
+        "18",
+        "2",
+        "7"
+      ],
+      "aliases": []
+    }
+  ],
+  "edges": [
+    {
+      "a": "shmetro_d884f3dfb240",
+      "b": "shmetro_9462ca488dda",
+      "line_id": "1",
+      "distance_km": 1.306,
+      "estimated_minutes": 3.062
+    },
+    {
+      "a": "shmetro_9462ca488dda",
+      "b": "shmetro_1e96803d2732",
+      "line_id": "1",
+      "distance_km": 1.4569,
+      "estimated_minutes": 3.3
+    },
+    {
+      "a": "shmetro_1e96803d2732",
+      "b": "shmetro_d391791ff5e8",
+      "line_id": "1",
+      "distance_km": 1.6495,
+      "estimated_minutes": 3.604
+    },
+    {
+      "a": "shmetro_d391791ff5e8",
+      "b": "shmetro_7d52165edc24",
+      "line_id": "1",
+      "distance_km": 2.0462,
+      "estimated_minutes": 4.231
+    },
+    {
+      "a": "shmetro_7d52165edc24",
+      "b": "shmetro_1dcd540cbc68",
+      "line_id": "1",
+      "distance_km": 1.5582,
+      "estimated_minutes": 3.46
+    },
+    {
+      "a": "shmetro_1dcd540cbc68",
+      "b": "shmetro_d077399ad2a9",
+      "line_id": "1",
+      "distance_km": 1.6597,
+      "estimated_minutes": 3.621
+    },
+    {
+      "a": "shmetro_d077399ad2a9",
+      "b": "shmetro_f5aea4777d35",
+      "line_id": "1",
+      "distance_km": 1.4143,
+      "estimated_minutes": 3.233
+    },
+    {
+      "a": "shmetro_f5aea4777d35",
+      "b": "shmetro_bb5f8df8ffc7",
+      "line_id": "1",
+      "distance_km": 1.3705,
+      "estimated_minutes": 3.164
+    },
+    {
+      "a": "shmetro_bb5f8df8ffc7",
+      "b": "shmetro_256118bfdc77",
+      "line_id": "1",
+      "distance_km": 1.0326,
+      "estimated_minutes": 2.63
+    },
+    {
+      "a": "shmetro_256118bfdc77",
+      "b": "shmetro_5675e6455645",
+      "line_id": "1",
+      "distance_km": 0.9308,
+      "estimated_minutes": 2.47
+    },
+    {
+      "a": "shmetro_5675e6455645",
+      "b": "shmetro_2192a5276f61",
+      "line_id": "1",
+      "distance_km": 1.6612,
+      "estimated_minutes": 3.623
+    },
+    {
+      "a": "shmetro_2192a5276f61",
+      "b": "shmetro_4c99e50127af",
+      "line_id": "1",
+      "distance_km": 0.9997,
+      "estimated_minutes": 2.579
+    },
+    {
+      "a": "shmetro_4c99e50127af",
+      "b": "shmetro_e7dedf0f7e57",
+      "line_id": "1",
+      "distance_km": 0.9148,
+      "estimated_minutes": 2.444
+    },
+    {
+      "a": "shmetro_e7dedf0f7e57",
+      "b": "shmetro_05699dd8cc5a",
+      "line_id": "1",
+      "distance_km": 0.9795,
+      "estimated_minutes": 2.547
+    },
+    {
+      "a": "shmetro_05699dd8cc5a",
+      "b": "shmetro_5478c23ebe80",
+      "line_id": "1",
+      "distance_km": 0.8648,
+      "estimated_minutes": 2.365
+    },
+    {
+      "a": "shmetro_5478c23ebe80",
+      "b": "shmetro_9717ad01964d",
+      "line_id": "1",
+      "distance_km": 1.0366,
+      "estimated_minutes": 2.637
+    },
+    {
+      "a": "shmetro_9717ad01964d",
+      "b": "shmetro_188572f0ebaa",
+      "line_id": "1",
+      "distance_km": 1.4679,
+      "estimated_minutes": 3.318
+    },
+    {
+      "a": "shmetro_188572f0ebaa",
+      "b": "shmetro_ab2236236b22",
+      "line_id": "1",
+      "distance_km": 0.9666,
+      "estimated_minutes": 2.526
+    },
+    {
+      "a": "shmetro_ab2236236b22",
+      "b": "shmetro_1391d61295f3",
+      "line_id": "1",
+      "distance_km": 1.4188,
+      "estimated_minutes": 3.24
+    },
+    {
+      "a": "shmetro_1391d61295f3",
+      "b": "shmetro_df990939b024",
+      "line_id": "1",
+      "distance_km": 1.5687,
+      "estimated_minutes": 3.477
+    },
+    {
+      "a": "shmetro_df990939b024",
+      "b": "shmetro_39f5d6c1cf44",
+      "line_id": "1",
+      "distance_km": 1.3803,
+      "estimated_minutes": 3.179
+    },
+    {
+      "a": "shmetro_39f5d6c1cf44",
+      "b": "shmetro_6ca6226f569c",
+      "line_id": "1",
+      "distance_km": 1.453,
+      "estimated_minutes": 3.294
+    },
+    {
+      "a": "shmetro_6ca6226f569c",
+      "b": "shmetro_4181de0687a8",
+      "line_id": "1",
+      "distance_km": 1.0203,
+      "estimated_minutes": 2.611
+    },
+    {
+      "a": "shmetro_4181de0687a8",
+      "b": "shmetro_8bd41dd022be",
+      "line_id": "1",
+      "distance_km": 1.745,
+      "estimated_minutes": 3.755
+    },
+    {
+      "a": "shmetro_8bd41dd022be",
+      "b": "shmetro_f82a5e04c07c",
+      "line_id": "1",
+      "distance_km": 1.6366,
+      "estimated_minutes": 3.584
+    },
+    {
+      "a": "shmetro_f82a5e04c07c",
+      "b": "shmetro_506ab2c74db0",
+      "line_id": "1",
+      "distance_km": 1.3364,
+      "estimated_minutes": 3.11
+    },
+    {
+      "a": "shmetro_506ab2c74db0",
+      "b": "shmetro_32a5b9a7af78",
+      "line_id": "1",
+      "distance_km": 1.2581,
+      "estimated_minutes": 2.986
+    },
+    {
+      "a": "shmetro_44ffd6bb19b0",
+      "b": "shmetro_442c06737351",
+      "line_id": "2",
+      "distance_km": 2.1151,
+      "estimated_minutes": 4.34
+    },
+    {
+      "a": "shmetro_442c06737351",
+      "b": "shmetro_eb26af47b589",
+      "line_id": "2",
+      "distance_km": 5.2408,
+      "estimated_minutes": 9.275
+    },
+    {
+      "a": "shmetro_eb26af47b589",
+      "b": "shmetro_fe71211684c4",
+      "line_id": "2",
+      "distance_km": 3.0549,
+      "estimated_minutes": 5.824
+    },
+    {
+      "a": "shmetro_fe71211684c4",
+      "b": "shmetro_78e1268d26b0",
+      "line_id": "2",
+      "distance_km": 2.555,
+      "estimated_minutes": 5.034
+    },
+    {
+      "a": "shmetro_78e1268d26b0",
+      "b": "shmetro_c3124f792838",
+      "line_id": "2",
+      "distance_km": 1.9708,
+      "estimated_minutes": 4.112
+    },
+    {
+      "a": "shmetro_c3124f792838",
+      "b": "shmetro_ca0416f86d60",
+      "line_id": "2",
+      "distance_km": 2.0438,
+      "estimated_minutes": 4.227
+    },
+    {
+      "a": "shmetro_ca0416f86d60",
+      "b": "shmetro_35d03d10f0ee",
+      "line_id": "2",
+      "distance_km": 1.6587,
+      "estimated_minutes": 3.619
+    },
+    {
+      "a": "shmetro_35d03d10f0ee",
+      "b": "shmetro_68ac0f3f3a6c",
+      "line_id": "2",
+      "distance_km": 3.3648,
+      "estimated_minutes": 6.313
+    },
+    {
+      "a": "shmetro_68ac0f3f3a6c",
+      "b": "shmetro_aa535787c4b9",
+      "line_id": "2",
+      "distance_km": 1.9675,
+      "estimated_minutes": 4.107
+    },
+    {
+      "a": "shmetro_aa535787c4b9",
+      "b": "shmetro_56943d016702",
+      "line_id": "2",
+      "distance_km": 1.4034,
+      "estimated_minutes": 3.216
+    },
+    {
+      "a": "shmetro_56943d016702",
+      "b": "shmetro_f9c08f0db046",
+      "line_id": "2",
+      "distance_km": 2.8463,
+      "estimated_minutes": 5.494
+    },
+    {
+      "a": "shmetro_f9c08f0db046",
+      "b": "shmetro_bee047436a03",
+      "line_id": "2",
+      "distance_km": 0.9111,
+      "estimated_minutes": 2.439
+    },
+    {
+      "a": "shmetro_bee047436a03",
+      "b": "shmetro_8b99c436ec2b",
+      "line_id": "2",
+      "distance_km": 1.2129,
+      "estimated_minutes": 2.915
+    },
+    {
+      "a": "shmetro_8b99c436ec2b",
+      "b": "shmetro_2eba7b1cd378",
+      "line_id": "2",
+      "distance_km": 1.9714,
+      "estimated_minutes": 4.113
+    },
+    {
+      "a": "shmetro_2eba7b1cd378",
+      "b": "shmetro_b7aa1a2ac45d",
+      "line_id": "2",
+      "distance_km": 1.2196,
+      "estimated_minutes": 2.926
+    },
+    {
+      "a": "shmetro_b7aa1a2ac45d",
+      "b": "shmetro_bdc509ae381b",
+      "line_id": "2",
+      "distance_km": 1.3922,
+      "estimated_minutes": 3.198
+    },
+    {
+      "a": "shmetro_bdc509ae381b",
+      "b": "shmetro_98a93e09cef9",
+      "line_id": "2",
+      "distance_km": 1.6639,
+      "estimated_minutes": 3.627
+    },
+    {
+      "a": "shmetro_98a93e09cef9",
+      "b": "shmetro_4c99e50127af",
+      "line_id": "2",
+      "distance_km": 1.0868,
+      "estimated_minutes": 2.716
+    },
+    {
+      "a": "shmetro_4c99e50127af",
+      "b": "shmetro_15369c572f9a",
+      "line_id": "2",
+      "distance_km": 1.4738,
+      "estimated_minutes": 3.327
+    },
+    {
+      "a": "shmetro_15369c572f9a",
+      "b": "shmetro_cf366e38a73d",
+      "line_id": "2",
+      "distance_km": 1.4748,
+      "estimated_minutes": 3.329
+    },
+    {
+      "a": "shmetro_cf366e38a73d",
+      "b": "shmetro_6f7a9c21bc8a",
+      "line_id": "2",
+      "distance_km": 1.5432,
+      "estimated_minutes": 3.437
+    },
+    {
+      "a": "shmetro_6f7a9c21bc8a",
+      "b": "shmetro_f507b4c93610",
+      "line_id": "2",
+      "distance_km": 1.4402,
+      "estimated_minutes": 3.274
+    },
+    {
+      "a": "shmetro_f507b4c93610",
+      "b": "shmetro_ebe4858dbbfa",
+      "line_id": "2",
+      "distance_km": 1.3454,
+      "estimated_minutes": 3.124
+    },
+    {
+      "a": "shmetro_ebe4858dbbfa",
+      "b": "shmetro_2b92585fcbea",
+      "line_id": "2",
+      "distance_km": 1.6473,
+      "estimated_minutes": 3.601
+    },
+    {
+      "a": "shmetro_2b92585fcbea",
+      "b": "shmetro_4c131f5c2dd9",
+      "line_id": "2",
+      "distance_km": 1.2751,
+      "estimated_minutes": 3.013
+    },
+    {
+      "a": "shmetro_4c131f5c2dd9",
+      "b": "shmetro_437e31ab0e5d",
+      "line_id": "2",
+      "distance_km": 1.3902,
+      "estimated_minutes": 3.195
+    },
+    {
+      "a": "shmetro_437e31ab0e5d",
+      "b": "shmetro_cebb8039f060",
+      "line_id": "2",
+      "distance_km": 4.2864,
+      "estimated_minutes": 7.768
+    },
+    {
+      "a": "shmetro_cebb8039f060",
+      "b": "shmetro_895f1d6d5ec1",
+      "line_id": "2",
+      "distance_km": 0.5222,
+      "estimated_minutes": 1.825
+    },
+    {
+      "a": "shmetro_895f1d6d5ec1",
+      "b": "shmetro_b4e34630f2b2",
+      "line_id": "2",
+      "distance_km": 1.9809,
+      "estimated_minutes": 4.128
+    },
+    {
+      "a": "shmetro_b4e34630f2b2",
+      "b": "shmetro_dcf1202d17d7",
+      "line_id": "2",
+      "distance_km": 1.4649,
+      "estimated_minutes": 3.313
+    },
+    {
+      "a": "shmetro_edcd56019b6b",
+      "b": "shmetro_aa982b189418",
+      "line_id": "3",
+      "distance_km": 2.0235,
+      "estimated_minutes": 4.195
+    },
+    {
+      "a": "shmetro_aa982b189418",
+      "b": "shmetro_be2189ef7d4c",
+      "line_id": "3",
+      "distance_km": 1.4749,
+      "estimated_minutes": 3.329
+    },
+    {
+      "a": "shmetro_be2189ef7d4c",
+      "b": "shmetro_bc4fafbe7ed8",
+      "line_id": "3",
+      "distance_km": 1.0276,
+      "estimated_minutes": 2.622
+    },
+    {
+      "a": "shmetro_bc4fafbe7ed8",
+      "b": "shmetro_6dc08645219f",
+      "line_id": "3",
+      "distance_km": 1.7633,
+      "estimated_minutes": 3.784
+    },
+    {
+      "a": "shmetro_6dc08645219f",
+      "b": "shmetro_211d50dc5e6d",
+      "line_id": "3",
+      "distance_km": 1.232,
+      "estimated_minutes": 2.945
+    },
+    {
+      "a": "shmetro_211d50dc5e6d",
+      "b": "shmetro_bd9ba37ed22d",
+      "line_id": "3",
+      "distance_km": 1.5392,
+      "estimated_minutes": 3.43
+    },
+    {
+      "a": "shmetro_bd9ba37ed22d",
+      "b": "shmetro_b8bffaa43fe6",
+      "line_id": "3",
+      "distance_km": 1.4426,
+      "estimated_minutes": 3.278
+    },
+    {
+      "a": "shmetro_b8bffaa43fe6",
+      "b": "shmetro_e77efd1e22e2",
+      "line_id": "3",
+      "distance_km": 1.6817,
+      "estimated_minutes": 3.655
+    },
+    {
+      "a": "shmetro_e77efd1e22e2",
+      "b": "shmetro_a760923efa66",
+      "line_id": "3",
+      "distance_km": 1.4811,
+      "estimated_minutes": 3.339
+    },
+    {
+      "a": "shmetro_a760923efa66",
+      "b": "shmetro_775ce05da2f8",
+      "line_id": "3",
+      "distance_km": 1.6047,
+      "estimated_minutes": 3.534
+    },
+    {
+      "a": "shmetro_775ce05da2f8",
+      "b": "shmetro_0424d45bd135",
+      "line_id": "3",
+      "distance_km": 1.8032,
+      "estimated_minutes": 3.847
+    },
+    {
+      "a": "shmetro_0424d45bd135",
+      "b": "shmetro_74ab69593c60",
+      "line_id": "3",
+      "distance_km": 0.9127,
+      "estimated_minutes": 2.441
+    },
+    {
+      "a": "shmetro_74ab69593c60",
+      "b": "shmetro_d6411c9c586f",
+      "line_id": "3",
+      "distance_km": 1.1398,
+      "estimated_minutes": 2.8
+    },
+    {
+      "a": "shmetro_d6411c9c586f",
+      "b": "shmetro_a238c06619fd",
+      "line_id": "3",
+      "distance_km": 1.2826,
+      "estimated_minutes": 3.025
+    },
+    {
+      "a": "shmetro_a238c06619fd",
+      "b": "shmetro_390257dd822b",
+      "line_id": "3",
+      "distance_km": 1.0018,
+      "estimated_minutes": 2.582
+    },
+    {
+      "a": "shmetro_390257dd822b",
+      "b": "shmetro_5478c23ebe80",
+      "line_id": "3",
+      "distance_km": 1.7579,
+      "estimated_minutes": 3.776
+    },
+    {
+      "a": "shmetro_5478c23ebe80",
+      "b": "shmetro_164be724fd42",
+      "line_id": "3",
+      "distance_km": 1.7014,
+      "estimated_minutes": 3.686
+    },
+    {
+      "a": "shmetro_164be724fd42",
+      "b": "shmetro_e78a8b21b2b2",
+      "line_id": "3",
+      "distance_km": 1.4032,
+      "estimated_minutes": 3.216
+    },
+    {
+      "a": "shmetro_e78a8b21b2b2",
+      "b": "shmetro_1e24dd48345c",
+      "line_id": "3",
+      "distance_km": 1.3917,
+      "estimated_minutes": 3.197
+    },
+    {
+      "a": "shmetro_1e24dd48345c",
+      "b": "shmetro_7a2c6b16c5ac",
+      "line_id": "3",
+      "distance_km": 0.9029,
+      "estimated_minutes": 2.426
+    },
+    {
+      "a": "shmetro_7a2c6b16c5ac",
+      "b": "shmetro_f507b4c93610",
+      "line_id": "3",
+      "distance_km": 1.5978,
+      "estimated_minutes": 3.523
+    },
+    {
+      "a": "shmetro_f507b4c93610",
+      "b": "shmetro_c722965705ba",
+      "line_id": "3",
+      "distance_km": 0.9343,
+      "estimated_minutes": 2.475
+    },
+    {
+      "a": "shmetro_c722965705ba",
+      "b": "shmetro_cd59ae91be0d",
+      "line_id": "3",
+      "distance_km": 1.3919,
+      "estimated_minutes": 3.198
+    },
+    {
+      "a": "shmetro_cd59ae91be0d",
+      "b": "shmetro_f34ac067c29d",
+      "line_id": "3",
+      "distance_km": 1.3455,
+      "estimated_minutes": 3.125
+    },
+    {
+      "a": "shmetro_f34ac067c29d",
+      "b": "shmetro_f602e9e5dfa5",
+      "line_id": "3",
+      "distance_km": 1.5389,
+      "estimated_minutes": 3.43
+    },
+    {
+      "a": "shmetro_f602e9e5dfa5",
+      "b": "shmetro_6697c3e86d8f",
+      "line_id": "3",
+      "distance_km": 0.9898,
+      "estimated_minutes": 2.563
+    },
+    {
+      "a": "shmetro_6697c3e86d8f",
+      "b": "shmetro_0e137c392909",
+      "line_id": "3",
+      "distance_km": 1.2847,
+      "estimated_minutes": 3.028
+    },
+    {
+      "a": "shmetro_0e137c392909",
+      "b": "shmetro_7d52165edc24",
+      "line_id": "3",
+      "distance_km": 1.308,
+      "estimated_minutes": 3.065
+    },
+    {
+      "a": "shmetro_f34ac067c29d",
+      "b": "shmetro_cd59ae91be0d",
+      "line_id": "4",
+      "distance_km": 1.3455,
+      "estimated_minutes": 3.125
+    },
+    {
+      "a": "shmetro_cd59ae91be0d",
+      "b": "shmetro_c722965705ba",
+      "line_id": "4",
+      "distance_km": 1.3919,
+      "estimated_minutes": 3.198
+    },
+    {
+      "a": "shmetro_c722965705ba",
+      "b": "shmetro_f507b4c93610",
+      "line_id": "4",
+      "distance_km": 0.9343,
+      "estimated_minutes": 2.475
+    },
+    {
+      "a": "shmetro_f507b4c93610",
+      "b": "shmetro_7a2c6b16c5ac",
+      "line_id": "4",
+      "distance_km": 1.5978,
+      "estimated_minutes": 3.523
+    },
+    {
+      "a": "shmetro_7a2c6b16c5ac",
+      "b": "shmetro_1e24dd48345c",
+      "line_id": "4",
+      "distance_km": 0.9029,
+      "estimated_minutes": 2.426
+    },
+    {
+      "a": "shmetro_1e24dd48345c",
+      "b": "shmetro_e78a8b21b2b2",
+      "line_id": "4",
+      "distance_km": 1.3917,
+      "estimated_minutes": 3.197
+    },
+    {
+      "a": "shmetro_e78a8b21b2b2",
+      "b": "shmetro_164be724fd42",
+      "line_id": "4",
+      "distance_km": 1.4032,
+      "estimated_minutes": 3.216
+    },
+    {
+      "a": "shmetro_164be724fd42",
+      "b": "shmetro_5478c23ebe80",
+      "line_id": "4",
+      "distance_km": 1.7014,
+      "estimated_minutes": 3.686
+    },
+    {
+      "a": "shmetro_5478c23ebe80",
+      "b": "shmetro_390257dd822b",
+      "line_id": "4",
+      "distance_km": 1.7579,
+      "estimated_minutes": 3.776
+    },
+    {
+      "a": "shmetro_390257dd822b",
+      "b": "shmetro_6df2c2436af3",
+      "line_id": "4",
+      "distance_km": 1.4621,
+      "estimated_minutes": 3.309
+    },
+    {
+      "a": "shmetro_6df2c2436af3",
+      "b": "shmetro_530793edd469",
+      "line_id": "4",
+      "distance_km": 1.1539,
+      "estimated_minutes": 2.822
+    },
+    {
+      "a": "shmetro_530793edd469",
+      "b": "shmetro_845ad9092d9c",
+      "line_id": "4",
+      "distance_km": 1.2219,
+      "estimated_minutes": 2.929
+    },
+    {
+      "a": "shmetro_845ad9092d9c",
+      "b": "shmetro_18106d813d3a",
+      "line_id": "4",
+      "distance_km": 0.7746,
+      "estimated_minutes": 2.223
+    },
+    {
+      "a": "shmetro_18106d813d3a",
+      "b": "shmetro_3b008ee76ef4",
+      "line_id": "4",
+      "distance_km": 1.3073,
+      "estimated_minutes": 3.064
+    },
+    {
+      "a": "shmetro_3b008ee76ef4",
+      "b": "shmetro_2eba7b1cd378",
+      "line_id": "4",
+      "distance_km": 1.496,
+      "estimated_minutes": 3.362
+    },
+    {
+      "a": "shmetro_2eba7b1cd378",
+      "b": "shmetro_525df746e45a",
+      "line_id": "4",
+      "distance_km": 0.849,
+      "estimated_minutes": 2.341
+    },
+    {
+      "a": "shmetro_525df746e45a",
+      "b": "shmetro_2495ab36b2e6",
+      "line_id": "4",
+      "distance_km": 1.2534,
+      "estimated_minutes": 2.979
+    },
+    {
+      "a": "shmetro_2495ab36b2e6",
+      "b": "shmetro_a3b204309243",
+      "line_id": "4",
+      "distance_km": 0.8763,
+      "estimated_minutes": 2.384
+    },
+    {
+      "a": "shmetro_a3b204309243",
+      "b": "shmetro_50f67ee1fb0d",
+      "line_id": "4",
+      "distance_km": 1.8095,
+      "estimated_minutes": 3.857
+    },
+    {
+      "a": "shmetro_50f67ee1fb0d",
+      "b": "shmetro_d9436c6c4197",
+      "line_id": "4",
+      "distance_km": 1.2095,
+      "estimated_minutes": 2.91
+    },
+    {
+      "a": "shmetro_d9436c6c4197",
+      "b": "shmetro_66ad51b70e09",
+      "line_id": "4",
+      "distance_km": 1.4033,
+      "estimated_minutes": 3.216
+    },
+    {
+      "a": "shmetro_66ad51b70e09",
+      "b": "shmetro_c327012daf10",
+      "line_id": "4",
+      "distance_km": 1.2665,
+      "estimated_minutes": 3.0
+    },
+    {
+      "a": "shmetro_c327012daf10",
+      "b": "shmetro_18cf1355bc7a",
+      "line_id": "4",
+      "distance_km": 0.8747,
+      "estimated_minutes": 2.381
+    },
+    {
+      "a": "shmetro_18cf1355bc7a",
+      "b": "shmetro_e84688984ca1",
+      "line_id": "4",
+      "distance_km": 1.2275,
+      "estimated_minutes": 2.938
+    },
+    {
+      "a": "shmetro_e84688984ca1",
+      "b": "shmetro_d077399ad2a9",
+      "line_id": "4",
+      "distance_km": 0.6588,
+      "estimated_minutes": 2.04
+    },
+    {
+      "a": "shmetro_d077399ad2a9",
+      "b": "shmetro_f34ac067c29d",
+      "line_id": "4",
+      "distance_km": 1.0659,
+      "estimated_minutes": 2.683
+    },
+    {
+      "a": "shmetro_d884f3dfb240",
+      "b": "shmetro_4d2144ab8a25",
+      "line_id": "5",
+      "distance_km": 1.4351,
+      "estimated_minutes": 3.266
+    },
+    {
+      "a": "shmetro_4d2144ab8a25",
+      "b": "shmetro_7955ee9c24ec",
+      "line_id": "5",
+      "distance_km": 1.0762,
+      "estimated_minutes": 2.699
+    },
+    {
+      "a": "shmetro_7955ee9c24ec",
+      "b": "shmetro_76e77fbd9bb4",
+      "line_id": "5",
+      "distance_km": 2.7191,
+      "estimated_minutes": 5.293
+    },
+    {
+      "a": "shmetro_76e77fbd9bb4",
+      "b": "shmetro_f67b8c9083fc",
+      "line_id": "5",
+      "distance_km": 2.5568,
+      "estimated_minutes": 5.037
+    },
+    {
+      "a": "shmetro_f67b8c9083fc",
+      "b": "shmetro_706d60a71913",
+      "line_id": "5",
+      "distance_km": 2.163,
+      "estimated_minutes": 4.415
+    },
+    {
+      "a": "shmetro_706d60a71913",
+      "b": "shmetro_e981035069df",
+      "line_id": "5",
+      "distance_km": 0.9735,
+      "estimated_minutes": 2.537
+    },
+    {
+      "a": "shmetro_e981035069df",
+      "b": "shmetro_ea73b13ff3d3",
+      "line_id": "5",
+      "distance_km": 1.4602,
+      "estimated_minutes": 3.306
+    },
+    {
+      "a": "shmetro_ea73b13ff3d3",
+      "b": "shmetro_a2e303188e99",
+      "line_id": "5",
+      "distance_km": 1.9819,
+      "estimated_minutes": 4.129
+    },
+    {
+      "a": "shmetro_a2e303188e99",
+      "b": "shmetro_f64e6d73c762",
+      "line_id": "5",
+      "distance_km": 2.7589,
+      "estimated_minutes": 5.356
+    },
+    {
+      "a": "shmetro_f64e6d73c762",
+      "b": "shmetro_4c1ed0d3eba8",
+      "line_id": "5",
+      "distance_km": 2.7365,
+      "estimated_minutes": 5.321
+    },
+    {
+      "a": "shmetro_4c1ed0d3eba8",
+      "b": "shmetro_5c3ce2d10885",
+      "line_id": "5",
+      "distance_km": 1.8174,
+      "estimated_minutes": 3.87
+    },
+    {
+      "a": "shmetro_5c3ce2d10885",
+      "b": "shmetro_9d783460b40e",
+      "line_id": "5",
+      "distance_km": 1.9458,
+      "estimated_minutes": 4.072
+    },
+    {
+      "a": "shmetro_9d783460b40e",
+      "b": "shmetro_727c97424482",
+      "line_id": "5",
+      "distance_km": 0.9201,
+      "estimated_minutes": 2.453
+    },
+    {
+      "a": "shmetro_727c97424482",
+      "b": "shmetro_ea40442b0275",
+      "line_id": "5",
+      "distance_km": 1.6945,
+      "estimated_minutes": 3.676
+    },
+    {
+      "a": "shmetro_e1b87ad6aedd",
+      "b": "shmetro_2ccb2888de44",
+      "line_id": "6",
+      "distance_km": 1.5192,
+      "estimated_minutes": 3.399
+    },
+    {
+      "a": "shmetro_2ccb2888de44",
+      "b": "shmetro_8cc4718d6b15",
+      "line_id": "6",
+      "distance_km": 1.0622,
+      "estimated_minutes": 2.677
+    },
+    {
+      "a": "shmetro_8cc4718d6b15",
+      "b": "shmetro_98172a09f6f4",
+      "line_id": "6",
+      "distance_km": 0.7788,
+      "estimated_minutes": 2.23
+    },
+    {
+      "a": "shmetro_98172a09f6f4",
+      "b": "shmetro_89368b493bc6",
+      "line_id": "6",
+      "distance_km": 1.1216,
+      "estimated_minutes": 2.771
+    },
+    {
+      "a": "shmetro_89368b493bc6",
+      "b": "shmetro_7fe2265d9e3f",
+      "line_id": "6",
+      "distance_km": 1.492,
+      "estimated_minutes": 3.356
+    },
+    {
+      "a": "shmetro_7fe2265d9e3f",
+      "b": "shmetro_37224be0ebf2",
+      "line_id": "6",
+      "distance_km": 1.4611,
+      "estimated_minutes": 3.307
+    },
+    {
+      "a": "shmetro_37224be0ebf2",
+      "b": "shmetro_ae62b3687f44",
+      "line_id": "6",
+      "distance_km": 1.0531,
+      "estimated_minutes": 2.663
+    },
+    {
+      "a": "shmetro_ae62b3687f44",
+      "b": "shmetro_07412be9e526",
+      "line_id": "6",
+      "distance_km": 1.2936,
+      "estimated_minutes": 3.043
+    },
+    {
+      "a": "shmetro_07412be9e526",
+      "b": "shmetro_2495ab36b2e6",
+      "line_id": "6",
+      "distance_km": 1.013,
+      "estimated_minutes": 2.599
+    },
+    {
+      "a": "shmetro_2495ab36b2e6",
+      "b": "shmetro_6a29ba132d06",
+      "line_id": "6",
+      "distance_km": 0.957,
+      "estimated_minutes": 2.511
+    },
+    {
+      "a": "shmetro_6a29ba132d06",
+      "b": "shmetro_2eba7b1cd378",
+      "line_id": "6",
+      "distance_km": 0.9701,
+      "estimated_minutes": 2.532
+    },
+    {
+      "a": "shmetro_2eba7b1cd378",
+      "b": "shmetro_005c6cbae273",
+      "line_id": "6",
+      "distance_km": 0.8543,
+      "estimated_minutes": 2.349
+    },
+    {
+      "a": "shmetro_005c6cbae273",
+      "b": "shmetro_7537a1373a04",
+      "line_id": "6",
+      "distance_km": 0.9027,
+      "estimated_minutes": 2.425
+    },
+    {
+      "a": "shmetro_7537a1373a04",
+      "b": "shmetro_067b4186546c",
+      "line_id": "6",
+      "distance_km": 0.9118,
+      "estimated_minutes": 2.44
+    },
+    {
+      "a": "shmetro_067b4186546c",
+      "b": "shmetro_a117ba15876f",
+      "line_id": "6",
+      "distance_km": 1.3302,
+      "estimated_minutes": 3.1
+    },
+    {
+      "a": "shmetro_a117ba15876f",
+      "b": "shmetro_2199dede8897",
+      "line_id": "6",
+      "distance_km": 0.9028,
+      "estimated_minutes": 2.426
+    },
+    {
+      "a": "shmetro_2199dede8897",
+      "b": "shmetro_70377eddcfae",
+      "line_id": "6",
+      "distance_km": 1.2208,
+      "estimated_minutes": 2.928
+    },
+    {
+      "a": "shmetro_70377eddcfae",
+      "b": "shmetro_f2b8c98990f1",
+      "line_id": "6",
+      "distance_km": 0.8527,
+      "estimated_minutes": 2.346
+    },
+    {
+      "a": "shmetro_f2b8c98990f1",
+      "b": "shmetro_efe1615055d3",
+      "line_id": "6",
+      "distance_km": 0.9518,
+      "estimated_minutes": 2.503
+    },
+    {
+      "a": "shmetro_efe1615055d3",
+      "b": "shmetro_989d7f6c7524",
+      "line_id": "6",
+      "distance_km": 0.9641,
+      "estimated_minutes": 2.522
+    },
+    {
+      "a": "shmetro_989d7f6c7524",
+      "b": "shmetro_552964542662",
+      "line_id": "6",
+      "distance_km": 1.1125,
+      "estimated_minutes": 2.757
+    },
+    {
+      "a": "shmetro_552964542662",
+      "b": "shmetro_c9d6fedfc0a2",
+      "line_id": "6",
+      "distance_km": 1.3229,
+      "estimated_minutes": 3.089
+    },
+    {
+      "a": "shmetro_c9d6fedfc0a2",
+      "b": "shmetro_1c62cdd48c82",
+      "line_id": "6",
+      "distance_km": 1.0743,
+      "estimated_minutes": 2.696
+    },
+    {
+      "a": "shmetro_1c62cdd48c82",
+      "b": "shmetro_7e80801f50a7",
+      "line_id": "6",
+      "distance_km": 1.5826,
+      "estimated_minutes": 3.499
+    },
+    {
+      "a": "shmetro_7e80801f50a7",
+      "b": "shmetro_2f0c9442727d",
+      "line_id": "6",
+      "distance_km": 1.7109,
+      "estimated_minutes": 3.701
+    },
+    {
+      "a": "shmetro_2f0c9442727d",
+      "b": "shmetro_9192860efdef",
+      "line_id": "6",
+      "distance_km": 1.5354,
+      "estimated_minutes": 3.424
+    },
+    {
+      "a": "shmetro_9192860efdef",
+      "b": "shmetro_17a07142e2d0",
+      "line_id": "6",
+      "distance_km": 1.2815,
+      "estimated_minutes": 3.023
+    },
+    {
+      "a": "shmetro_6d0dba067a6b",
+      "b": "shmetro_f9c08f0db046",
+      "line_id": "7",
+      "distance_km": 0.9782,
+      "estimated_minutes": 2.545
+    },
+    {
+      "a": "shmetro_f9c08f0db046",
+      "b": "shmetro_c76cd9977f09",
+      "line_id": "7",
+      "distance_km": 1.3659,
+      "estimated_minutes": 3.157
+    },
+    {
+      "a": "shmetro_c76cd9977f09",
+      "b": "shmetro_af2e884f5558",
+      "line_id": "7",
+      "distance_km": 1.1385,
+      "estimated_minutes": 2.798
+    },
+    {
+      "a": "shmetro_af2e884f5558",
+      "b": "shmetro_a57fe3194537",
+      "line_id": "7",
+      "distance_km": 1.4744,
+      "estimated_minutes": 3.328
+    },
+    {
+      "a": "shmetro_a57fe3194537",
+      "b": "shmetro_37224be0ebf2",
+      "line_id": "7",
+      "distance_km": 1.4134,
+      "estimated_minutes": 3.232
+    },
+    {
+      "a": "shmetro_37224be0ebf2",
+      "b": "shmetro_dd138f219699",
+      "line_id": "7",
+      "distance_km": 0.9775,
+      "estimated_minutes": 2.543
+    },
+    {
+      "a": "shmetro_dd138f219699",
+      "b": "shmetro_61451d420b50",
+      "line_id": "7",
+      "distance_km": 0.6906,
+      "estimated_minutes": 2.09
+    },
+    {
+      "a": "shmetro_61451d420b50",
+      "b": "shmetro_b513251cb020",
+      "line_id": "7",
+      "distance_km": 0.792,
+      "estimated_minutes": 2.251
+    },
+    {
+      "a": "shmetro_b513251cb020",
+      "b": "shmetro_1c8809b60c73",
+      "line_id": "7",
+      "distance_km": 1.3623,
+      "estimated_minutes": 3.151
+    },
+    {
+      "a": "shmetro_1c8809b60c73",
+      "b": "shmetro_9d44ee86082b",
+      "line_id": "7",
+      "distance_km": 2.108,
+      "estimated_minutes": 4.328
+    },
+    {
+      "a": "shmetro_9d44ee86082b",
+      "b": "shmetro_18cf1355bc7a",
+      "line_id": "7",
+      "distance_km": 0.745,
+      "estimated_minutes": 2.176
+    },
+    {
+      "a": "shmetro_18cf1355bc7a",
+      "b": "shmetro_d9829803659a",
+      "line_id": "7",
+      "distance_km": 1.0572,
+      "estimated_minutes": 2.669
+    },
+    {
+      "a": "shmetro_d9829803659a",
+      "b": "shmetro_256118bfdc77",
+      "line_id": "7",
+      "distance_km": 1.5689,
+      "estimated_minutes": 3.477
+    },
+    {
+      "a": "shmetro_256118bfdc77",
+      "b": "shmetro_cf366e38a73d",
+      "line_id": "7",
+      "distance_km": 1.1079,
+      "estimated_minutes": 2.749
+    },
+    {
+      "a": "shmetro_cf366e38a73d",
+      "b": "shmetro_eb3de33d1c45",
+      "line_id": "7",
+      "distance_km": 1.2274,
+      "estimated_minutes": 2.938
+    },
+    {
+      "a": "shmetro_eb3de33d1c45",
+      "b": "shmetro_ea505f3ac9b7",
+      "line_id": "7",
+      "distance_km": 0.8922,
+      "estimated_minutes": 2.409
+    },
+    {
+      "a": "shmetro_ea505f3ac9b7",
+      "b": "shmetro_e78a8b21b2b2",
+      "line_id": "7",
+      "distance_km": 1.0133,
+      "estimated_minutes": 2.6
+    },
+    {
+      "a": "shmetro_e78a8b21b2b2",
+      "b": "shmetro_96318e411173",
+      "line_id": "7",
+      "distance_km": 1.3229,
+      "estimated_minutes": 3.089
+    },
+    {
+      "a": "shmetro_96318e411173",
+      "b": "shmetro_6996dc8e5b63",
+      "line_id": "7",
+      "distance_km": 0.8535,
+      "estimated_minutes": 2.348
+    },
+    {
+      "a": "shmetro_6996dc8e5b63",
+      "b": "shmetro_6bdf174c3b54",
+      "line_id": "7",
+      "distance_km": 1.1345,
+      "estimated_minutes": 2.791
+    },
+    {
+      "a": "shmetro_6bdf174c3b54",
+      "b": "shmetro_1075feeb6f33",
+      "line_id": "7",
+      "distance_km": 1.1674,
+      "estimated_minutes": 2.843
+    },
+    {
+      "a": "shmetro_1075feeb6f33",
+      "b": "shmetro_78f43071723d",
+      "line_id": "7",
+      "distance_km": 1.1104,
+      "estimated_minutes": 2.753
+    },
+    {
+      "a": "shmetro_78f43071723d",
+      "b": "shmetro_98fcdee2e69c",
+      "line_id": "7",
+      "distance_km": 1.1867,
+      "estimated_minutes": 2.874
+    },
+    {
+      "a": "shmetro_98fcdee2e69c",
+      "b": "shmetro_0d050f6b4142",
+      "line_id": "7",
+      "distance_km": 1.3347,
+      "estimated_minutes": 3.107
+    },
+    {
+      "a": "shmetro_0d050f6b4142",
+      "b": "shmetro_c39d11efbd58",
+      "line_id": "7",
+      "distance_km": 1.2323,
+      "estimated_minutes": 2.946
+    },
+    {
+      "a": "shmetro_c39d11efbd58",
+      "b": "shmetro_e72f65cf0155",
+      "line_id": "7",
+      "distance_km": 0.9152,
+      "estimated_minutes": 2.445
+    },
+    {
+      "a": "shmetro_e72f65cf0155",
+      "b": "shmetro_151102343204",
+      "line_id": "7",
+      "distance_km": 1.4718,
+      "estimated_minutes": 3.324
+    },
+    {
+      "a": "shmetro_151102343204",
+      "b": "shmetro_198f326e7a16",
+      "line_id": "7",
+      "distance_km": 2.469,
+      "estimated_minutes": 4.898
+    },
+    {
+      "a": "shmetro_198f326e7a16",
+      "b": "shmetro_4eed84a8ab99",
+      "line_id": "7",
+      "distance_km": 1.7631,
+      "estimated_minutes": 3.784
+    },
+    {
+      "a": "shmetro_4eed84a8ab99",
+      "b": "shmetro_5080f7cc48f8",
+      "line_id": "7",
+      "distance_km": 0.9599,
+      "estimated_minutes": 2.516
+    },
+    {
+      "a": "shmetro_5080f7cc48f8",
+      "b": "shmetro_2a6d391e9510",
+      "line_id": "7",
+      "distance_km": 2.7453,
+      "estimated_minutes": 5.335
+    },
+    {
+      "a": "shmetro_2a6d391e9510",
+      "b": "shmetro_70d1e3281b2d",
+      "line_id": "7",
+      "distance_km": 1.6207,
+      "estimated_minutes": 3.559
+    },
+    {
+      "a": "shmetro_2742765cce45",
+      "b": "shmetro_1459b093b3dc",
+      "line_id": "8",
+      "distance_km": 1.3594,
+      "estimated_minutes": 3.146
+    },
+    {
+      "a": "shmetro_1459b093b3dc",
+      "b": "shmetro_c0b2a96ff598",
+      "line_id": "8",
+      "distance_km": 1.2026,
+      "estimated_minutes": 2.899
+    },
+    {
+      "a": "shmetro_c0b2a96ff598",
+      "b": "shmetro_fff26ec71572",
+      "line_id": "8",
+      "distance_km": 1.39,
+      "estimated_minutes": 3.195
+    },
+    {
+      "a": "shmetro_fff26ec71572",
+      "b": "shmetro_bdc44bbd98cd",
+      "line_id": "8",
+      "distance_km": 2.6134,
+      "estimated_minutes": 5.126
+    },
+    {
+      "a": "shmetro_bdc44bbd98cd",
+      "b": "shmetro_6921525a8093",
+      "line_id": "8",
+      "distance_km": 2.6039,
+      "estimated_minutes": 5.111
+    },
+    {
+      "a": "shmetro_6921525a8093",
+      "b": "shmetro_e1b87ad6aedd",
+      "line_id": "8",
+      "distance_km": 1.6108,
+      "estimated_minutes": 3.543
+    },
+    {
+      "a": "shmetro_e1b87ad6aedd",
+      "b": "shmetro_f2b8fb3a6ba8",
+      "line_id": "8",
+      "distance_km": 1.5141,
+      "estimated_minutes": 3.391
+    },
+    {
+      "a": "shmetro_f2b8fb3a6ba8",
+      "b": "shmetro_2c416f34c1ec",
+      "line_id": "8",
+      "distance_km": 1.1095,
+      "estimated_minutes": 2.752
+    },
+    {
+      "a": "shmetro_2c416f34c1ec",
+      "b": "shmetro_61451d420b50",
+      "line_id": "8",
+      "distance_km": 0.8775,
+      "estimated_minutes": 2.385
+    },
+    {
+      "a": "shmetro_61451d420b50",
+      "b": "shmetro_c92a0683510a",
+      "line_id": "8",
+      "distance_km": 0.7541,
+      "estimated_minutes": 2.191
+    },
+    {
+      "a": "shmetro_c92a0683510a",
+      "b": "shmetro_d9436c6c4197",
+      "line_id": "8",
+      "distance_km": 1.9003,
+      "estimated_minutes": 4.001
+    },
+    {
+      "a": "shmetro_d9436c6c4197",
+      "b": "shmetro_9e7f4472e610",
+      "line_id": "8",
+      "distance_km": 1.1399,
+      "estimated_minutes": 2.8
+    },
+    {
+      "a": "shmetro_9e7f4472e610",
+      "b": "shmetro_720c0492fc1a",
+      "line_id": "8",
+      "distance_km": 0.8326,
+      "estimated_minutes": 2.315
+    },
+    {
+      "a": "shmetro_720c0492fc1a",
+      "b": "shmetro_dbee0f2b55b5",
+      "line_id": "8",
+      "distance_km": 1.0298,
+      "estimated_minutes": 2.626
+    },
+    {
+      "a": "shmetro_dbee0f2b55b5",
+      "b": "shmetro_4c99e50127af",
+      "line_id": "8",
+      "distance_km": 0.705,
+      "estimated_minutes": 2.113
+    },
+    {
+      "a": "shmetro_4c99e50127af",
+      "b": "shmetro_92665f085d0b",
+      "line_id": "8",
+      "distance_km": 1.1223,
+      "estimated_minutes": 2.772
+    },
+    {
+      "a": "shmetro_92665f085d0b",
+      "b": "shmetro_75a9ec63c53c",
+      "line_id": "8",
+      "distance_km": 1.2375,
+      "estimated_minutes": 2.954
+    },
+    {
+      "a": "shmetro_75a9ec63c53c",
+      "b": "shmetro_4bd5b6fb346e",
+      "line_id": "8",
+      "distance_km": 1.1366,
+      "estimated_minutes": 2.795
+    },
+    {
+      "a": "shmetro_4bd5b6fb346e",
+      "b": "shmetro_d6411c9c586f",
+      "line_id": "8",
+      "distance_km": 1.3204,
+      "estimated_minutes": 3.085
+    },
+    {
+      "a": "shmetro_d6411c9c586f",
+      "b": "shmetro_7c1dc927d154",
+      "line_id": "8",
+      "distance_km": 1.2743,
+      "estimated_minutes": 3.012
+    },
+    {
+      "a": "shmetro_7c1dc927d154",
+      "b": "shmetro_003f585eb451",
+      "line_id": "8",
+      "distance_km": 1.0004,
+      "estimated_minutes": 2.58
+    },
+    {
+      "a": "shmetro_003f585eb451",
+      "b": "shmetro_d7b5507c0044",
+      "line_id": "8",
+      "distance_km": 0.8004,
+      "estimated_minutes": 2.264
+    },
+    {
+      "a": "shmetro_d7b5507c0044",
+      "b": "shmetro_29d2a5caf605",
+      "line_id": "8",
+      "distance_km": 0.8475,
+      "estimated_minutes": 2.338
+    },
+    {
+      "a": "shmetro_29d2a5caf605",
+      "b": "shmetro_cd14ad86cf66",
+      "line_id": "8",
+      "distance_km": 1.0445,
+      "estimated_minutes": 2.649
+    },
+    {
+      "a": "shmetro_cd14ad86cf66",
+      "b": "shmetro_c38c4505dc3c",
+      "line_id": "8",
+      "distance_km": 1.2477,
+      "estimated_minutes": 2.97
+    },
+    {
+      "a": "shmetro_c38c4505dc3c",
+      "b": "shmetro_37d7c83cedc3",
+      "line_id": "8",
+      "distance_km": 0.776,
+      "estimated_minutes": 2.225
+    },
+    {
+      "a": "shmetro_37d7c83cedc3",
+      "b": "shmetro_f55f8c9aa2be",
+      "line_id": "8",
+      "distance_km": 1.0769,
+      "estimated_minutes": 2.7
+    },
+    {
+      "a": "shmetro_f55f8c9aa2be",
+      "b": "shmetro_081a4cea3ee4",
+      "line_id": "8",
+      "distance_km": 1.0897,
+      "estimated_minutes": 2.721
+    },
+    {
+      "a": "shmetro_081a4cea3ee4",
+      "b": "shmetro_4c9e852dbcb4",
+      "line_id": "8",
+      "distance_km": 0.8807,
+      "estimated_minutes": 2.391
+    },
+    {
+      "a": "shmetro_009d97f73def",
+      "b": "shmetro_c7223db3427d",
+      "line_id": "9",
+      "distance_km": 1.465,
+      "estimated_minutes": 3.313
+    },
+    {
+      "a": "shmetro_c7223db3427d",
+      "b": "shmetro_757b0cda0895",
+      "line_id": "9",
+      "distance_km": 1.1375,
+      "estimated_minutes": 2.796
+    },
+    {
+      "a": "shmetro_757b0cda0895",
+      "b": "shmetro_948199cfbacb",
+      "line_id": "9",
+      "distance_km": 1.7257,
+      "estimated_minutes": 3.725
+    },
+    {
+      "a": "shmetro_948199cfbacb",
+      "b": "shmetro_6b44e9cdde8b",
+      "line_id": "9",
+      "distance_km": 0.9488,
+      "estimated_minutes": 2.498
+    },
+    {
+      "a": "shmetro_6b44e9cdde8b",
+      "b": "shmetro_681d0f4ba53c",
+      "line_id": "9",
+      "distance_km": 1.6978,
+      "estimated_minutes": 3.681
+    },
+    {
+      "a": "shmetro_681d0f4ba53c",
+      "b": "shmetro_c663588e008c",
+      "line_id": "9",
+      "distance_km": 1.5925,
+      "estimated_minutes": 3.514
+    },
+    {
+      "a": "shmetro_c663588e008c",
+      "b": "shmetro_414b8746a29e",
+      "line_id": "9",
+      "distance_km": 2.268,
+      "estimated_minutes": 4.581
+    },
+    {
+      "a": "shmetro_414b8746a29e",
+      "b": "shmetro_0195697e29fb",
+      "line_id": "9",
+      "distance_km": 2.1228,
+      "estimated_minutes": 4.352
+    },
+    {
+      "a": "shmetro_0195697e29fb",
+      "b": "shmetro_196e8c4b79a1",
+      "line_id": "9",
+      "distance_km": 1.0463,
+      "estimated_minutes": 2.652
+    },
+    {
+      "a": "shmetro_196e8c4b79a1",
+      "b": "shmetro_2eba7b1cd378",
+      "line_id": "9",
+      "distance_km": 2.0437,
+      "estimated_minutes": 4.227
+    },
+    {
+      "a": "shmetro_2eba7b1cd378",
+      "b": "shmetro_562950ccd0d1",
+      "line_id": "9",
+      "distance_km": 1.0549,
+      "estimated_minutes": 2.666
+    },
+    {
+      "a": "shmetro_562950ccd0d1",
+      "b": "shmetro_dc26963e8192",
+      "line_id": "9",
+      "distance_km": 2.2593,
+      "estimated_minutes": 4.567
+    },
+    {
+      "a": "shmetro_dc26963e8192",
+      "b": "shmetro_9e7f4472e610",
+      "line_id": "9",
+      "distance_km": 1.2981,
+      "estimated_minutes": 3.05
+    },
+    {
+      "a": "shmetro_9e7f4472e610",
+      "b": "shmetro_b65fedab04e8",
+      "line_id": "9",
+      "distance_km": 0.8787,
+      "estimated_minutes": 2.387
+    },
+    {
+      "a": "shmetro_b65fedab04e8",
+      "b": "shmetro_1a5c82c2da12",
+      "line_id": "9",
+      "distance_km": 0.8906,
+      "estimated_minutes": 2.406
+    },
+    {
+      "a": "shmetro_1a5c82c2da12",
+      "b": "shmetro_ac1853797b42",
+      "line_id": "9",
+      "distance_km": 0.8524,
+      "estimated_minutes": 2.346
+    },
+    {
+      "a": "shmetro_ac1853797b42",
+      "b": "shmetro_d9829803659a",
+      "line_id": "9",
+      "distance_km": 1.0662,
+      "estimated_minutes": 2.683
+    },
+    {
+      "a": "shmetro_d9829803659a",
+      "b": "shmetro_f5aea4777d35",
+      "line_id": "9",
+      "distance_km": 1.3663,
+      "estimated_minutes": 3.157
+    },
+    {
+      "a": "shmetro_f5aea4777d35",
+      "b": "shmetro_f34ac067c29d",
+      "line_id": "9",
+      "distance_km": 1.3253,
+      "estimated_minutes": 3.093
+    },
+    {
+      "a": "shmetro_f34ac067c29d",
+      "b": "shmetro_919904423e13",
+      "line_id": "9",
+      "distance_km": 1.5856,
+      "estimated_minutes": 3.504
+    },
+    {
+      "a": "shmetro_919904423e13",
+      "b": "shmetro_d7917d1484c6",
+      "line_id": "9",
+      "distance_km": 1.9848,
+      "estimated_minutes": 4.134
+    },
+    {
+      "a": "shmetro_d7917d1484c6",
+      "b": "shmetro_2480ec160155",
+      "line_id": "9",
+      "distance_km": 1.3182,
+      "estimated_minutes": 3.081
+    },
+    {
+      "a": "shmetro_2480ec160155",
+      "b": "shmetro_d4ff042f9d5c",
+      "line_id": "9",
+      "distance_km": 1.7773,
+      "estimated_minutes": 3.806
+    },
+    {
+      "a": "shmetro_d4ff042f9d5c",
+      "b": "shmetro_fbaebc2039d6",
+      "line_id": "9",
+      "distance_km": 1.8987,
+      "estimated_minutes": 3.998
+    },
+    {
+      "a": "shmetro_fbaebc2039d6",
+      "b": "shmetro_c1a865de5722",
+      "line_id": "9",
+      "distance_km": 1.5206,
+      "estimated_minutes": 3.401
+    },
+    {
+      "a": "shmetro_c1a865de5722",
+      "b": "shmetro_db3fc86b6249",
+      "line_id": "9",
+      "distance_km": 2.0063,
+      "estimated_minutes": 4.168
+    },
+    {
+      "a": "shmetro_db3fc86b6249",
+      "b": "shmetro_8d25fcd98d59",
+      "line_id": "9",
+      "distance_km": 6.0145,
+      "estimated_minutes": 10.497
+    },
+    {
+      "a": "shmetro_8d25fcd98d59",
+      "b": "shmetro_9e7814ebd957",
+      "line_id": "9",
+      "distance_km": 3.3086,
+      "estimated_minutes": 6.224
+    },
+    {
+      "a": "shmetro_9e7814ebd957",
+      "b": "shmetro_227918f0b6b9",
+      "line_id": "9",
+      "distance_km": 2.1818,
+      "estimated_minutes": 4.445
+    },
+    {
+      "a": "shmetro_227918f0b6b9",
+      "b": "shmetro_352c8999de20",
+      "line_id": "9",
+      "distance_km": 3.3985,
+      "estimated_minutes": 6.366
+    },
+    {
+      "a": "shmetro_352c8999de20",
+      "b": "shmetro_69367f81926c",
+      "line_id": "9",
+      "distance_km": 2.64,
+      "estimated_minutes": 5.168
+    },
+    {
+      "a": "shmetro_69367f81926c",
+      "b": "shmetro_f30042f926d6",
+      "line_id": "9",
+      "distance_km": 1.588,
+      "estimated_minutes": 3.507
+    },
+    {
+      "a": "shmetro_f30042f926d6",
+      "b": "shmetro_40d6b862d1c5",
+      "line_id": "9",
+      "distance_km": 1.6596,
+      "estimated_minutes": 3.62
+    },
+    {
+      "a": "shmetro_40d6b862d1c5",
+      "b": "shmetro_e0c3ca790b4a",
+      "line_id": "9",
+      "distance_km": 1.8183,
+      "estimated_minutes": 3.871
+    },
+    {
+      "a": "shmetro_314ccb1e0885",
+      "b": "shmetro_17a07142e2d0",
+      "line_id": "10",
+      "distance_km": 1.4768,
+      "estimated_minutes": 3.332
+    },
+    {
+      "a": "shmetro_17a07142e2d0",
+      "b": "shmetro_de6bae7f6b96",
+      "line_id": "10",
+      "distance_km": 1.1462,
+      "estimated_minutes": 2.81
+    },
+    {
+      "a": "shmetro_de6bae7f6b96",
+      "b": "shmetro_e35bf5af50bc",
+      "line_id": "10",
+      "distance_km": 1.306,
+      "estimated_minutes": 3.062
+    },
+    {
+      "a": "shmetro_e35bf5af50bc",
+      "b": "shmetro_243854eaecc9",
+      "line_id": "10",
+      "distance_km": 0.9652,
+      "estimated_minutes": 2.524
+    },
+    {
+      "a": "shmetro_243854eaecc9",
+      "b": "shmetro_9e0fb5c756df",
+      "line_id": "10",
+      "distance_km": 2.9419,
+      "estimated_minutes": 5.645
+    },
+    {
+      "a": "shmetro_9e0fb5c756df",
+      "b": "shmetro_15d6ba61914b",
+      "line_id": "10",
+      "distance_km": 1.3633,
+      "estimated_minutes": 3.153
+    },
+    {
+      "a": "shmetro_15d6ba61914b",
+      "b": "shmetro_2b623bf10bce",
+      "line_id": "10",
+      "distance_km": 0.7485,
+      "estimated_minutes": 2.182
+    },
+    {
+      "a": "shmetro_2b623bf10bce",
+      "b": "shmetro_31c510e92aeb",
+      "line_id": "10",
+      "distance_km": 0.963,
+      "estimated_minutes": 2.521
+    },
+    {
+      "a": "shmetro_31c510e92aeb",
+      "b": "shmetro_d58baa0b2f58",
+      "line_id": "10",
+      "distance_km": 1.0985,
+      "estimated_minutes": 2.734
+    },
+    {
+      "a": "shmetro_d58baa0b2f58",
+      "b": "shmetro_e350882f0ec1",
+      "line_id": "10",
+      "distance_km": 0.7062,
+      "estimated_minutes": 2.115
+    },
+    {
+      "a": "shmetro_e350882f0ec1",
+      "b": "shmetro_e89073fd0dc6",
+      "line_id": "10",
+      "distance_km": 1.068,
+      "estimated_minutes": 2.686
+    },
+    {
+      "a": "shmetro_e89073fd0dc6",
+      "b": "shmetro_cc40678b4550",
+      "line_id": "10",
+      "distance_km": 0.8719,
+      "estimated_minutes": 2.377
+    },
+    {
+      "a": "shmetro_cc40678b4550",
+      "b": "shmetro_003f585eb451",
+      "line_id": "10",
+      "distance_km": 0.9257,
+      "estimated_minutes": 2.462
+    },
+    {
+      "a": "shmetro_003f585eb451",
+      "b": "shmetro_2770c1f2b08e",
+      "line_id": "10",
+      "distance_km": 0.9939,
+      "estimated_minutes": 2.569
+    },
+    {
+      "a": "shmetro_2770c1f2b08e",
+      "b": "shmetro_6df2c2436af3",
+      "line_id": "10",
+      "distance_km": 1.1441,
+      "estimated_minutes": 2.806
+    },
+    {
+      "a": "shmetro_6df2c2436af3",
+      "b": "shmetro_b7ffdfa44d13",
+      "line_id": "10",
+      "distance_km": 0.9141,
+      "estimated_minutes": 2.443
+    },
+    {
+      "a": "shmetro_b7ffdfa44d13",
+      "b": "shmetro_e010b2ad24d9",
+      "line_id": "10",
+      "distance_km": 0.9304,
+      "estimated_minutes": 2.469
+    },
+    {
+      "a": "shmetro_e010b2ad24d9",
+      "b": "shmetro_98a93e09cef9",
+      "line_id": "10",
+      "distance_km": 0.6729,
+      "estimated_minutes": 2.062
+    },
+    {
+      "a": "shmetro_98a93e09cef9",
+      "b": "shmetro_ed02ad9400b7",
+      "line_id": "10",
+      "distance_km": 1.1542,
+      "estimated_minutes": 2.822
+    },
+    {
+      "a": "shmetro_ed02ad9400b7",
+      "b": "shmetro_720c0492fc1a",
+      "line_id": "10",
+      "distance_km": 1.0579,
+      "estimated_minutes": 2.67
+    },
+    {
+      "a": "shmetro_720c0492fc1a",
+      "b": "shmetro_91090152fe03",
+      "line_id": "10",
+      "distance_km": 0.8698,
+      "estimated_minutes": 2.373
+    },
+    {
+      "a": "shmetro_91090152fe03",
+      "b": "shmetro_5675e6455645",
+      "line_id": "10",
+      "distance_km": 1.5693,
+      "estimated_minutes": 3.478
+    },
+    {
+      "a": "shmetro_5675e6455645",
+      "b": "shmetro_1d066cb221db",
+      "line_id": "10",
+      "distance_km": 1.5841,
+      "estimated_minutes": 3.501
+    },
+    {
+      "a": "shmetro_1d066cb221db",
+      "b": "shmetro_ea5262253178",
+      "line_id": "10",
+      "distance_km": 1.0768,
+      "estimated_minutes": 2.7
+    },
+    {
+      "a": "shmetro_ea5262253178",
+      "b": "shmetro_cd59ae91be0d",
+      "line_id": "10",
+      "distance_km": 1.4691,
+      "estimated_minutes": 3.32
+    },
+    {
+      "a": "shmetro_cd59ae91be0d",
+      "b": "shmetro_074954e90e59",
+      "line_id": "10",
+      "distance_km": 0.8375,
+      "estimated_minutes": 2.322
+    },
+    {
+      "a": "shmetro_074954e90e59",
+      "b": "shmetro_5f30ad53e745",
+      "line_id": "10",
+      "distance_km": 0.8204,
+      "estimated_minutes": 2.295
+    },
+    {
+      "a": "shmetro_5f30ad53e745",
+      "b": "shmetro_deadc48dda4c",
+      "line_id": "10",
+      "distance_km": 1.1091,
+      "estimated_minutes": 2.751
+    },
+    {
+      "a": "shmetro_deadc48dda4c",
+      "b": "shmetro_fc1e616aed20",
+      "line_id": "10",
+      "distance_km": 1.2932,
+      "estimated_minutes": 3.042
+    },
+    {
+      "a": "shmetro_fc1e616aed20",
+      "b": "shmetro_7b32b4ee847a",
+      "line_id": "10",
+      "distance_km": 1.2215,
+      "estimated_minutes": 2.929
+    },
+    {
+      "a": "shmetro_7b32b4ee847a",
+      "b": "shmetro_cb9b0df85c7b",
+      "line_id": "10",
+      "distance_km": 1.9795,
+      "estimated_minutes": 4.126
+    },
+    {
+      "a": "shmetro_cb9b0df85c7b",
+      "b": "shmetro_cebb8039f060",
+      "line_id": "10",
+      "distance_km": 2.2015,
+      "estimated_minutes": 4.476
+    },
+    {
+      "a": "shmetro_cebb8039f060",
+      "b": "shmetro_895f1d6d5ec1",
+      "line_id": "10",
+      "distance_km": 0.5222,
+      "estimated_minutes": 1.825
+    },
+    {
+      "a": "shmetro_14bf83a8abe9",
+      "b": "shmetro_06fcac95acfb",
+      "line_id": "11",
+      "distance_km": 4.9787,
+      "estimated_minutes": 8.861
+    },
+    {
+      "a": "shmetro_06fcac95acfb",
+      "b": "shmetro_d5d29797ddf4",
+      "line_id": "11",
+      "distance_km": 1.984,
+      "estimated_minutes": 4.133
+    },
+    {
+      "a": "shmetro_d5d29797ddf4",
+      "b": "shmetro_130ad76f7518",
+      "line_id": "11",
+      "distance_km": 1.7547,
+      "estimated_minutes": 3.771
+    },
+    {
+      "a": "shmetro_130ad76f7518",
+      "b": "shmetro_064cb68beb6a",
+      "line_id": "11",
+      "distance_km": 2.1845,
+      "estimated_minutes": 4.449
+    },
+    {
+      "a": "shmetro_064cb68beb6a",
+      "b": "shmetro_9c42eda8ce23",
+      "line_id": "11",
+      "distance_km": 1.6941,
+      "estimated_minutes": 3.675
+    },
+    {
+      "a": "shmetro_9c42eda8ce23",
+      "b": "shmetro_e28a2ad12b22",
+      "line_id": "11",
+      "distance_km": 1.4473,
+      "estimated_minutes": 3.285
+    },
+    {
+      "a": "shmetro_e28a2ad12b22",
+      "b": "shmetro_7355c289e7ff",
+      "line_id": "11",
+      "distance_km": 1.6002,
+      "estimated_minutes": 3.527
+    },
+    {
+      "a": "shmetro_7355c289e7ff",
+      "b": "shmetro_f0020db714a5",
+      "line_id": "11",
+      "distance_km": 1.1251,
+      "estimated_minutes": 2.777
+    },
+    {
+      "a": "shmetro_f0020db714a5",
+      "b": "shmetro_e1b87ad6aedd",
+      "line_id": "11",
+      "distance_km": 3.2031,
+      "estimated_minutes": 6.058
+    },
+    {
+      "a": "shmetro_e1b87ad6aedd",
+      "b": "shmetro_5620c2fc5972",
+      "line_id": "11",
+      "distance_km": 2.0835,
+      "estimated_minutes": 4.29
+    },
+    {
+      "a": "shmetro_5620c2fc5972",
+      "b": "shmetro_cf88d633b18b",
+      "line_id": "11",
+      "distance_km": 0.7611,
+      "estimated_minutes": 2.202
+    },
+    {
+      "a": "shmetro_cf88d633b18b",
+      "b": "shmetro_36e906f9de65",
+      "line_id": "11",
+      "distance_km": 0.8672,
+      "estimated_minutes": 2.369
+    },
+    {
+      "a": "shmetro_36e906f9de65",
+      "b": "shmetro_3b9c9aaca47e",
+      "line_id": "11",
+      "distance_km": 1.3114,
+      "estimated_minutes": 3.071
+    },
+    {
+      "a": "shmetro_3b9c9aaca47e",
+      "b": "shmetro_f5aea4777d35",
+      "line_id": "11",
+      "distance_km": 1.8793,
+      "estimated_minutes": 3.967
+    },
+    {
+      "a": "shmetro_f5aea4777d35",
+      "b": "shmetro_ea5262253178",
+      "line_id": "11",
+      "distance_km": 0.756,
+      "estimated_minutes": 2.194
+    },
+    {
+      "a": "shmetro_ea5262253178",
+      "b": "shmetro_6f7a9c21bc8a",
+      "line_id": "11",
+      "distance_km": 2.0707,
+      "estimated_minutes": 4.27
+    },
+    {
+      "a": "shmetro_6f7a9c21bc8a",
+      "b": "shmetro_490657145cfe",
+      "line_id": "11",
+      "distance_km": 1.3084,
+      "estimated_minutes": 3.066
+    },
+    {
+      "a": "shmetro_490657145cfe",
+      "b": "shmetro_1e24dd48345c",
+      "line_id": "11",
+      "distance_km": 1.126,
+      "estimated_minutes": 2.778
+    },
+    {
+      "a": "shmetro_1e24dd48345c",
+      "b": "shmetro_836a24a8ee87",
+      "line_id": "11",
+      "distance_km": 0.6627,
+      "estimated_minutes": 2.046
+    },
+    {
+      "a": "shmetro_836a24a8ee87",
+      "b": "shmetro_d700863244eb",
+      "line_id": "11",
+      "distance_km": 1.0685,
+      "estimated_minutes": 2.687
+    },
+    {
+      "a": "shmetro_d700863244eb",
+      "b": "shmetro_733ba9fe0411",
+      "line_id": "11",
+      "distance_km": 1.4541,
+      "estimated_minutes": 3.296
+    },
+    {
+      "a": "shmetro_733ba9fe0411",
+      "b": "shmetro_e57fcc409e87",
+      "line_id": "11",
+      "distance_km": 1.2572,
+      "estimated_minutes": 2.985
+    },
+    {
+      "a": "shmetro_e57fcc409e87",
+      "b": "shmetro_e93df07357b6",
+      "line_id": "11",
+      "distance_km": 1.3558,
+      "estimated_minutes": 3.141
+    },
+    {
+      "a": "shmetro_e93df07357b6",
+      "b": "shmetro_048a87986751",
+      "line_id": "11",
+      "distance_km": 1.2144,
+      "estimated_minutes": 2.917
+    },
+    {
+      "a": "shmetro_048a87986751",
+      "b": "shmetro_fdcfa4858837",
+      "line_id": "11",
+      "distance_km": 1.5334,
+      "estimated_minutes": 3.421
+    },
+    {
+      "a": "shmetro_fdcfa4858837",
+      "b": "shmetro_db356a7b7d13",
+      "line_id": "11",
+      "distance_km": 3.0405,
+      "estimated_minutes": 5.801
+    },
+    {
+      "a": "shmetro_db356a7b7d13",
+      "b": "shmetro_5c2a0bd0f2a7",
+      "line_id": "11",
+      "distance_km": 1.8804,
+      "estimated_minutes": 3.969
+    },
+    {
+      "a": "shmetro_5c2a0bd0f2a7",
+      "b": "shmetro_f62144391560",
+      "line_id": "11",
+      "distance_km": 3.1956,
+      "estimated_minutes": 6.046
+    },
+    {
+      "a": "shmetro_f62144391560",
+      "b": "shmetro_94e5f5eb4277",
+      "line_id": "11",
+      "distance_km": 2.439,
+      "estimated_minutes": 4.851
+    },
+    {
+      "a": "shmetro_94e5f5eb4277",
+      "b": "shmetro_a08c727b2da9",
+      "line_id": "11",
+      "distance_km": 2.6853,
+      "estimated_minutes": 5.24
+    },
+    {
+      "a": "shmetro_a08c727b2da9",
+      "b": "shmetro_8f15fc52bbf6",
+      "line_id": "11",
+      "distance_km": 4.908,
+      "estimated_minutes": 8.749
+    },
+    {
+      "a": "shmetro_8f15fc52bbf6",
+      "b": "shmetro_26553622a420",
+      "line_id": "11",
+      "distance_km": 2.078,
+      "estimated_minutes": 4.281
+    },
+    {
+      "a": "shmetro_26553622a420",
+      "b": "shmetro_e3c58255db8a",
+      "line_id": "11",
+      "distance_km": 1.8145,
+      "estimated_minutes": 3.865
+    },
+    {
+      "a": "shmetro_e3c58255db8a",
+      "b": "shmetro_897c02385149",
+      "line_id": "11",
+      "distance_km": 1.1107,
+      "estimated_minutes": 2.754
+    },
+    {
+      "a": "shmetro_897c02385149",
+      "b": "shmetro_97294d5fd6a2",
+      "line_id": "11",
+      "distance_km": 3.2471,
+      "estimated_minutes": 6.127
+    },
+    {
+      "a": "shmetro_97294d5fd6a2",
+      "b": "shmetro_5b32c43ee56d",
+      "line_id": "11",
+      "distance_km": 1.2477,
+      "estimated_minutes": 2.97
+    },
+    {
+      "a": "shmetro_50fa877c6825",
+      "b": "shmetro_e3512d8ddb44",
+      "line_id": "12",
+      "distance_km": 1.8216,
+      "estimated_minutes": 3.876
+    },
+    {
+      "a": "shmetro_e3512d8ddb44",
+      "b": "shmetro_d509cfa68f28",
+      "line_id": "12",
+      "distance_km": 1.1594,
+      "estimated_minutes": 2.831
+    },
+    {
+      "a": "shmetro_d509cfa68f28",
+      "b": "shmetro_017d24ccc57a",
+      "line_id": "12",
+      "distance_km": 1.6613,
+      "estimated_minutes": 3.623
+    },
+    {
+      "a": "shmetro_017d24ccc57a",
+      "b": "shmetro_d3eed30da203",
+      "line_id": "12",
+      "distance_km": 0.714,
+      "estimated_minutes": 2.127
+    },
+    {
+      "a": "shmetro_d3eed30da203",
+      "b": "shmetro_574e14a11921",
+      "line_id": "12",
+      "distance_km": 1.33,
+      "estimated_minutes": 3.1
+    },
+    {
+      "a": "shmetro_574e14a11921",
+      "b": "shmetro_0bf67213f78e",
+      "line_id": "12",
+      "distance_km": 0.9263,
+      "estimated_minutes": 2.463
+    },
+    {
+      "a": "shmetro_0bf67213f78e",
+      "b": "shmetro_1dcd540cbc68",
+      "line_id": "12",
+      "distance_km": 1.2923,
+      "estimated_minutes": 3.04
+    },
+    {
+      "a": "shmetro_1dcd540cbc68",
+      "b": "shmetro_6697c3e86d8f",
+      "line_id": "12",
+      "distance_km": 1.0766,
+      "estimated_minutes": 2.7
+    },
+    {
+      "a": "shmetro_6697c3e86d8f",
+      "b": "shmetro_36e906f9de65",
+      "line_id": "12",
+      "distance_km": 0.8909,
+      "estimated_minutes": 2.407
+    },
+    {
+      "a": "shmetro_36e906f9de65",
+      "b": "shmetro_9d44ee86082b",
+      "line_id": "12",
+      "distance_km": 1.3593,
+      "estimated_minutes": 3.146
+    },
+    {
+      "a": "shmetro_9d44ee86082b",
+      "b": "shmetro_c327012daf10",
+      "line_id": "12",
+      "distance_km": 1.2283,
+      "estimated_minutes": 2.939
+    },
+    {
+      "a": "shmetro_c327012daf10",
+      "b": "shmetro_ac1853797b42",
+      "line_id": "12",
+      "distance_km": 1.0045,
+      "estimated_minutes": 2.586
+    },
+    {
+      "a": "shmetro_ac1853797b42",
+      "b": "shmetro_5675e6455645",
+      "line_id": "12",
+      "distance_km": 1.3836,
+      "estimated_minutes": 3.185
+    },
+    {
+      "a": "shmetro_5675e6455645",
+      "b": "shmetro_15369c572f9a",
+      "line_id": "12",
+      "distance_km": 1.6387,
+      "estimated_minutes": 3.587
+    },
+    {
+      "a": "shmetro_15369c572f9a",
+      "b": "shmetro_05699dd8cc5a",
+      "line_id": "12",
+      "distance_km": 1.3431,
+      "estimated_minutes": 3.121
+    },
+    {
+      "a": "shmetro_05699dd8cc5a",
+      "b": "shmetro_92665f085d0b",
+      "line_id": "12",
+      "distance_km": 1.2216,
+      "estimated_minutes": 2.929
+    },
+    {
+      "a": "shmetro_92665f085d0b",
+      "b": "shmetro_e010b2ad24d9",
+      "line_id": "12",
+      "distance_km": 1.0385,
+      "estimated_minutes": 2.64
+    },
+    {
+      "a": "shmetro_e010b2ad24d9",
+      "b": "shmetro_0390b4770ee6",
+      "line_id": "12",
+      "distance_km": 1.6627,
+      "estimated_minutes": 3.625
+    },
+    {
+      "a": "shmetro_0390b4770ee6",
+      "b": "shmetro_d0ad312ce4ef",
+      "line_id": "12",
+      "distance_km": 0.9023,
+      "estimated_minutes": 2.425
+    },
+    {
+      "a": "shmetro_d0ad312ce4ef",
+      "b": "shmetro_845ad9092d9c",
+      "line_id": "12",
+      "distance_km": 0.774,
+      "estimated_minutes": 2.222
+    },
+    {
+      "a": "shmetro_845ad9092d9c",
+      "b": "shmetro_9dbebb598881",
+      "line_id": "12",
+      "distance_km": 1.2492,
+      "estimated_minutes": 2.972
+    },
+    {
+      "a": "shmetro_9dbebb598881",
+      "b": "shmetro_1b14c4f92d23",
+      "line_id": "12",
+      "distance_km": 0.9347,
+      "estimated_minutes": 2.476
+    },
+    {
+      "a": "shmetro_1b14c4f92d23",
+      "b": "shmetro_b0f4028dc2d5",
+      "line_id": "12",
+      "distance_km": 1.3859,
+      "estimated_minutes": 3.188
+    },
+    {
+      "a": "shmetro_b0f4028dc2d5",
+      "b": "shmetro_5552aacbdbcd",
+      "line_id": "12",
+      "distance_km": 0.9127,
+      "estimated_minutes": 2.441
+    },
+    {
+      "a": "shmetro_5552aacbdbcd",
+      "b": "shmetro_70c334e78270",
+      "line_id": "12",
+      "distance_km": 0.8294,
+      "estimated_minutes": 2.31
+    },
+    {
+      "a": "shmetro_70c334e78270",
+      "b": "shmetro_c074b621f595",
+      "line_id": "12",
+      "distance_km": 1.7036,
+      "estimated_minutes": 3.69
+    },
+    {
+      "a": "shmetro_c074b621f595",
+      "b": "shmetro_989d7f6c7524",
+      "line_id": "12",
+      "distance_km": 0.9019,
+      "estimated_minutes": 2.424
+    },
+    {
+      "a": "shmetro_989d7f6c7524",
+      "b": "shmetro_a8343d0db3aa",
+      "line_id": "12",
+      "distance_km": 1.389,
+      "estimated_minutes": 3.193
+    },
+    {
+      "a": "shmetro_a8343d0db3aa",
+      "b": "shmetro_c93195f82749",
+      "line_id": "12",
+      "distance_km": 1.1902,
+      "estimated_minutes": 2.879
+    },
+    {
+      "a": "shmetro_c93195f82749",
+      "b": "shmetro_7437dc2993b3",
+      "line_id": "12",
+      "distance_km": 1.0824,
+      "estimated_minutes": 2.709
+    },
+    {
+      "a": "shmetro_7437dc2993b3",
+      "b": "shmetro_948199cfbacb",
+      "line_id": "12",
+      "distance_km": 2.2051,
+      "estimated_minutes": 4.482
+    },
+    {
+      "a": "shmetro_3c90ef7843bb",
+      "b": "shmetro_505d59d3d318",
+      "line_id": "13",
+      "distance_km": 1.507,
+      "estimated_minutes": 3.379
+    },
+    {
+      "a": "shmetro_505d59d3d318",
+      "b": "shmetro_44aa66940d23",
+      "line_id": "13",
+      "distance_km": 1.9059,
+      "estimated_minutes": 4.009
+    },
+    {
+      "a": "shmetro_44aa66940d23",
+      "b": "shmetro_8e509e509743",
+      "line_id": "13",
+      "distance_km": 1.2773,
+      "estimated_minutes": 3.017
+    },
+    {
+      "a": "shmetro_8e509e509743",
+      "b": "shmetro_1cbd7ae09cef",
+      "line_id": "13",
+      "distance_km": 1.5185,
+      "estimated_minutes": 3.398
+    },
+    {
+      "a": "shmetro_1cbd7ae09cef",
+      "b": "shmetro_40225fb59059",
+      "line_id": "13",
+      "distance_km": 1.1878,
+      "estimated_minutes": 2.875
+    },
+    {
+      "a": "shmetro_40225fb59059",
+      "b": "shmetro_7a2c6b16c5ac",
+      "line_id": "13",
+      "distance_km": 1.7852,
+      "estimated_minutes": 3.819
+    },
+    {
+      "a": "shmetro_7a2c6b16c5ac",
+      "b": "shmetro_490657145cfe",
+      "line_id": "13",
+      "distance_km": 1.0036,
+      "estimated_minutes": 2.585
+    },
+    {
+      "a": "shmetro_490657145cfe",
+      "b": "shmetro_4e94151d7467",
+      "line_id": "13",
+      "distance_km": 0.7844,
+      "estimated_minutes": 2.238
+    },
+    {
+      "a": "shmetro_4e94151d7467",
+      "b": "shmetro_ea505f3ac9b7",
+      "line_id": "13",
+      "distance_km": 1.0343,
+      "estimated_minutes": 2.633
+    },
+    {
+      "a": "shmetro_ea505f3ac9b7",
+      "b": "shmetro_b5a98f34a8ef",
+      "line_id": "13",
+      "distance_km": 0.7305,
+      "estimated_minutes": 2.153
+    },
+    {
+      "a": "shmetro_b5a98f34a8ef",
+      "b": "shmetro_05699dd8cc5a",
+      "line_id": "13",
+      "distance_km": 1.3453,
+      "estimated_minutes": 3.124
+    },
+    {
+      "a": "shmetro_05699dd8cc5a",
+      "b": "shmetro_c96f09a600c3",
+      "line_id": "13",
+      "distance_km": 0.6974,
+      "estimated_minutes": 2.101
+    },
+    {
+      "a": "shmetro_c96f09a600c3",
+      "b": "shmetro_15369c572f9a",
+      "line_id": "13",
+      "distance_km": 0.7685,
+      "estimated_minutes": 2.213
+    },
+    {
+      "a": "shmetro_15369c572f9a",
+      "b": "shmetro_6da4ee14a9e0",
+      "line_id": "13",
+      "distance_km": 1.1659,
+      "estimated_minutes": 2.841
+    },
+    {
+      "a": "shmetro_6da4ee14a9e0",
+      "b": "shmetro_91090152fe03",
+      "line_id": "13",
+      "distance_km": 1.1077,
+      "estimated_minutes": 2.749
+    },
+    {
+      "a": "shmetro_91090152fe03",
+      "b": "shmetro_b65fedab04e8",
+      "line_id": "13",
+      "distance_km": 0.787,
+      "estimated_minutes": 2.243
+    },
+    {
+      "a": "shmetro_b65fedab04e8",
+      "b": "shmetro_cee7279d4ff6",
+      "line_id": "13",
+      "distance_km": 1.3911,
+      "estimated_minutes": 3.197
+    },
+    {
+      "a": "shmetro_cee7279d4ff6",
+      "b": "shmetro_cc740339d9d9",
+      "line_id": "13",
+      "distance_km": 1.6637,
+      "estimated_minutes": 3.627
+    },
+    {
+      "a": "shmetro_cc740339d9d9",
+      "b": "shmetro_b513251cb020",
+      "line_id": "13",
+      "distance_km": 0.9841,
+      "estimated_minutes": 2.554
+    },
+    {
+      "a": "shmetro_b513251cb020",
+      "b": "shmetro_2c416f34c1ec",
+      "line_id": "13",
+      "distance_km": 0.9036,
+      "estimated_minutes": 2.427
+    },
+    {
+      "a": "shmetro_2c416f34c1ec",
+      "b": "shmetro_7fe2265d9e3f",
+      "line_id": "13",
+      "distance_km": 1.4099,
+      "estimated_minutes": 3.226
+    },
+    {
+      "a": "shmetro_7fe2265d9e3f",
+      "b": "shmetro_9a907ff9fba5",
+      "line_id": "13",
+      "distance_km": 1.5472,
+      "estimated_minutes": 3.443
+    },
+    {
+      "a": "shmetro_9a907ff9fba5",
+      "b": "shmetro_95f0399b78c0",
+      "line_id": "13",
+      "distance_km": 1.3383,
+      "estimated_minutes": 3.113
+    },
+    {
+      "a": "shmetro_95f0399b78c0",
+      "b": "shmetro_2a48e8f8955d",
+      "line_id": "13",
+      "distance_km": 1.1293,
+      "estimated_minutes": 2.783
+    },
+    {
+      "a": "shmetro_2a48e8f8955d",
+      "b": "shmetro_a1c17f1ecaf1",
+      "line_id": "13",
+      "distance_km": 0.8116,
+      "estimated_minutes": 2.281
+    },
+    {
+      "a": "shmetro_a1c17f1ecaf1",
+      "b": "shmetro_86819b11f593",
+      "line_id": "13",
+      "distance_km": 1.0265,
+      "estimated_minutes": 2.621
+    },
+    {
+      "a": "shmetro_86819b11f593",
+      "b": "shmetro_cb9afbfafa46",
+      "line_id": "13",
+      "distance_km": 1.7525,
+      "estimated_minutes": 3.767
+    },
+    {
+      "a": "shmetro_cb9afbfafa46",
+      "b": "shmetro_20a1ffd74483",
+      "line_id": "13",
+      "distance_km": 1.8729,
+      "estimated_minutes": 3.957
+    },
+    {
+      "a": "shmetro_20a1ffd74483",
+      "b": "shmetro_f5861537d93b",
+      "line_id": "13",
+      "distance_km": 1.2432,
+      "estimated_minutes": 2.963
+    },
+    {
+      "a": "shmetro_f5861537d93b",
+      "b": "shmetro_258a09045ff4",
+      "line_id": "13",
+      "distance_km": 1.5434,
+      "estimated_minutes": 3.437
+    },
+    {
+      "a": "shmetro_e8ad3c7635da",
+      "b": "shmetro_1962dc6ba184",
+      "line_id": "14",
+      "distance_km": 1.6415,
+      "estimated_minutes": 3.592
+    },
+    {
+      "a": "shmetro_1962dc6ba184",
+      "b": "shmetro_97186b98a153",
+      "line_id": "14",
+      "distance_km": 1.6134,
+      "estimated_minutes": 3.547
+    },
+    {
+      "a": "shmetro_97186b98a153",
+      "b": "shmetro_1028f64e316b",
+      "line_id": "14",
+      "distance_km": 1.4747,
+      "estimated_minutes": 3.329
+    },
+    {
+      "a": "shmetro_1028f64e316b",
+      "b": "shmetro_02d371bfca2b",
+      "line_id": "14",
+      "distance_km": 1.6176,
+      "estimated_minutes": 3.554
+    },
+    {
+      "a": "shmetro_02d371bfca2b",
+      "b": "shmetro_1381c8c8a82a",
+      "line_id": "14",
+      "distance_km": 0.9124,
+      "estimated_minutes": 2.441
+    },
+    {
+      "a": "shmetro_1381c8c8a82a",
+      "b": "shmetro_4e4f57190f68",
+      "line_id": "14",
+      "distance_km": 1.1883,
+      "estimated_minutes": 2.876
+    },
+    {
+      "a": "shmetro_4e4f57190f68",
+      "b": "shmetro_d9fa779315a1",
+      "line_id": "14",
+      "distance_km": 1.2568,
+      "estimated_minutes": 2.984
+    },
+    {
+      "a": "shmetro_d9fa779315a1",
+      "b": "shmetro_d700863244eb",
+      "line_id": "14",
+      "distance_km": 0.9677,
+      "estimated_minutes": 2.528
+    },
+    {
+      "a": "shmetro_d700863244eb",
+      "b": "shmetro_3fb2670325e5",
+      "line_id": "14",
+      "distance_km": 0.942,
+      "estimated_minutes": 2.487
+    },
+    {
+      "a": "shmetro_3fb2670325e5",
+      "b": "shmetro_1e24dd48345c",
+      "line_id": "14",
+      "distance_km": 0.7074,
+      "estimated_minutes": 2.117
+    },
+    {
+      "a": "shmetro_1e24dd48345c",
+      "b": "shmetro_4e94151d7467",
+      "line_id": "14",
+      "distance_km": 1.3356,
+      "estimated_minutes": 3.109
+    },
+    {
+      "a": "shmetro_4e94151d7467",
+      "b": "shmetro_5d68042ff823",
+      "line_id": "14",
+      "distance_km": 0.9509,
+      "estimated_minutes": 2.501
+    },
+    {
+      "a": "shmetro_5d68042ff823",
+      "b": "shmetro_cf366e38a73d",
+      "line_id": "14",
+      "distance_km": 1.0849,
+      "estimated_minutes": 2.713
+    },
+    {
+      "a": "shmetro_cf366e38a73d",
+      "b": "shmetro_2192a5276f61",
+      "line_id": "14",
+      "distance_km": 2.5086,
+      "estimated_minutes": 4.961
+    },
+    {
+      "a": "shmetro_2192a5276f61",
+      "b": "shmetro_dbee0f2b55b5",
+      "line_id": "14",
+      "distance_km": 0.7122,
+      "estimated_minutes": 2.124
+    },
+    {
+      "a": "shmetro_dbee0f2b55b5",
+      "b": "shmetro_ed02ad9400b7",
+      "line_id": "14",
+      "distance_km": 0.7874,
+      "estimated_minutes": 2.243
+    },
+    {
+      "a": "shmetro_ed02ad9400b7",
+      "b": "shmetro_bdc509ae381b",
+      "line_id": "14",
+      "distance_km": 1.8042,
+      "estimated_minutes": 3.849
+    },
+    {
+      "a": "shmetro_bdc509ae381b",
+      "b": "shmetro_7cb1ed03294b",
+      "line_id": "14",
+      "distance_km": 0.9778,
+      "estimated_minutes": 2.544
+    },
+    {
+      "a": "shmetro_7cb1ed03294b",
+      "b": "shmetro_3b008ee76ef4",
+      "line_id": "14",
+      "distance_km": 0.6843,
+      "estimated_minutes": 2.08
+    },
+    {
+      "a": "shmetro_3b008ee76ef4",
+      "b": "shmetro_b7282ffc2700",
+      "line_id": "14",
+      "distance_km": 1.1199,
+      "estimated_minutes": 2.768
+    },
+    {
+      "a": "shmetro_b7282ffc2700",
+      "b": "shmetro_2971ac554426",
+      "line_id": "14",
+      "distance_km": 0.9111,
+      "estimated_minutes": 2.439
+    },
+    {
+      "a": "shmetro_2971ac554426",
+      "b": "shmetro_43e72da4b12a",
+      "line_id": "14",
+      "distance_km": 1.3216,
+      "estimated_minutes": 3.087
+    },
+    {
+      "a": "shmetro_43e72da4b12a",
+      "b": "shmetro_2199dede8897",
+      "line_id": "14",
+      "distance_km": 1.8672,
+      "estimated_minutes": 3.948
+    },
+    {
+      "a": "shmetro_2199dede8897",
+      "b": "shmetro_414b8746a29e",
+      "line_id": "14",
+      "distance_km": 1.2829,
+      "estimated_minutes": 3.026
+    },
+    {
+      "a": "shmetro_414b8746a29e",
+      "b": "shmetro_826e8d2567e0",
+      "line_id": "14",
+      "distance_km": 1.4632,
+      "estimated_minutes": 3.31
+    },
+    {
+      "a": "shmetro_826e8d2567e0",
+      "b": "shmetro_96c4532d1e4c",
+      "line_id": "14",
+      "distance_km": 0.9501,
+      "estimated_minutes": 2.5
+    },
+    {
+      "a": "shmetro_96c4532d1e4c",
+      "b": "shmetro_821dd40e7cee",
+      "line_id": "14",
+      "distance_km": 1.5224,
+      "estimated_minutes": 3.404
+    },
+    {
+      "a": "shmetro_821dd40e7cee",
+      "b": "shmetro_71c814afb20e",
+      "line_id": "14",
+      "distance_km": 1.293,
+      "estimated_minutes": 3.042
+    },
+    {
+      "a": "shmetro_71c814afb20e",
+      "b": "shmetro_db1d01830299",
+      "line_id": "14",
+      "distance_km": 0.9987,
+      "estimated_minutes": 2.577
+    },
+    {
+      "a": "shmetro_198f326e7a16",
+      "b": "shmetro_6fad982d8643",
+      "line_id": "15",
+      "distance_km": 2.8389,
+      "estimated_minutes": 5.483
+    },
+    {
+      "a": "shmetro_6fad982d8643",
+      "b": "shmetro_f539a787f8db",
+      "line_id": "15",
+      "distance_km": 1.3326,
+      "estimated_minutes": 3.104
+    },
+    {
+      "a": "shmetro_f539a787f8db",
+      "b": "shmetro_07b5b5423761",
+      "line_id": "15",
+      "distance_km": 0.9975,
+      "estimated_minutes": 2.575
+    },
+    {
+      "a": "shmetro_07b5b5423761",
+      "b": "shmetro_d64d8779b71b",
+      "line_id": "15",
+      "distance_km": 0.9553,
+      "estimated_minutes": 2.508
+    },
+    {
+      "a": "shmetro_d64d8779b71b",
+      "b": "shmetro_f300188d62f3",
+      "line_id": "15",
+      "distance_km": 1.0537,
+      "estimated_minutes": 2.664
+    },
+    {
+      "a": "shmetro_f300188d62f3",
+      "b": "shmetro_61ae9e84fc27",
+      "line_id": "15",
+      "distance_km": 0.9853,
+      "estimated_minutes": 2.556
+    },
+    {
+      "a": "shmetro_61ae9e84fc27",
+      "b": "shmetro_733ba9fe0411",
+      "line_id": "15",
+      "distance_km": 1.6681,
+      "estimated_minutes": 3.634
+    },
+    {
+      "a": "shmetro_733ba9fe0411",
+      "b": "shmetro_d9fa779315a1",
+      "line_id": "15",
+      "distance_km": 1.3803,
+      "estimated_minutes": 3.179
+    },
+    {
+      "a": "shmetro_d9fa779315a1",
+      "b": "shmetro_13deb22e35d5",
+      "line_id": "15",
+      "distance_km": 0.8262,
+      "estimated_minutes": 2.305
+    },
+    {
+      "a": "shmetro_13deb22e35d5",
+      "b": "shmetro_40225fb59059",
+      "line_id": "15",
+      "distance_km": 1.3073,
+      "estimated_minutes": 3.064
+    },
+    {
+      "a": "shmetro_40225fb59059",
+      "b": "shmetro_5f9cdab3c475",
+      "line_id": "15",
+      "distance_km": 0.7448,
+      "estimated_minutes": 2.176
+    },
+    {
+      "a": "shmetro_5f9cdab3c475",
+      "b": "shmetro_ebe4858dbbfa",
+      "line_id": "15",
+      "distance_km": 1.731,
+      "estimated_minutes": 3.733
+    },
+    {
+      "a": "shmetro_ebe4858dbbfa",
+      "b": "shmetro_1424621f284a",
+      "line_id": "15",
+      "distance_km": 1.4709,
+      "estimated_minutes": 3.322
+    },
+    {
+      "a": "shmetro_1424621f284a",
+      "b": "shmetro_06ef9958f9ad",
+      "line_id": "15",
+      "distance_km": 1.116,
+      "estimated_minutes": 2.762
+    },
+    {
+      "a": "shmetro_06ef9958f9ad",
+      "b": "shmetro_d8ced2cc3ec2",
+      "line_id": "15",
+      "distance_km": 1.0717,
+      "estimated_minutes": 2.692
+    },
+    {
+      "a": "shmetro_d8ced2cc3ec2",
+      "b": "shmetro_919904423e13",
+      "line_id": "15",
+      "distance_km": 1.1343,
+      "estimated_minutes": 2.791
+    },
+    {
+      "a": "shmetro_919904423e13",
+      "b": "shmetro_0bf67213f78e",
+      "line_id": "15",
+      "distance_km": 0.8804,
+      "estimated_minutes": 2.39
+    },
+    {
+      "a": "shmetro_0bf67213f78e",
+      "b": "shmetro_7d52165edc24",
+      "line_id": "15",
+      "distance_km": 1.6975,
+      "estimated_minutes": 3.68
+    },
+    {
+      "a": "shmetro_7d52165edc24",
+      "b": "shmetro_94c4c69b9329",
+      "line_id": "15",
+      "distance_km": 1.1519,
+      "estimated_minutes": 2.819
+    },
+    {
+      "a": "shmetro_94c4c69b9329",
+      "b": "shmetro_ebfd9055d4cf",
+      "line_id": "15",
+      "distance_km": 1.5552,
+      "estimated_minutes": 3.456
+    },
+    {
+      "a": "shmetro_ebfd9055d4cf",
+      "b": "shmetro_e761bceaf4e4",
+      "line_id": "15",
+      "distance_km": 0.8216,
+      "estimated_minutes": 2.297
+    },
+    {
+      "a": "shmetro_e761bceaf4e4",
+      "b": "shmetro_72c21d098af3",
+      "line_id": "15",
+      "distance_km": 1.7315,
+      "estimated_minutes": 3.734
+    },
+    {
+      "a": "shmetro_72c21d098af3",
+      "b": "shmetro_7a014f57df7b",
+      "line_id": "15",
+      "distance_km": 1.2607,
+      "estimated_minutes": 2.991
+    },
+    {
+      "a": "shmetro_7a014f57df7b",
+      "b": "shmetro_35f42e86dd72",
+      "line_id": "15",
+      "distance_km": 1.4362,
+      "estimated_minutes": 3.268
+    },
+    {
+      "a": "shmetro_35f42e86dd72",
+      "b": "shmetro_5d9638cc9caa",
+      "line_id": "15",
+      "distance_km": 1.0163,
+      "estimated_minutes": 2.605
+    },
+    {
+      "a": "shmetro_5d9638cc9caa",
+      "b": "shmetro_20ba0231fab1",
+      "line_id": "15",
+      "distance_km": 0.9018,
+      "estimated_minutes": 2.424
+    },
+    {
+      "a": "shmetro_20ba0231fab1",
+      "b": "shmetro_0cab8013dd27",
+      "line_id": "15",
+      "distance_km": 2.4647,
+      "estimated_minutes": 4.892
+    },
+    {
+      "a": "shmetro_0cab8013dd27",
+      "b": "shmetro_7499c410a8e0",
+      "line_id": "15",
+      "distance_km": 2.8436,
+      "estimated_minutes": 5.49
+    },
+    {
+      "a": "shmetro_7499c410a8e0",
+      "b": "shmetro_0e14f0cdac8e",
+      "line_id": "15",
+      "distance_km": 1.9322,
+      "estimated_minutes": 4.051
+    },
+    {
+      "a": "shmetro_f9c08f0db046",
+      "b": "shmetro_cb9afbfafa46",
+      "line_id": "16",
+      "distance_km": 3.9299,
+      "estimated_minutes": 7.205
+    },
+    {
+      "a": "shmetro_cb9afbfafa46",
+      "b": "shmetro_130ad76f7518",
+      "line_id": "16",
+      "distance_km": 2.6781,
+      "estimated_minutes": 5.229
+    },
+    {
+      "a": "shmetro_130ad76f7518",
+      "b": "shmetro_93a9615afbb0",
+      "line_id": "16",
+      "distance_km": 4.9806,
+      "estimated_minutes": 8.864
+    },
+    {
+      "a": "shmetro_93a9615afbb0",
+      "b": "shmetro_e9ace412276f",
+      "line_id": "16",
+      "distance_km": 3.6088,
+      "estimated_minutes": 6.698
+    },
+    {
+      "a": "shmetro_e9ace412276f",
+      "b": "shmetro_05a649ab9cec",
+      "line_id": "16",
+      "distance_km": 2.6129,
+      "estimated_minutes": 5.126
+    },
+    {
+      "a": "shmetro_05a649ab9cec",
+      "b": "shmetro_2aa34c303b77",
+      "line_id": "16",
+      "distance_km": 3.1752,
+      "estimated_minutes": 6.014
+    },
+    {
+      "a": "shmetro_2aa34c303b77",
+      "b": "shmetro_dc7763e3a2b6",
+      "line_id": "16",
+      "distance_km": 4.8154,
+      "estimated_minutes": 8.603
+    },
+    {
+      "a": "shmetro_dc7763e3a2b6",
+      "b": "shmetro_ab95f9b57470",
+      "line_id": "16",
+      "distance_km": 5.9627,
+      "estimated_minutes": 10.415
+    },
+    {
+      "a": "shmetro_ab95f9b57470",
+      "b": "shmetro_308b78f9484e",
+      "line_id": "16",
+      "distance_km": 4.3167,
+      "estimated_minutes": 7.816
+    },
+    {
+      "a": "shmetro_308b78f9484e",
+      "b": "shmetro_fd129b77c8e8",
+      "line_id": "16",
+      "distance_km": 9.2222,
+      "estimated_minutes": 15.561
+    },
+    {
+      "a": "shmetro_fd129b77c8e8",
+      "b": "shmetro_2572adb5c8c6",
+      "line_id": "16",
+      "distance_km": 6.9928,
+      "estimated_minutes": 12.041
+    },
+    {
+      "a": "shmetro_2572adb5c8c6",
+      "b": "shmetro_c388b6aa87d0",
+      "line_id": "16",
+      "distance_km": 2.5436,
+      "estimated_minutes": 5.016
+    },
+    {
+      "a": "shmetro_895f1d6d5ec1",
+      "b": "shmetro_3c4291f488b1",
+      "line_id": "17",
+      "distance_km": 2.4782,
+      "estimated_minutes": 4.913
+    },
+    {
+      "a": "shmetro_3c4291f488b1",
+      "b": "shmetro_33bd2b7c8231",
+      "line_id": "17",
+      "distance_km": 1.4934,
+      "estimated_minutes": 3.358
+    },
+    {
+      "a": "shmetro_33bd2b7c8231",
+      "b": "shmetro_10becb0ac85f",
+      "line_id": "17",
+      "distance_km": 2.5181,
+      "estimated_minutes": 4.976
+    },
+    {
+      "a": "shmetro_10becb0ac85f",
+      "b": "shmetro_7d8ab3047a0f",
+      "line_id": "17",
+      "distance_km": 1.2057,
+      "estimated_minutes": 2.904
+    },
+    {
+      "a": "shmetro_7d8ab3047a0f",
+      "b": "shmetro_cf13920ad09b",
+      "line_id": "17",
+      "distance_km": 2.1129,
+      "estimated_minutes": 4.336
+    },
+    {
+      "a": "shmetro_cf13920ad09b",
+      "b": "shmetro_8e181bf06aac",
+      "line_id": "17",
+      "distance_km": 3.0272,
+      "estimated_minutes": 5.78
+    },
+    {
+      "a": "shmetro_8e181bf06aac",
+      "b": "shmetro_451578db76d0",
+      "line_id": "17",
+      "distance_km": 3.865,
+      "estimated_minutes": 7.103
+    },
+    {
+      "a": "shmetro_451578db76d0",
+      "b": "shmetro_f8356be86443",
+      "line_id": "17",
+      "distance_km": 2.4862,
+      "estimated_minutes": 4.926
+    },
+    {
+      "a": "shmetro_f8356be86443",
+      "b": "shmetro_7b6919ebc708",
+      "line_id": "17",
+      "distance_km": 2.7439,
+      "estimated_minutes": 5.332
+    },
+    {
+      "a": "shmetro_7b6919ebc708",
+      "b": "shmetro_03dbe6f6ed85",
+      "line_id": "17",
+      "distance_km": 3.2152,
+      "estimated_minutes": 6.077
+    },
+    {
+      "a": "shmetro_03dbe6f6ed85",
+      "b": "shmetro_a12e5f7a505a",
+      "line_id": "17",
+      "distance_km": 4.9129,
+      "estimated_minutes": 8.757
+    },
+    {
+      "a": "shmetro_a12e5f7a505a",
+      "b": "shmetro_32a2c16b6c39",
+      "line_id": "17",
+      "distance_km": 2.8142,
+      "estimated_minutes": 5.444
+    },
+    {
+      "a": "shmetro_32a2c16b6c39",
+      "b": "shmetro_34bf580c99c2",
+      "line_id": "17",
+      "distance_km": 6.124,
+      "estimated_minutes": 10.669
+    },
+    {
+      "a": "shmetro_de7b37b56448",
+      "b": "shmetro_4181de0687a8",
+      "line_id": "18",
+      "distance_km": 1.8123,
+      "estimated_minutes": 3.862
+    },
+    {
+      "a": "shmetro_4181de0687a8",
+      "b": "shmetro_6b1c17ab537a",
+      "line_id": "18",
+      "distance_km": 1.2094,
+      "estimated_minutes": 2.91
+    },
+    {
+      "a": "shmetro_6b1c17ab537a",
+      "b": "shmetro_7208409d2b44",
+      "line_id": "18",
+      "distance_km": 2.4691,
+      "estimated_minutes": 4.899
+    },
+    {
+      "a": "shmetro_7208409d2b44",
+      "b": "shmetro_5f7eb9ec18e5",
+      "line_id": "18",
+      "distance_km": 0.9911,
+      "estimated_minutes": 2.565
+    },
+    {
+      "a": "shmetro_5f7eb9ec18e5",
+      "b": "shmetro_e77efd1e22e2",
+      "line_id": "18",
+      "distance_km": 1.2865,
+      "estimated_minutes": 3.031
+    },
+    {
+      "a": "shmetro_e77efd1e22e2",
+      "b": "shmetro_7310b43d3c92",
+      "line_id": "18",
+      "distance_km": 1.2144,
+      "estimated_minutes": 2.917
+    },
+    {
+      "a": "shmetro_7310b43d3c92",
+      "b": "shmetro_838513f4af3d",
+      "line_id": "18",
+      "distance_km": 1.5629,
+      "estimated_minutes": 3.468
+    },
+    {
+      "a": "shmetro_838513f4af3d",
+      "b": "shmetro_2f08774559a7",
+      "line_id": "18",
+      "distance_km": 1.2949,
+      "estimated_minutes": 3.045
+    },
+    {
+      "a": "shmetro_2f08774559a7",
+      "b": "shmetro_e89073fd0dc6",
+      "line_id": "18",
+      "distance_km": 1.2695,
+      "estimated_minutes": 3.004
+    },
+    {
+      "a": "shmetro_e89073fd0dc6",
+      "b": "shmetro_53f613a8127c",
+      "line_id": "18",
+      "distance_km": 0.8314,
+      "estimated_minutes": 2.313
+    },
+    {
+      "a": "shmetro_53f613a8127c",
+      "b": "shmetro_29d2a5caf605",
+      "line_id": "18",
+      "distance_km": 0.9993,
+      "estimated_minutes": 2.578
+    },
+    {
+      "a": "shmetro_29d2a5caf605",
+      "b": "shmetro_9dbebb598881",
+      "line_id": "18",
+      "distance_km": 1.2601,
+      "estimated_minutes": 2.99
+    },
+    {
+      "a": "shmetro_9dbebb598881",
+      "b": "shmetro_bfc689b7f46b",
+      "line_id": "18",
+      "distance_km": 0.6778,
+      "estimated_minutes": 2.07
+    },
+    {
+      "a": "shmetro_bfc689b7f46b",
+      "b": "shmetro_5365f76444e0",
+      "line_id": "18",
+      "distance_km": 0.7197,
+      "estimated_minutes": 2.136
+    },
+    {
+      "a": "shmetro_5365f76444e0",
+      "b": "shmetro_2971ac554426",
+      "line_id": "18",
+      "distance_km": 1.3881,
+      "estimated_minutes": 3.192
+    },
+    {
+      "a": "shmetro_2971ac554426",
+      "b": "shmetro_7537a1373a04",
+      "line_id": "18",
+      "distance_km": 0.9569,
+      "estimated_minutes": 2.511
+    },
+    {
+      "a": "shmetro_7537a1373a04",
+      "b": "shmetro_196e8c4b79a1",
+      "line_id": "18",
+      "distance_km": 1.0478,
+      "estimated_minutes": 2.654
+    },
+    {
+      "a": "shmetro_196e8c4b79a1",
+      "b": "shmetro_879b6058cd28",
+      "line_id": "18",
+      "distance_km": 0.7573,
+      "estimated_minutes": 2.196
+    },
+    {
+      "a": "shmetro_879b6058cd28",
+      "b": "shmetro_f9c08f0db046",
+      "line_id": "18",
+      "distance_km": 2.0371,
+      "estimated_minutes": 4.216
+    },
+    {
+      "a": "shmetro_f9c08f0db046",
+      "b": "shmetro_17eed350aa8c",
+      "line_id": "18",
+      "distance_km": 1.3894,
+      "estimated_minutes": 3.194
+    },
+    {
+      "a": "shmetro_17eed350aa8c",
+      "b": "shmetro_981420091830",
+      "line_id": "18",
+      "distance_km": 0.9558,
+      "estimated_minutes": 2.509
+    },
+    {
+      "a": "shmetro_981420091830",
+      "b": "shmetro_86819b11f593",
+      "line_id": "18",
+      "distance_km": 1.592,
+      "estimated_minutes": 3.514
+    },
+    {
+      "a": "shmetro_86819b11f593",
+      "b": "shmetro_064cb68beb6a",
+      "line_id": "18",
+      "distance_km": 1.2938,
+      "estimated_minutes": 3.043
+    },
+    {
+      "a": "shmetro_064cb68beb6a",
+      "b": "shmetro_053bc3b147ff",
+      "line_id": "18",
+      "distance_km": 2.6785,
+      "estimated_minutes": 5.229
+    },
+    {
+      "a": "shmetro_053bc3b147ff",
+      "b": "shmetro_51e9776f443d",
+      "line_id": "18",
+      "distance_km": 2.2363,
+      "estimated_minutes": 4.531
+    },
+    {
+      "a": "shmetro_51e9776f443d",
+      "b": "shmetro_fedd851df53c",
+      "line_id": "18",
+      "distance_km": 1.3177,
+      "estimated_minutes": 3.081
+    },
+    {
+      "a": "shmetro_fedd851df53c",
+      "b": "shmetro_fad2e2d227e4",
+      "line_id": "18",
+      "distance_km": 1.5912,
+      "estimated_minutes": 3.512
+    },
+    {
+      "a": "shmetro_fad2e2d227e4",
+      "b": "shmetro_2f5a3a0b3423",
+      "line_id": "18",
+      "distance_km": 2.2007,
+      "estimated_minutes": 4.475
+    },
+    {
+      "a": "shmetro_2f5a3a0b3423",
+      "b": "shmetro_886700db0d6e",
+      "line_id": "18",
+      "distance_km": 1.9628,
+      "estimated_minutes": 4.099
+    },
+    {
+      "a": "shmetro_886700db0d6e",
+      "b": "shmetro_e8adfe0e0aea",
+      "line_id": "18",
+      "distance_km": 2.0178,
+      "estimated_minutes": 4.186
+    },
+    {
+      "a": "shmetro_2742765cce45",
+      "b": "shmetro_fbd497b43342",
+      "line_id": "pujiang",
+      "distance_km": 1.557,
+      "estimated_minutes": 3.458
+    },
+    {
+      "a": "shmetro_fbd497b43342",
+      "b": "shmetro_04c5ed3b8883",
+      "line_id": "pujiang",
+      "distance_km": 0.9482,
+      "estimated_minutes": 2.497
+    },
+    {
+      "a": "shmetro_04c5ed3b8883",
+      "b": "shmetro_43e4e667ed84",
+      "line_id": "pujiang",
+      "distance_km": 0.7755,
+      "estimated_minutes": 2.224
+    },
+    {
+      "a": "shmetro_43e4e667ed84",
+      "b": "shmetro_e055b9c84155",
+      "line_id": "pujiang",
+      "distance_km": 1.1873,
+      "estimated_minutes": 2.875
+    },
+    {
+      "a": "shmetro_e055b9c84155",
+      "b": "shmetro_61c677cec0d1",
+      "line_id": "pujiang",
+      "distance_km": 0.9173,
+      "estimated_minutes": 2.448
+    }
+  ]
+}

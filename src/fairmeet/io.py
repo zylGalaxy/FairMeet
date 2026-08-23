@@ -7,7 +7,16 @@ from datetime import datetime
 from typing import Any
 
 from .catalog import get_area
-from .models import AreaCandidate, Participant, PlanningRequest, RouteEstimate, Weather
+from .models import (
+    AreaCandidate,
+    MetroAccess,
+    Participant,
+    PlanningRequest,
+    ResolvedOrigin,
+    RouteEstimate,
+    TravelPreference,
+    Weather,
+)
 from .ranker import RankingResult
 
 
@@ -15,13 +24,13 @@ def parse_payload(payload: dict[str, Any]) -> tuple[PlanningRequest, tuple[AreaC
     request_data = payload["request"]
     weather_data = request_data["weather"]
     request = PlanningRequest(
-        participants=tuple(Participant(**item) for item in request_data["participants"]),
+        participants=tuple(_participant(item) for item in request_data["participants"]),
         meeting_at=datetime.fromisoformat(request_data["meeting_at"]),
         budget_per_person=int(request_data["budget_per_person"]),
         weather=Weather(**weather_data),
         preferred_cuisines=tuple(request_data.get("preferred_cuisines", ())),
         excluded_cuisines=tuple(request_data.get("excluded_cuisines", ())),
-        max_outdoor_walk_meters=int(request_data.get("max_outdoor_walk_meters", 800)),
+        max_outdoor_walk_meters=int(request_data.get("max_outdoor_walk_meters", 1000)),
     )
     candidates = tuple(
         AreaCandidate(
@@ -33,9 +42,23 @@ def parse_payload(payload: dict[str, Any]) -> tuple[PlanningRequest, tuple[AreaC
     return request, candidates
 
 
+def _participant(item: dict[str, Any]) -> Participant:
+    payload = dict(item)
+    travel = payload.get("travel")
+    if isinstance(travel, dict):
+        payload["travel"] = TravelPreference(**travel)
+    origin = payload.get("resolved_origin")
+    if isinstance(origin, dict):
+        origin = dict(origin)
+        metro = origin.get("metro_access")
+        if isinstance(metro, dict):
+            origin["metro_access"] = MetroAccess(**metro)
+        payload["resolved_origin"] = ResolvedOrigin(**origin)
+    return Participant(**payload)
+
+
 def result_to_dict(result: RankingResult) -> dict[str, Any]:
     return {
         "ranked": [asdict(item) for item in result.ranked],
         "rejected": [asdict(item) for item in result.rejected],
     }
-

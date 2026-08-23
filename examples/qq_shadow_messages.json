@@ -1,0 +1,48 @@
+{
+  "group_id": "fairmeet-demo-group",
+  "messages": [
+    {
+      "message_id": "m1",
+      "sender": "小林",
+      "text": "我在虹桥火车站出发，最多55分钟",
+      "sent_at": "2026-08-20T10:00:00+08:00"
+    },
+    {
+      "message_id": "m2",
+      "sender": "阿周",
+      "text": "我在张江高科出发，最多60分钟",
+      "sent_at": "2026-08-20T10:00:10+08:00"
+    },
+    {
+      "message_id": "m3",
+      "sender": "小吴",
+      "text": "我在五角场出发，最多50分钟",
+      "sent_at": "2026-08-20T10:00:20+08:00"
+    },
+    {
+      "message_id": "m4",
+      "sender": "小林",
+      "text": "2026-08-23 18:30，预算120，想吃火锅或者中餐",
+      "sent_at": "2026-08-20T10:01:00+08:00"
+    },
+    {
+      "message_id": "m5",
+      "sender": "阿周",
+      "text": "不吃日料，室外走路最多500米",
+      "sent_at": "2026-08-20T10:01:10+08:00"
+    },
+    {
+      "message_id": "m6",
+      "sender": "小吴",
+      "text": "@FairMeet 帮我们看看去哪吃",
+      "sent_at": "2026-08-20T10:02:00+08:00"
+    }
+  ],
+  "simulation_facts": {
+    "weather": {
+      "condition": "clear",
+      "temperature_c": 30,
+      "precipitation_probability": 0.1
+    }
+  }
+}
