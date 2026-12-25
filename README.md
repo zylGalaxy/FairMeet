@@ -64,3 +64,7 @@ FairMeet · [English](README.en.md)
 ```
 
 换乘次数、步行距离、能否避雨和附近的餐饮选择也会影响排名。大家选好商圈、给出预算后，FairMeet 才会去高德查具体的餐厅。
+
+## 开源协议
+
+FairMeet 的代码和文档采用 [MIT 协议](LICENSE)。地铁数据来源及许可见[第三方声明](THIRD_PARTY_NOTICES.md)。首页表情包不包含在本项目的 MIT 授权范围内。

@@ -407,3 +407,9 @@ and API accounting are in `docs/MIXED_MODE_LIVE_CALIBRATION_REPORT.md`.
 
 Secrets belong in environment variables or a local `.env` file that is never
 committed. Do not send QQ passwords, verification codes, or API keys in chat.
+
+## License
+
+FairMeet code and documentation are available under the [MIT License](LICENSE).
+See [third-party notices](THIRD_PARTY_NOTICES.md) for the metro data. The meme
+image in the Chinese README is excluded from the project license.
