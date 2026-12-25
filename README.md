@@ -18,7 +18,7 @@ FairMeet · [English](README.en.md)
 
 ### 直接在 Codex 里问
 
-不用装 Aurabot。用 Codex 打开仓库，第一次在项目目录里跑一下 `uv sync --locked` 装好依赖。仓库里的[吃什么 Skill](skills/shanghai-meal-planner/SKILL.md) 目前按 3～10 人规划，可以直接这样问：
+不装 Aurabot，也可以直接用 Codex 规划饭局。第一次使用时，用 Codex 打开仓库，在项目目录里运行 `uv sync --locked` 安装依赖。仓库里的[吃什么 Skill](skills/shanghai-meal-planner/SKILL.md) 目前按 3～10 人规划，可以直接这样问：
 
 > 按 `skills/shanghai-meal-planner/SKILL.md` 帮我约个饭。周五晚上三个人吃火锅，分别从五角场、徐家汇、张江高科出发，都坐地铁。帮我挑两个商圈，列一下每个人要多久、换几次车。
 
@@ -67,4 +67,6 @@ FairMeet · [English](README.en.md)
 
 ## 开源协议
 
-FairMeet 的代码和文档采用 [MIT 协议](LICENSE)。地铁数据来源及许可见[第三方声明](THIRD_PARTY_NOTICES.md)。首页表情包不包含在本项目的 MIT 授权范围内。
+FairMeet 的代码和文档采用 [MIT 协议](LICENSE)。地铁数据来源及许可见[第三方声明](THIRD_PARTY_NOTICES.md)。
+
+首页表情包来自互联网，不在本项目的 MIT 授权范围内。如有侵权，请联系删除。
