@@ -7,12 +7,15 @@ import uuid
 from dataclasses import asdict, dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any, Callable, Sequence
 
 from .cache.l1_metro import MetroL1Cache
+from .constraints import constraints_from_decision, planning_request
+from .conversation import ConversationContext
+from .decision import AgentAction, AgentDecision, DecisionBackend
 from .extraction import ConstraintExtractor, ExtractedConstraints
 from .io import result_to_dict
-from .models import AreaProfile, Participant, PlanningRequest, TravelPreference, Weather
+from .models import AreaProfile, Weather
 from .planner import rank_with_l1
 from .providers import AreaPOIProvider, GeoPoint
 from .qq import QQContext
@@ -23,6 +26,7 @@ from .restaurant import (
     select_restaurants_for_areas,
 )
 from .routing.metro_graph import MetroGraph
+from .weather import SHANGHAI_TIMEZONE, WeatherOutlook
 
 
 @dataclass(frozen=True, slots=True)
@@ -35,6 +39,7 @@ class ShadowResult:
     missing_fields: tuple[str, ...] = ()
     participant_needs: tuple[dict[str, Any], ...] = ()
     restaurant_groups: tuple[dict[str, Any], ...] = ()
+    clarification_reply: str | None = None
 
 
 class QQShadowRuntime:
@@ -45,23 +50,59 @@ class QQShadowRuntime:
         areas: Sequence[AreaProfile],
         *,
         top_k: int = 5,
+        decision_backend: DecisionBackend | None = None,
     ) -> None:
         self.cache = cache
         self.graph = MetroGraph.from_cache(cache)
         self.extractor = extractor
         self.areas = tuple(areas)
         self.top_k = top_k
+        self.decision_backend = decision_backend
 
-    def process(self, context: QQContext, weather: Weather, *, run_id: str | None = None) -> tuple[ShadowResult, ExtractedConstraints | None]:
+    def process(
+        self,
+        context: QQContext | ConversationContext,
+        weather: Weather | WeatherOutlook | None | Callable[[], Weather | WeatherOutlook | None],
+        *,
+        run_id: str | None = None,
+        decision: AgentDecision | None = None,
+    ) -> tuple[ShadowResult, ExtractedConstraints | None]:
         current_run_id = run_id or self._new_run_id()
-        if not context.triggered:
+        if isinstance(context, QQContext):
+            triggered = context.triggered
+            visible_context = context.to_conversation_context()
+        else:
+            triggered = context.trigger_message_id is not None
+            visible_context = context
+        if not triggered:
             return ShadowResult("ignored", current_run_id, None, False), None
 
         # QQ and benchmark inputs keep separate wire schemas but share the
         # exact model-visible contract after their boundary adapters.
-        constraints = self.extractor.extract(context.to_conversation_context())
+        if decision is None and self.decision_backend is None:
+            constraints = self.extractor.extract(visible_context)
+        else:
+            if decision is None:
+                assert self.decision_backend is not None
+                decision = self.decision_backend.predict(visible_context)
+            if decision.action == AgentAction.IGNORE:
+                return ShadowResult("ignored", current_run_id, None, False), None
+            if decision.action == AgentAction.READ_MORE:
+                raise ValueError("READ_MORE must be resolved by the live planning application")
+            if decision.action == AgentAction.RESPOND:
+                return ShadowResult(
+                    "memory_updated" if decision.memory_operations else "responded",
+                    current_run_id,
+                    decision.response_text,
+                    False,
+                ), None
+            constraints = constraints_from_decision(decision)
         if constraints.missing_fields:
-            draft = "还需要补充：" + "、".join(constraints.missing_fields) + "。"
+            draft = (
+                decision.response_text
+                if decision is not None and decision.response_text
+                else "还需要补充：" + "、".join(constraints.missing_fields) + "。"
+            )
             return ShadowResult(
                 "needs_clarification",
                 current_run_id,
@@ -71,14 +112,13 @@ class QQShadowRuntime:
                 participant_needs=self._participant_need_data(constraints),
             ), constraints
 
-        assert constraints.meeting_at is not None and constraints.budget_per_person is not None
         taxi_participants = tuple(
             item.name
             for item in constraints.participants
             if item.primary_mode == "taxi" or item.fallback_mode == "taxi"
         )
         if taxi_participants:
-            names = "、".join(taxi_participants)
+            names = "、".join(self._participant_label(name) for name in taxi_participants)
             draft = "\n".join(self._participant_need_lines(constraints)) + "\n\n" + (
                 f"已记录 {names} 明确选择打车或有条件回退打车；他们仍计入公平性计算。"
                 "当前离线 L1 shadow 不能用地铁路线替代驾车路线，"
@@ -92,33 +132,43 @@ class QQShadowRuntime:
                 participant_needs=self._participant_need_data(constraints),
             ), constraints
 
-        request = PlanningRequest(
-            participants=tuple(
-                Participant(
-                    item.name,
-                    item.station,
-                    item.max_travel_minutes,
-                    travel=TravelPreference(
-                        primary_mode=item.primary_mode,
-                        fallback_mode=item.fallback_mode,
-                        mode_policy=item.mode_policy,
-                        max_taxi_cost_yuan=item.max_taxi_cost_yuan,
-                        max_taxi_distance_km=item.max_taxi_distance_km,
-                    ),
-                )
-                for item in constraints.participants
-            ),
-            meeting_at=constraints.meeting_at,
-            budget_per_person=constraints.budget_per_person,
-            weather=weather,
-            preferred_cuisines=constraints.preferred_cuisines,
-            excluded_cuisines=constraints.excluded_cuisines,
-            max_outdoor_walk_meters=constraints.max_outdoor_walk_meters,
+        stations: dict[str, str] = {}
+        for participant in constraints.participants:
+            try:
+                stations[participant.name] = self.cache.resolve_station(participant.station).name
+            except KeyError:
+                clarification = f"{self._participant_label(participant.name)}在{participant.station}哪一站附近？补充一个附近地铁站就能先比较商圈。"
+                return ShadowResult(
+                    "needs_clarification", current_run_id,
+                    clarification,
+                    False, missing_fields=("participants.*.origin",),
+                    clarification_reply=clarification,
+                ), constraints
+        try:
+            weather_data = weather() if callable(weather) else weather
+        except Exception:
+            # Forecast failures are advisory and must not block a shortlist.
+            weather_data = None
+        target_date = (
+            constraints.meeting_at.astimezone(SHANGHAI_TIMEZONE).date()
+            if constraints.meeting_at is not None else constraints.target_date
         )
-        stations = {item.name: item.station for item in constraints.participants}
+        outlook = weather_data if isinstance(weather_data, WeatherOutlook) else None
+        resolved_weather = (
+            outlook.for_date(target_date, constraints.meeting_at)
+            if outlook is not None
+            else weather_data if target_date is not None else None
+        )
+        request = planning_request(constraints, resolved_weather)
         ranking = rank_with_l1(request, self.graph, self.cache, stations, self.areas, top_k=self.top_k)
         ranking_data = result_to_dict(ranking)
-        draft = self._draft_reply(ranking_data, weather, constraints)
+        draft = self._draft_reply(ranking_data, resolved_weather, constraints)
+        if outlook is not None:
+            draft += "\n\n" + outlook.summary(target_date)
+        elif weather_data is None:
+            draft += "\n\n近期天气预报暂不可用，先比较商圈，雨天日期待查询恢复后确认。"
+        else:
+            draft += "\n\n当前天气数据不包含多日预报，暂不能判断近期哪些日期有雨。"
         status = "draft_ready" if ranking_data["ranked"] else "no_candidate"
         return ShadowResult(
             status,
@@ -200,7 +250,7 @@ class QQShadowRuntime:
     @staticmethod
     def _draft_reply(
         ranking: dict[str, Any],
-        weather: Weather,
+        weather: Weather | None,
         constraints: ExtractedConstraints,
     ) -> str:
         ranked = ranking["ranked"][:3]
@@ -209,7 +259,17 @@ class QQShadowRuntime:
             lines.extend(("", "推荐商圈：当前没有可行项，建议放宽一项约束后重试。"))
             return "\n".join(lines)
         lines = QQShadowRuntime._participant_need_lines(constraints)
-        lines.extend(("", f"推荐商圈（天气：{weather.condition}、{weather.temperature_c:g}°C）："))
+        lines.extend(("", "推荐商圈："))
+        if constraints.meeting_at is None:
+            detail = "，".join(item for item in (
+                constraints.target_date.isoformat() if constraints.target_date else None,
+                constraints.time_hint,
+            ) if item)
+            lines.append(f"时间暂未定到几点{f'（{detail}）' if detail else ''}，先按出发地比较；交通时间为估算。")
+        if constraints.budget_per_person is None:
+            lines.append("预算暂未定，本轮不做价格筛选；选好区域后查具体餐厅时再确认。")
+        if weather is not None:
+            lines.append(f"所选日期天气参考：{weather.condition}、{weather.temperature_c:g}°C。")
         for index, item in enumerate(ranked, 1):
             route_summary = "；".join(
                 QQShadowRuntime._route_summary(route)
@@ -230,15 +290,15 @@ class QQShadowRuntime:
                 )
             else:
                 mode = QQShadowRuntime._mode_label(participant.primary_mode)
-            needs = [f"从{participant.station}出发", f"最长{participant.max_travel_minutes}分钟"]
+            needs = [f"从{participant.station}出发"]
+            if participant.max_travel_minutes is not None:
+                needs.append(f"最长{participant.max_travel_minutes}分钟")
             if participant.primary_mode == "taxi" or participant.fallback_mode == "taxi":
-                needs.extend(
-                    (
-                        f"打车不超过{participant.max_taxi_cost_yuan:g}元",
-                        f"不超过{participant.max_taxi_distance_km:g}公里",
-                    )
-                )
-            lines.append(f"- {participant.name}｜{mode}｜{'，'.join(needs)}")
+                if participant.max_taxi_cost_yuan is not None:
+                    needs.append(f"打车不超过{participant.max_taxi_cost_yuan:g}元")
+                if participant.max_taxi_distance_km is not None:
+                    needs.append(f"不超过{participant.max_taxi_distance_km:g}公里")
+            lines.append(f"- {QQShadowRuntime._participant_label(participant.name)}｜{mode}｜{'，'.join(needs)}")
         return lines
 
     @staticmethod
@@ -283,7 +343,7 @@ class QQShadowRuntime:
         cost = route.get("estimated_cost_yuan")
         cost_text = f"/约{cost:g}元" if cost is not None else ""
         return (
-            f"{route['participant_id']} {QQShadowRuntime._mode_label(route['mode'])}/"
+            f"{QQShadowRuntime._participant_label(route['participant_id'])} {QQShadowRuntime._mode_label(route['mode'])}/"
             f"{distance_text}/{route['travel_minutes']}分钟{cost_text}"
         )
 
@@ -292,12 +352,21 @@ class QQShadowRuntime:
         return {"metro": "地铁", "taxi": "打车"}.get(mode, mode)
 
     @staticmethod
+    def _participant_label(identity: str) -> str:
+        if identity.startswith("guest:"):
+            return "参与者" + chr(ord("A") + int(identity.rsplit(":", 1)[1]) - 1)
+        return identity
+
+    @staticmethod
     def _restaurant_draft(result: SelectedAreasRestaurantResult) -> str:
         lines = ["已选商圈餐厅推荐："]
         for group in result.areas:
             lines.append(f"\n{group.area}：")
+            if group.provider_error == "partial_poi":
+                lines.append("部分店铺信息不完整，已略过。")
             if not group.recommendations:
-                reason = group.provider_error or "没有餐厅通过当前预算、菜系和已知硬约束"
+                reason = ("没有餐厅通过当前预算、菜系和已知硬约束"
+                          if group.provider_status == "success" else "餐厅数据暂不可用")
                 lines.append(f"- 暂无推荐：{reason}。来源 {group.source}，{group.fetched_at.isoformat()}")
                 continue
             for index, recommendation in enumerate(group.recommendations, 1):
@@ -332,9 +401,40 @@ def write_run_record(
     context: QQContext,
     constraints: ExtractedConstraints | None,
     result: ShadowResult,
+    *,
+    retention: str = "audit",
 ) -> Path:
+    """Write a minimized audit record unless replayability is explicit.
+
+    ``replayable`` retains chat text, participant constraints, rankings, and
+    the draft reply.  It is intended only for synthetic fixtures or data whose
+    retention has been separately approved.  The default ``audit`` mode keeps
+    none of those payloads so a future live IM caller cannot persist raw chat
+    merely by calling this helper with its defaults.
+    """
+
+    if retention not in {"audit", "replayable"}:
+        raise ValueError("retention must be audit or replayable")
     run_dir = Path(runs_dir) / result.run_id
     run_dir.mkdir(parents=True, exist_ok=False)
+    audit = {
+        "run_id": result.run_id,
+        "status": result.status,
+        "sent": result.sent,
+        "message_count": len(context.messages),
+        "has_constraints": constraints is not None,
+        "has_ranking": result.ranking is not None,
+        "restaurant_group_count": len(result.restaurant_groups),
+        "missing_fields": list(result.missing_fields),
+        "retention": retention,
+    }
+    (run_dir / "audit.json").write_text(
+        json.dumps(audit, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    if retention == "audit":
+        return run_dir
+
     messages = [
         {**asdict(message), "sent_at": message.sent_at.isoformat()}
         for message in context.messages

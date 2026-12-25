@@ -31,7 +31,7 @@ def rank_with_l1(
     top_k: int = 5,
     policy: RankingPolicy | None = None,
 ) -> RankingResult:
-    """Shortlist areas locally, then apply normal hard constraints and scoring.
+    """Apply hard constraints and scoring before limiting the local results.
 
     ``participant_stations`` is produced by the geocoding/nearest-station step;
     this function deliberately does not make network calls or infer addresses.
@@ -43,29 +43,28 @@ def rank_with_l1(
     if missing:
         raise ValueError(f"missing metro station for {', '.join(missing)}")
 
-    anchors = tuple(
-        AreaAnchor(area_id=area.name, name=area.name, stations=(area.nearest_station,))
-        for area in areas
-    )
-    station_names = tuple(participant_stations[participant.name] for participant in request.participants)
-    shortlist = shortlist_areas(graph, cache, station_names, anchors, top_k=top_k)
-    profiles = {area.name.casefold(): area for area in areas}
-    candidates: list[AreaCandidate] = []
-    for item in shortlist:
-        profile = profiles.get(item.area.casefold())
-        if profile is None:
+    # Live routing still uses shortlist_areas below to limit provider calls.
+    # Local L1 already has the graph. Resolve each distinct origin once per area.
+    origins = {p.name: participant_stations[p.name] for p in request.participants}
+    candidates = []
+    for area in areas:
+        try:
+            paths = {origin: graph.shortest_path(origin, area.nearest_station)
+                     for origin in set(origins.values())}
+        except LookupError:
             continue
         routes = {
-            participant.name: RouteEstimate(
-                travel_minutes=item.routes[participant_stations[participant.name]].estimated_minutes,
-                transfers=item.routes[participant_stations[participant.name]].transfers,
+            name: RouteEstimate(
+                travel_minutes=paths[origin].estimated_minutes,
+                transfers=paths[origin].transfers,
                 outdoor_walk_meters=0,
                 source="l1-metro",
             )
-            for participant in request.participants
+            for name, origin in origins.items()
         }
-        candidates.append(AreaCandidate(profile, routes))
-    return rank_areas(tuple(candidates), request, policy)
+        candidates.append(AreaCandidate(area, routes))
+    result = rank_areas(tuple(candidates), request, policy)
+    return RankingResult(result.ranked[:max(0, top_k)], result.rejected)
 
 
 def rank_mixed_with_l1(
@@ -88,6 +87,8 @@ def rank_mixed_with_l1(
     candidate generator.
     """
 
+    if request.meeting_at is None:
+        raise ValueError("live mixed routing requires an explicit departure reference time")
     stations = dict(participant_stations)
     points = dict(participant_points)
     for participant in request.participants:

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import unittest
+from dataclasses import replace
 from datetime import datetime
 
 from fairmeet.catalog import PLANNING_CENTERS, get_area
@@ -42,6 +43,22 @@ class RankAreasTests(unittest.TestCase):
             preferred_cuisines=("chinese", "hotpot"),
         )
 
+    def test_planning_request_supports_two_to_ten_people(self) -> None:
+        request = PlanningRequest(
+            participants=PARTICIPANTS[:2],
+            meeting_at=datetime.fromisoformat("2026-08-22T18:30:00+08:00"),
+            budget_per_person=120,
+            weather=Weather("clear", 26, 0.1),
+        )
+        self.assertEqual(len(request.participants), 2)
+        with self.assertRaisesRegex(ValueError, "2 to 10"):
+            PlanningRequest(
+                participants=PARTICIPANTS[:1],
+                meeting_at=request.meeting_at,
+                budget_per_person=120,
+                weather=request.weather,
+            )
+
     def test_balanced_commute_beats_same_average_with_large_spread(self) -> None:
         balanced = candidate("People's Square", ((30, 0, 80), (32, 1, 80), (34, 1, 80)))
         uneven = candidate("Zhongshan Park", ((12, 0, 50), (32, 1, 50), (52, 1, 50)))
@@ -50,22 +67,33 @@ class RankAreasTests(unittest.TestCase):
 
         self.assertEqual([item.area for item in result.ranked], ["People's Square", "中山公园"])
 
-    def test_adverse_weather_rejects_excessive_outdoor_walk(self) -> None:
+    def test_adverse_weather_rewards_shelter_but_only_explicit_walk_limit_rejects(self) -> None:
         exposed = candidate("Xintiandi", ((30, 0, 300), (30, 0, 300), (30, 0, 300)))
         rainy = Weather("heavy rain", 29, 0.9)
 
-        result = rank_areas((exposed,), self.request(weather=rainy))
+        request = self.request(weather=rainy)
+        wet = rank_areas((exposed,), request).ranked[0]
+        dry = rank_areas((exposed,), self.request()).ranked[0]
+        self.assertGreater(wet.breakdown["shelter_bonus"], dry.breakdown["shelter_bonus"])
+        result = rank_areas((exposed,), replace(request, max_outdoor_walk_meters=500))
 
         self.assertFalse(result.ranked)
         self.assertIn("outdoor walk", result.rejected[0].reasons[0])
 
-    def test_budget_is_a_hard_constraint(self) -> None:
+    def test_catalog_price_floor_does_not_prove_area_unaffordable(self) -> None:
         expensive = candidate("Xintiandi", ((30, 0, 50), (30, 0, 50), (30, 0, 50)))
 
         result = rank_areas((expensive,), self.request(budget=70))
 
-        self.assertFalse(result.ranked)
-        self.assertIn("price floor", result.rejected[0].reasons[0])
+        self.assertEqual(len(result.ranked), 1)
+        self.assertFalse(result.rejected)
+
+    def test_incomplete_catalog_cuisines_do_not_reject_entire_area(self):
+        area = candidate("Xintiandi", ((30, 0, 50), (30, 0, 50), (30, 0, 50)))
+        request = replace(self.request(), excluded_cuisines=area.profile.cuisines)
+        result = rank_areas((area,), request)
+        self.assertEqual(len(result.ranked), 1)
+        self.assertFalse(result.rejected)
 
     def test_missing_route_is_reported(self) -> None:
         incomplete = AreaCandidate(

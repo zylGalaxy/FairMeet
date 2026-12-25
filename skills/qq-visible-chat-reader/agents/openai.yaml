@@ -1,0 +1,4 @@
+interface:
+  display_name: "QQ Visible Chat Reader"
+  short_description: "Read visible QQ chat safely in shadow mode"
+  default_prompt: "Use $qq-visible-chat-reader to read the currently visible QQ group chat into a sanitized constraint record."

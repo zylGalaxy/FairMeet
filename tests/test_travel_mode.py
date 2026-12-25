@@ -204,6 +204,19 @@ class TaxiRouteTests(unittest.TestCase):
             all(item.distance_meters is None for item in result.ranked[0].participant_routes)
         )
 
+    def test_unstated_taxi_caps_do_not_exclude_long_trip(self):
+        from dataclasses import replace
+        taxi = Participant("taxi", "A", travel=TravelPreference("taxi"))
+        request = PlanningRequest((taxi, Participant("other", "B")), MEETING, 150, None)
+        area = AreaCandidate(AreaProfile("A", "test", "B", 30, 200, 0.8, 0.8, 100), {
+            "taxi": RouteEstimate(90, 0, 0, mode="taxi", distance_meters=45000, estimated_cost_yuan=140),
+            "other": RouteEstimate(30, 0, 0)})
+        self.assertTrue(rank_areas((area,), request).ranked)
+        for cap in ({"max_taxi_cost_yuan": 120}, {"max_taxi_distance_km": 40}):
+            constrained = replace(taxi, travel=TravelPreference("taxi", **cap))
+            limited = replace(request, participants=(constrained, request.participants[1]))
+            self.assertFalse(rank_areas((area,), limited).ranked)
+
     def test_taxi_mode_and_cost_limit_are_hard_constraints(self) -> None:
         taxi = Participant(
             "taxi",

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any, Iterable, Protocol
 
 from .conversation import ConversationContext
@@ -29,12 +29,12 @@ CUISINES = {
 class ExtractedParticipant:
     name: str
     station: str
-    max_travel_minutes: int = 75
+    max_travel_minutes: int | None = None
     primary_mode: str = "metro"
     fallback_mode: str | None = None
     mode_policy: str = "default"
-    max_taxi_cost_yuan: float = 120.0
-    max_taxi_distance_km: float = 40.0
+    max_taxi_cost_yuan: float | None = None
+    max_taxi_distance_km: float | None = None
     travel_evidence_message_ids: tuple[str, ...] = ()
 
 
@@ -45,8 +45,10 @@ class ExtractedConstraints:
     budget_per_person: int | None
     preferred_cuisines: tuple[str, ...]
     excluded_cuisines: tuple[str, ...]
-    max_outdoor_walk_meters: int
+    max_outdoor_walk_meters: int | None
     missing_fields: tuple[str, ...]
+    target_date: date | None = None
+    time_hint: str | None = None
 
 
 class ConstraintExtractor(Protocol):
@@ -220,7 +222,7 @@ class FixtureChatExtractor:
         meeting_at: datetime | None = None
         preferred: list[str] = []
         excluded: list[str] = []
-        outdoor_limit = 1000
+        outdoor_limit = None
 
         for message in context.messages:
             # QQContext is retained for backwards compatibility.  New
@@ -236,7 +238,7 @@ class FixtureChatExtractor:
                 participants[sender] = ExtractedParticipant(
                     sender,
                     station,
-                    int(travel.group(1)) if travel else 75,
+                    int(travel.group(1)) if travel else None,
                 )
             elif travel and sender in participants:
                 current = participants[sender]
@@ -287,8 +289,10 @@ class FixtureChatExtractor:
             )
 
         missing: list[str] = []
-        if len(participants) < 3:
-            missing.append("至少三位参与者的出发地")
+        if len(participants) < 2:
+            missing.append("至少两位参与者的出发地")
+        # Preserve the frozen deterministic benchmark's extraction contract.
+        # The live decision path uses constraints_from_decision's flexible gate.
         if meeting_at is None:
             missing.append("聚餐日期和时间")
         if budget is None:

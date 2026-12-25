@@ -25,3 +25,20 @@ Regenerate and validate from the repository root:
 
 The default seed is `20260820`. Synthetic place names use an offline fixture
 mapping to canonical stations, so generation performs zero network calls.
+
+`fairmeet-travelmode-50-v0/` is a separate, deterministic travel-mode
+evaluation set. It reuses the Sim JSONL boundary but does not modify or append
+to the frozen Sim-1K files. Its 50 cases cover all-Metro, explicit Taxi,
+conditional Taxi, Metro-to-Taxi correction, and Taxi-to-Metro correction.
+Every case includes negation, question, third-person, and unrelated-trip Taxi
+mentions so a keyword-only extractor cannot satisfy the labels.
+
+Regenerate it with:
+
+```powershell
+.venv\Scripts\python.exe scripts\generate_travelmode_50.py
+```
+
+The default seed is `20260823`. See
+`docs/TRAVELMODE_50_DATASET.md` for quotas, private labels, and acceptance
+checks.

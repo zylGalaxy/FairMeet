@@ -21,7 +21,22 @@ def main() -> int:
     parser.add_argument("input", type=Path, help="QQ simulation JSON file")
     parser.add_argument("--snapshot", type=Path, default=Path("examples/qq_demo_metro.json"))
     parser.add_argument("--runs-dir", type=Path, default=Path("runs"))
-    parser.add_argument("--no-record", action="store_true", help="Do not write the replayable run record")
+    record_group = parser.add_mutually_exclusive_group()
+    record_group.add_argument(
+        "--no-record",
+        action="store_const",
+        const="none",
+        dest="record_mode",
+        help="Do not write any run record",
+    )
+    record_group.add_argument(
+        "--replayable-record",
+        action="store_const",
+        const="replayable",
+        dest="record_mode",
+        help="Explicitly retain messages and outputs; use only with approved synthetic data",
+    )
+    parser.set_defaults(record_mode="audit")
     args = parser.parse_args()
 
     try:
@@ -30,7 +45,17 @@ def main() -> int:
         weather = Weather(**payload["simulation_facts"]["weather"])
         runtime = QQShadowRuntime(MetroL1Cache.from_file(args.snapshot), FixtureChatExtractor(), SEED_AREAS)
         result, constraints = runtime.process(context, weather)
-        run_dir = None if args.no_record else write_run_record(args.runs_dir, context, constraints, result)
+        run_dir = (
+            None
+            if args.record_mode == "none"
+            else write_run_record(
+                args.runs_dir,
+                context,
+                constraints,
+                result,
+                retention=args.record_mode,
+            )
+        )
     except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
         print(json.dumps({"error": str(exc)}, ensure_ascii=False), file=sys.stderr)
         return 2

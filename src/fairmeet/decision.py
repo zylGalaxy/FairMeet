@@ -14,6 +14,8 @@ from .extraction import ConstraintExtractor, ExtractedConstraints
 class AgentAction(str, Enum):
     PLAN = "PLAN"
     ASK_CLARIFICATION = "ASK_CLARIFICATION"
+    RESPOND = "RESPOND"
+    READ_MORE = "READ_MORE"
     IGNORE = "IGNORE"
 
 
@@ -35,6 +37,9 @@ class AgentDecision:
     hard_conflicts: tuple[Mapping[str, Any], ...] = ()
     group_constraints: Mapping[str, Any] = field(default_factory=dict)
     participants: tuple[Mapping[str, Any], ...] = ()
+    response_text: str | None = None
+    memory_operations: tuple[Mapping[str, Any], ...] = ()
+    context_start_message_id: str | None = None
 
     def __post_init__(self) -> None:
         """Normalize the mapping form while preserving legacy extractor data."""
@@ -66,6 +71,8 @@ class AgentDecision:
                     "participants",
                     _extractor_participants(self.constraints),
                 )
+        if self.context_start_message_id is not None and not self.context_start_message_id.strip():
+            raise ValueError("context_start_message_id must be non-empty when provided")
 
 
 def _extractor_group_constraints(constraints: ExtractedConstraints) -> dict[str, Any]:
@@ -74,6 +81,8 @@ def _extractor_group_constraints(constraints: ExtractedConstraints) -> dict[str,
     result: dict[str, Any] = {
         "budget_max": constraints.budget_per_person,
         "target_time": constraints.meeting_at.isoformat() if constraints.meeting_at else None,
+        "target_date": constraints.target_date.isoformat() if constraints.target_date else None,
+        "time_hint": constraints.time_hint,
         "excluded_cuisines": list(constraints.excluded_cuisines),
         "preferred_cuisines": list(constraints.preferred_cuisines),
         "max_outdoor_walk_meters": constraints.max_outdoor_walk_meters,
@@ -134,7 +143,7 @@ class ExtractorDecisionBackend:
 
     _bare_mention = re.compile(r"^@FairMeet\s*[。，、.!！？?]*$")
     _missing_field_names = {
-        "至少三位参与者的出发地": "participants.*.origin",
+        "至少两位参与者的出发地": "participants.*.origin",
         "聚餐日期和时间": "group_constraints.target_time",
         "人均预算": "group_constraints.budget_max",
     }

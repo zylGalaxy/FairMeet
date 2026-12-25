@@ -10,13 +10,16 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "FairMeet contributors" }]
-dependencies = []
+dependencies = [
+    "websockets>=15,<16",
+]
 
 [project.scripts]
 fairmeet = "fairmeet.cli:main"
 fairmeet-demo = "fairmeet.demo:main"
 fairmeet-qq-shadow = "fairmeet.qq_shadow_cli:main"
 fairmeet-sim-eval = "fairmeet.sim_eval_cli:main"
+fairmeet-onebot-shadow = "fairmeet.onebot_shadow_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

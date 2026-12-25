@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any
 
 from .catalog import get_area
@@ -22,15 +22,18 @@ from .ranker import RankingResult
 
 def parse_payload(payload: dict[str, Any]) -> tuple[PlanningRequest, tuple[AreaCandidate, ...]]:
     request_data = payload["request"]
-    weather_data = request_data["weather"]
+    weather_data = request_data.get("weather")
     request = PlanningRequest(
         participants=tuple(_participant(item) for item in request_data["participants"]),
-        meeting_at=datetime.fromisoformat(request_data["meeting_at"]),
-        budget_per_person=int(request_data["budget_per_person"]),
-        weather=Weather(**weather_data),
+        meeting_at=datetime.fromisoformat(request_data["meeting_at"]) if request_data.get("meeting_at") else None,
+        budget_per_person=int(request_data["budget_per_person"]) if request_data.get("budget_per_person") is not None else None,
+        weather=Weather(**weather_data) if weather_data is not None else None,
         preferred_cuisines=tuple(request_data.get("preferred_cuisines", ())),
         excluded_cuisines=tuple(request_data.get("excluded_cuisines", ())),
-        max_outdoor_walk_meters=int(request_data.get("max_outdoor_walk_meters", 1000)),
+        max_outdoor_walk_meters=(int(request_data["max_outdoor_walk_meters"])
+                                 if request_data.get("max_outdoor_walk_meters") is not None else None),
+        target_date=date.fromisoformat(request_data["target_date"]) if request_data.get("target_date") else None,
+        time_hint=request_data.get("time_hint"),
     )
     candidates = tuple(
         AreaCandidate(

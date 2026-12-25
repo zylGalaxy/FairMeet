@@ -19,6 +19,16 @@ CUISINE_ALIASES = {
     "vegetarian": ("vegetarian", "素食"),
 }
 
+NON_GROUP_DINING_TOKENS = (
+    "甜品店",
+    "糕饼店",
+    "冷饮店",
+    "冰淇淋",
+    "咖啡厅",
+    "茶艺馆",
+    "酒吧",
+)
+
 
 class AreaApprovalRequired(ValueError):
     """Raised when restaurant search is attempted before area approval."""
@@ -129,6 +139,9 @@ def select_restaurants(
             rejected.append((poi.name, "outside approved area"))
             continue
         cuisine_text = " ".join((poi.type_name or "", *poi.cuisines)).casefold()
+        if any(token in cuisine_text and token not in preferred for token in NON_GROUP_DINING_TOKENS):
+            rejected.append((poi.name, "not a group-dining restaurant"))
+            continue
         if excluded and any(token in cuisine_text for token in excluded):
             rejected.append((poi.name, "excluded cuisine"))
             continue
@@ -138,9 +151,10 @@ def select_restaurants(
         if request.require_indoor and poi.indoor is not True:
             rejected.append((poi.name, "indoor access is not confirmed"))
             continue
-        if request.require_capacity_confirmation and (
-            poi.capacity is None or poi.capacity < request.group_size
-        ):
+        if poi.capacity is not None and poi.capacity < request.group_size:
+            rejected.append((poi.name, "known capacity below group size"))
+            continue
+        if request.require_capacity_confirmation and poi.capacity is None:
             rejected.append((poi.name, "capacity is not confirmed"))
             continue
 
@@ -192,12 +206,17 @@ def select_restaurants_for_areas(
     if missing_anchors:
         raise ValueError("missing area anchors: " + "、".join(missing_anchors))
 
+    query = request.query
+    if query == "餐厅":
+        # Only explicit venue categories can override the normal dinner search.
+        query = next((v for v in request.preferred_cuisines if v in NON_GROUP_DINING_TOKENS
+                      and v not in request.excluded_cuisines), query)
     groups: list[AreaRestaurantGroup] = []
     for area in request.approved_areas:
         response = provider.search_around(
             area,
             anchors[area.casefold()],
-            request.query,
+            query,
             radius_meters=request.radius_meters,
         )
         result = select_restaurants(

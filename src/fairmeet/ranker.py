@@ -69,15 +69,8 @@ class RankingResult:
 def _rejection_reasons(candidate: AreaCandidate, request: PlanningRequest) -> list[str]:
     profile = candidate.profile
     reasons: list[str] = []
-    if profile.price_floor_per_person > request.budget_per_person:
-        reasons.append(
-            f"price floor {profile.price_floor_per_person} exceeds budget {request.budget_per_person}"
-        )
-
-    usable_cuisines = set(profile.cuisines) - set(request.excluded_cuisines)
-    if profile.cuisines and not usable_cuisines:
-        reasons.append("all catalog cuisines are excluded")
-
+    # Catalog price ranges and cuisine tags are incomplete heuristics. Only
+    # actual restaurant records can establish budget/cuisine violations.
     outdoor_limit = request.effective_outdoor_limit
     for participant in request.participants:
         route = candidate.routes.get(participant.name)
@@ -87,7 +80,7 @@ def _rejection_reasons(candidate: AreaCandidate, request: PlanningRequest) -> li
         if not route.available:
             reasons.append(f"route unavailable for {participant.name}")
             continue
-        if route.travel_minutes > participant.max_travel_minutes:
+        if participant.max_travel_minutes is not None and route.travel_minutes > participant.max_travel_minutes:
             reasons.append(
                 f"{participant.name} travel {route.travel_minutes} exceeds {participant.max_travel_minutes} minutes"
             )
@@ -102,14 +95,16 @@ def _rejection_reasons(candidate: AreaCandidate, request: PlanningRequest) -> li
         if route.mode == "taxi":
             if route.estimated_cost_yuan is None:
                 reasons.append(f"missing taxi cost estimate for {participant.name}")
-            elif route.estimated_cost_yuan > participant.travel.max_taxi_cost_yuan:
+            elif (participant.travel.max_taxi_cost_yuan is not None
+                  and route.estimated_cost_yuan > participant.travel.max_taxi_cost_yuan):
                 reasons.append(
                     f"{participant.name} taxi cost {route.estimated_cost_yuan:g} exceeds "
                     f"{participant.travel.max_taxi_cost_yuan:g} yuan"
                 )
             if route.distance_meters is None:
                 reasons.append(f"missing taxi distance estimate for {participant.name}")
-            elif route.distance_meters > participant.travel.max_taxi_distance_km * 1000:
+            elif (participant.travel.max_taxi_distance_km is not None
+                  and route.distance_meters > participant.travel.max_taxi_distance_km * 1000):
                 reasons.append(
                     f"{participant.name} taxi distance {route.distance_meters / 1000:g} exceeds "
                     f"{participant.travel.max_taxi_distance_km:g} km"
@@ -118,7 +113,7 @@ def _rejection_reasons(candidate: AreaCandidate, request: PlanningRequest) -> li
         # total walking distance is tracked separately because it can include
         # station/transfer walking.
         total_outdoor = (route.outdoor_walk_meters or 0) + profile.station_to_indoor_walk_meters
-        if total_outdoor > outdoor_limit:
+        if outdoor_limit is not None and total_outdoor > outdoor_limit:
             reasons.append(
                 f"{participant.name} outdoor walk {total_outdoor} exceeds {outdoor_limit} meters"
             )
@@ -170,7 +165,9 @@ def _score(
     usable = set(candidate.profile.cuisines) - set(request.excluded_cuisines)
     cuisine_coverage = len(preferred & usable) / len(preferred) if preferred else 1.0
     shelter_weight = (
-        policy.adverse_shelter_bonus if request.weather.is_adverse else policy.normal_shelter_bonus
+        policy.adverse_shelter_bonus
+        if request.weather is not None and request.weather.is_adverse
+        else policy.normal_shelter_bonus
     )
 
     breakdown = {
@@ -225,6 +222,8 @@ def rank_areas(
     ranked.sort(
         key=lambda item: (
             -item.score,
+            item.max_travel_minutes,
+            item.average_travel_minutes,
             item.max_taxi_cost_yuan,
             item.average_taxi_cost_yuan,
             item.max_taxi_distance_meters,

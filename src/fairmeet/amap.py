@@ -14,7 +14,7 @@ import socket
 import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Protocol
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlparse
@@ -22,6 +22,7 @@ from urllib.request import Request, urlopen
 
 from .models import RouteEstimate, Weather
 from .providers import GeoPoint, POI, ProviderResponse, TransitMatrix
+from .weather import DailyForecast, SHANGHAI_TIMEZONE, WeatherOutlook
 
 
 AMAP_SOURCE = "amap-web-service"
@@ -205,16 +206,53 @@ class AmapGeocoder(_AmapAdapter):
 
 class AmapWeather(_AmapAdapter):
     def forecast(self, location: GeoPoint, at: datetime) -> ProviderResponse[Weather]:
-        del location, at
-        response = self._get("/v3/weather/weatherInfo", city=self.config.city, extensions="base")
+        reference = at or _now()
+        if reference.tzinfo is None:
+            raise ValueError("weather target time must be timezone-aware")
+        response = self.outlook(location, _now())
+        if not response.usable:
+            return ProviderResponse(response.status, None, response.source, response.fetched_at, error=response.error)
+        weather = response.data.for_date(reference.astimezone(SHANGHAI_TIMEZONE).date(), reference)
+        if weather is None:
+            return ProviderResponse("unavailable", None, response.source, response.fetched_at, error="target date is outside forecast coverage")
+        return ProviderResponse("success", weather, response.source, response.fetched_at, observed_at=response.observed_at)
+
+    def outlook(self, location: GeoPoint, reference_at: datetime) -> ProviderResponse[WeatherOutlook]:
+        # Forecasts describe the configured pilot city, not an exact point.
+        del location
+        if reference_at.tzinfo is None:
+            raise ValueError("weather reference time must be timezone-aware")
+        city = "310000" if self.config.city in {"上海", "上海市"} else self.config.city
+        response = self._get("/v3/weather/weatherInfo", city=city, extensions="all")
         if not response.usable:
             return ProviderResponse(response.status, None, response.source, response.fetched_at, error=response.error)
         try:
-            live = response.data["lives"][0]
-            weather = Weather(condition=str(live["weather"]), temperature_c=float(live["temperature"]))
+            forecast = response.data["forecasts"][0]
+            published = datetime.fromisoformat(forecast["reporttime"])
+            if published.tzinfo is None:
+                published = published.replace(tzinfo=SHANGHAI_TIMEZONE)
+            age = reference_at - published
+            if age > timedelta(hours=36) or age < -timedelta(minutes=5):
+                return ProviderResponse("stale", None, response.source, response.fetched_at, observed_at=published, error="forecast publication is not current")
+            today = reference_at.astimezone(SHANGHAI_TIMEZONE).date()
+            days: dict[date, DailyForecast] = {}
+            for raw in forecast["casts"]:
+                try:
+                    day = date.fromisoformat(raw["date"])
+                    if not today <= day <= today + timedelta(days=3):
+                        continue
+                    days[day] = DailyForecast(
+                        day, raw["dayweather"], raw["nightweather"],
+                        float(raw["daytemp"]), float(raw["nighttemp"]),
+                    )
+                except (KeyError, TypeError, ValueError, AttributeError):
+                    continue
+            outlook = WeatherOutlook(
+                tuple(days[key] for key in sorted(days)), response.source, published, response.fetched_at
+            )
         except (KeyError, IndexError, TypeError, ValueError):
-            return ProviderResponse("unavailable", None, AMAP_SOURCE, response.fetched_at, error="invalid weather payload")
-        return ProviderResponse("success", weather, AMAP_SOURCE, response.fetched_at, observed_at=response.fetched_at)
+            return ProviderResponse("unavailable", None, response.source, response.fetched_at, error="invalid forecast payload")
+        return ProviderResponse("success", outlook, response.source, response.fetched_at, observed_at=published)
 
 
 class AmapPOI(_AmapAdapter):
@@ -267,17 +305,28 @@ class AmapPOI(_AmapAdapter):
         if not response.usable:
             return ProviderResponse(response.status, None, response.source, response.fetched_at, error=response.error)
         records: list[POI] = []
-        try:
-            for item in response.data.get("pois", []):
+        rows = response.data.get("pois") if isinstance(response.data, dict) else None
+        if not isinstance(rows, list):
+            return ProviderResponse("unavailable", None, AMAP_SOURCE, response.fetched_at, error="invalid POI payload")
+        partial = False
+        for item in rows:
+            try:
+                if not isinstance(item, dict):
+                    raise ValueError("invalid row")
                 type_name = str(item.get("type", ""))
                 typecode = str(item.get("typecode", ""))
                 if typecode and not typecode.startswith("05"):
                     continue
+                if not isinstance(item.get("name"), str) or not item["name"].strip() or not isinstance(item.get("location"), str):
+                    raise ValueError("missing name or coordinates")
                 longitude, latitude = (float(value) for value in item["location"].split(",", 1))
+                GeoPoint(latitude, longitude)
                 biz_ext = item.get("biz_ext") if isinstance(item.get("biz_ext"), dict) else {}
                 cost = _optional_float(biz_ext.get("cost"))
                 rating = _optional_float(biz_ext.get("rating"))
                 distance = _optional_float(item.get("distance"))
+                if any(v is not None and (not math.isfinite(v) or v < 0) for v in (cost, rating, distance)):
+                    raise ValueError("invalid POI metric")
                 open_time = biz_ext.get("open_time") or biz_ext.get("opentime2")
                 records.append(
                     POI(
@@ -298,9 +347,12 @@ class AmapPOI(_AmapAdapter):
                         distance_meters=round(distance) if distance is not None else None,
                     )
                 )
-        except (KeyError, TypeError, ValueError):
+            except (KeyError, TypeError, ValueError, OverflowError):
+                partial = True
+        if partial and not records:
             return ProviderResponse("unavailable", None, AMAP_SOURCE, response.fetched_at, error="invalid POI payload")
-        return ProviderResponse("success", tuple(records), AMAP_SOURCE, response.fetched_at)
+        return ProviderResponse("success", tuple(records), AMAP_SOURCE, response.fetched_at,
+                                error="partial_poi" if partial else None)
 
 
 @dataclass(frozen=True, slots=True)

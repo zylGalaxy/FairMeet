@@ -19,6 +19,8 @@ from .sim_adapter import (
 )
 from .runner import evaluate_cases, run_sim_benchmark
 from .predictions import FileDecisionBackend, PredictionSchemaError
+from .travelmode_benchmark import score_travelmode_predictions
+from .mixed_live_case import run_mixed_live_case
 
 __all__ = [
     "SimDatasetError",
@@ -39,5 +41,7 @@ __all__ = [
     "visible_context_record",
     "FileDecisionBackend",
     "PredictionSchemaError",
+    "score_travelmode_predictions",
     "run_sim_benchmark",
+    "run_mixed_live_case",
 ]

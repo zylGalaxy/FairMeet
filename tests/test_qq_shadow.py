@@ -60,7 +60,29 @@ class QQShadowTests(unittest.TestCase):
         )
         result, _ = self.runtime.process(context, self.weather, run_id="clarify-run")
         self.assertEqual(result.status, "needs_clarification")
-        self.assertIn("至少三位参与者", result.draft_reply or "")
+        self.assertIn("至少两位参与者", result.draft_reply or "")
+
+    def test_two_people_produce_an_unsent_draft(self) -> None:
+        timestamp = datetime.fromisoformat("2026-08-27T18:00:00+08:00")
+        context = QQContext(
+            "two-person-group",
+            (
+                QQMessage("1", "alice", "我在虹桥火车站出发", timestamp),
+                QQMessage("2", "bob", "我在张江高科出发", timestamp),
+                QQMessage("3", "alice", "2026-08-28 18:30，预算120", timestamp),
+                QQMessage("4", "bob", "@FairMeet 开始规划", timestamp),
+            ),
+        )
+
+        result, constraints = self.runtime.process(
+            context,
+            self.weather,
+            run_id="two-person-run",
+        )
+
+        self.assertEqual(result.status, "draft_ready")
+        self.assertFalse(result.sent)
+        self.assertEqual(len(constraints.participants), 2)
 
     def test_untriggered_context_is_ignored(self) -> None:
         context = QQContext(
@@ -71,17 +93,49 @@ class QQShadowTests(unittest.TestCase):
         self.assertEqual(result.status, "ignored")
         self.assertIsNone(constraints)
 
-    def test_run_record_is_replayable_and_never_marks_sent(self) -> None:
+    def test_run_record_defaults_to_minimized_audit(self) -> None:
         context = demo_context()
         result, constraints = self.runtime.process(context, self.weather, run_id="record-run")
         with tempfile.TemporaryDirectory() as directory:
             run_dir = write_run_record(directory, context, constraints, result)
+            self.assertEqual({path.name for path in run_dir.iterdir()}, {"audit.json"})
+            audit_text = (run_dir / "audit.json").read_text(encoding="utf-8")
+            audit = json.loads(audit_text)
+            self.assertEqual(audit["message_count"], len(context.messages))
+            self.assertEqual(audit["retention"], "audit")
+            self.assertFalse(audit["sent"])
+            self.assertNotIn("小林", audit_text)
+            self.assertNotIn("虹桥火车站", audit_text)
+
+    def test_replayable_run_record_requires_explicit_retention(self) -> None:
+        context = demo_context()
+        result, constraints = self.runtime.process(context, self.weather, run_id="replayable-run")
+        with tempfile.TemporaryDirectory() as directory:
+            run_dir = write_run_record(
+                directory,
+                context,
+                constraints,
+                result,
+                retention="replayable",
+            )
             self.assertEqual(
                 {path.name for path in run_dir.iterdir()},
-                {"messages.json", "parsed_constraints.json", "ranking.json", "final_response.txt"},
+                {
+                    "audit.json",
+                    "messages.json",
+                    "parsed_constraints.json",
+                    "ranking.json",
+                    "final_response.txt",
+                },
             )
             self.assertEqual(json.loads((run_dir / "messages.json").read_text(encoding="utf-8"))[0]["sender"], "小林")
             self.assertFalse(result.sent)
+
+    def test_run_record_rejects_unknown_retention(self) -> None:
+        result, constraints = self.runtime.process(demo_context(), self.weather, run_id="bad-retention")
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(ValueError, "retention"):
+                write_run_record(directory, demo_context(), constraints, result, retention="raw")
 
     def test_selected_areas_produce_grouped_restaurant_draft(self) -> None:
         area_result, constraints = self.runtime.process(

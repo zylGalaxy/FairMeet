@@ -33,6 +33,7 @@ class MixedModeRouter:
     def __init__(self, metro: PointMetroProvider, taxi: PointTaxiProvider) -> None:
         self.metro = metro
         self.taxi = taxi
+        self.last_response: ProviderResponse[TransitMatrix] | None = None
 
     def route_matrix(
         self,
@@ -101,6 +102,8 @@ class MixedModeRouter:
 
         if fetched_at is None:
             raise ValueError("at least one participant is required")
-        return ProviderResponse(
+        result = ProviderResponse(
             "success", matrix, "mixed-mode-router", fetched_at
         )
+        self.last_response = result
+        return result

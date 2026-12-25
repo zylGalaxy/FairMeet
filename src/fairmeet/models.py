@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import date, datetime
 from types import MappingProxyType
 from typing import Literal, Mapping
 
@@ -61,8 +61,8 @@ class TravelPreference:
     primary_mode: TravelMode = "metro"
     fallback_mode: TravelMode | None = None
     mode_policy: ModePolicy = "default"
-    max_taxi_cost_yuan: float = 120.0
-    max_taxi_distance_km: float = 40.0
+    max_taxi_cost_yuan: float | None = None
+    max_taxi_distance_km: float | None = None
 
     def __post_init__(self) -> None:
         if self.primary_mode not in {"metro", "taxi"}:
@@ -75,9 +75,9 @@ class TravelPreference:
             raise ValueError("invalid mode_policy")
         if self.mode_policy == "fixed" and self.fallback_mode is not None:
             raise ValueError("fixed travel mode cannot define a fallback")
-        if self.max_taxi_cost_yuan <= 0:
+        if self.max_taxi_cost_yuan is not None and self.max_taxi_cost_yuan <= 0:
             raise ValueError("max_taxi_cost_yuan must be positive")
-        if self.max_taxi_distance_km <= 0:
+        if self.max_taxi_distance_km is not None and self.max_taxi_distance_km <= 0:
             raise ValueError("max_taxi_distance_km must be positive")
 
 
@@ -85,14 +85,14 @@ class TravelPreference:
 class Participant:
     name: str
     origin: str
-    max_travel_minutes: int = 75
+    max_travel_minutes: int | None = None
     resolved_origin: ResolvedOrigin | None = None
     travel: TravelPreference = field(default_factory=TravelPreference)
 
     def __post_init__(self) -> None:
         if not self.name.strip() or not self.origin.strip():
             raise ValueError("participant name and origin are required")
-        if self.max_travel_minutes <= 0:
+        if self.max_travel_minutes is not None and self.max_travel_minutes <= 0:
             raise ValueError("max_travel_minutes must be positive")
         if self.resolved_origin is not None and self.resolved_origin.raw_location != self.origin:
             raise ValueError("resolved origin raw_location must match participant origin")
@@ -113,7 +113,7 @@ class Weather:
     def is_adverse(self) -> bool:
         condition = self.condition.lower()
         wet = self.precipitation_probability >= 0.5 or any(
-            token in condition for token in ("rain", "storm", "snow")
+            token in condition for token in ("rain", "storm", "snow", "雨", "雪")
         )
         return wet or self.temperature_c >= 33.0 or self.temperature_c <= 2.0 or bool(self.warning)
 
@@ -192,26 +192,28 @@ class AreaCandidate:
 @dataclass(frozen=True, slots=True)
 class PlanningRequest:
     participants: tuple[Participant, ...]
-    meeting_at: datetime
-    budget_per_person: int
-    weather: Weather
+    meeting_at: datetime | None
+    budget_per_person: int | None
+    weather: Weather | None
     preferred_cuisines: tuple[str, ...] = ()
     excluded_cuisines: tuple[str, ...] = ()
-    max_outdoor_walk_meters: int = 1000
+    max_outdoor_walk_meters: int | None = None
+    target_date: date | None = None
+    time_hint: str | None = None
 
     def __post_init__(self) -> None:
-        if not 3 <= len(self.participants) <= 10:
-            raise ValueError("FairMeet supports groups of 3 to 10 people")
+        if not 2 <= len(self.participants) <= 10:
+            raise ValueError("FairMeet supports groups of 2 to 10 people")
         names = [participant.name for participant in self.participants]
         if len(names) != len(set(names)):
             raise ValueError("participant names must be unique")
-        if self.budget_per_person <= 0:
+        if self.budget_per_person is not None and self.budget_per_person <= 0:
             raise ValueError("budget_per_person must be positive")
-        if self.max_outdoor_walk_meters <= 0:
+        if self.max_outdoor_walk_meters is not None and self.max_outdoor_walk_meters <= 0:
             raise ValueError("max_outdoor_walk_meters must be positive")
         object.__setattr__(self, "preferred_cuisines", _normalized(self.preferred_cuisines))
         object.__setattr__(self, "excluded_cuisines", _normalized(self.excluded_cuisines))
 
     @property
-    def effective_outdoor_limit(self) -> int:
-        return min(self.max_outdoor_walk_meters, 500) if self.weather.is_adverse else self.max_outdoor_walk_meters
+    def effective_outdoor_limit(self) -> int | None:
+        return self.max_outdoor_walk_meters

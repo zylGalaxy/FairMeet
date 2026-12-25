@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 import os
 import unittest
+from datetime import datetime
+from unittest.mock import patch
 from urllib.parse import parse_qs, urlparse
 
 from fairmeet.amap import AmapConfig, AmapGeocoder, AmapPOI, AmapUsageMeter, AmapWeather
@@ -66,13 +68,31 @@ class AmapAdapterTests(unittest.TestCase):
         def requester(url: str, timeout: float) -> dict[str, object]:
             path = urlparse(url).path
             if path.endswith("weatherInfo"):
-                return {"status": "1", "lives": [{"weather": "晴", "temperature": "28"}]}
+                return {"status": "1", "forecasts": [{
+                    "reporttime": "2026-10-26 08:00:00", "casts": [{
+                        "date": "2026-10-26", "dayweather": "晴", "nightweather": "阴",
+                        "daytemp": "28", "nighttemp": "20",
+                    }],
+                }]}
             return {"status": "1", "pois": [{"name": "Test", "location": "121.4,31.2", "type": "餐饮服务"}]}
 
-        weather = AmapWeather(AmapConfig("key"), requester=requester).forecast(None, None)
+        reference = datetime.fromisoformat("2026-10-26T12:00:00+08:00")
+        with patch("fairmeet.amap._now", return_value=reference):
+            weather = AmapWeather(AmapConfig("key"), requester=requester).forecast(None, reference)
         poi = AmapPOI(AmapConfig("key"), requester=requester).search("人民广场")
         self.assertEqual(weather.data.temperature_c, 28)
         self.assertEqual(poi.data[0].name, "Test")
+
+    def test_bad_poi_rows_do_not_erase_valid_results(self):
+        rows = [None, {"name": "bad", "location": "bad"}, {"name": "nan", "location": "nan,31"}]
+        client = AmapPOI(AmapConfig("key"), requester=lambda *_: {"status": "1", "pois": rows})
+        self.assertFalse(client.search("A").usable)
+        rows.append({"name": "good", "location": "121,31"})
+        response = client.search("A")
+        self.assertEqual([p.name for p in response.data], ["good"])
+        self.assertEqual(response.error, "partial_poi")
+        rows.clear()
+        self.assertEqual(client.search("A").data, ())
 
     def test_around_poi_normalizes_business_fields(self) -> None:
         calls: list[str] = []

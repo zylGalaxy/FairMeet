@@ -1,0 +1,44 @@
+{
+  "group_id": "mixed-live-sanitized-v1",
+  "messages": [
+    {
+      "message_id": "m1",
+      "sender": "地铁西",
+      "text": "我在虹桥火车站出发，最多75分钟",
+      "sent_at": "2026-08-23T10:00:00+08:00"
+    },
+    {
+      "message_id": "m2",
+      "sender": "地铁东",
+      "text": "我在张江高科出发，最多75分钟",
+      "sent_at": "2026-08-23T10:00:10+08:00"
+    },
+    {
+      "message_id": "m3",
+      "sender": "打车成员",
+      "text": "我在上海共青国家森林公园出发，我会打车过去，最多90分钟",
+      "sent_at": "2026-08-23T10:00:20+08:00"
+    },
+    {
+      "message_id": "m4",
+      "sender": "地铁西",
+      "text": "2026-08-25 18:30，预算180，想吃中餐或者火锅，室外走路最多1000米",
+      "sent_at": "2026-08-23T10:01:00+08:00"
+    },
+    {
+      "message_id": "m5",
+      "sender": "地铁东",
+      "text": "@FairMeet 帮我们规划",
+      "sent_at": "2026-08-23T10:02:00+08:00"
+    }
+  ],
+  "simulation_facts": {
+    "weather": {
+      "condition": "calibration fixture: clear",
+      "temperature_c": 26,
+      "precipitation_probability": 0.1
+    }
+  },
+  "taxi_metro_access_threshold_meters": 1200,
+  "restaurant_query": "餐厅"
+}

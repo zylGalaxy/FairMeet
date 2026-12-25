@@ -65,6 +65,18 @@ class MetroL1Cache:
         if station is None:
             station = self._by_name.get(name_or_id.strip().casefold())
         if station is None:
+            name = name_or_id.strip().casefold()
+            # Exact names take precedence (including railway-station names).
+            # Normalize only explicit station suffixes, never road/area text.
+            for suffix in ("地铁站", "站"):
+                if name.endswith(suffix):
+                    base = name[:-len(suffix)].strip()
+                    matches = {item.station_id: item for key in (base, base + "站")
+                               if (item := self._by_name.get(key)) is not None}
+                    if len(matches) == 1:
+                        station = next(iter(matches.values()))
+                    break
+        if station is None:
             raise KeyError(f"unknown metro station: {name_or_id}")
         return station
 

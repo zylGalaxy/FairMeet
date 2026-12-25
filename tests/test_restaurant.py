@@ -27,6 +27,14 @@ class RestaurantStageTests(unittest.TestCase):
             datetime(2026, 8, 21, tzinfo=timezone.utc),
         )
 
+    def test_capacity_shortfall_is_always_excluded_but_unknown_can_be_confirmed(self):
+        response = ProviderResponse("success", (POI("small", "A", 31, 121, capacity=2),
+            POI("unknown", "A", 31, 121), POI("ok", "A", 31, 121, capacity=6)), "fixture", self.response.fetched_at)
+        for strict, names in [(False, ["ok", "unknown"]), (True, ["ok"])]:
+            result = select_restaurants(response, RestaurantRequest("A", True, 150, 6,
+                                         require_capacity_confirmation=strict))
+            self.assertEqual([r.poi.name for r in result.recommendations], names)
+
     def test_requires_explicit_area_approval(self) -> None:
         with self.assertRaises(AreaApprovalRequired):
             select_restaurants(
@@ -45,6 +53,42 @@ class RestaurantStageTests(unittest.TestCase):
         self.assertEqual({reason for _, reason in result.rejected}, {
             "known price exceeds budget", "excluded cuisine", "outside approved area"
         })
+
+    def test_excludes_known_dessert_or_drink_poi_from_group_dining(self) -> None:
+        response = ProviderResponse(
+            "success",
+            (
+                POI(
+                    "Dessert",
+                    "徐家汇",
+                    31.1,
+                    121.4,
+                    ("餐饮服务;甜品店;甜品店",),
+                    30,
+                    type_name="餐饮服务;甜品店;甜品店",
+                ),
+                POI("Dinner", "徐家汇", 31.1, 121.4, ("中餐",), 80),
+            ),
+            "fixture",
+            datetime(2026, 8, 23, tzinfo=timezone.utc),
+        )
+        result = select_restaurants(
+            response,
+            RestaurantRequest("徐家汇", True, 100, 3),
+        )
+        self.assertEqual([item.poi.name for item in result.recommendations], ["Dinner"])
+        self.assertIn(("Dessert", "not a group-dining restaurant"), result.rejected)
+
+    def test_explicit_cafe_preference_overrides_dinner_default_but_never_exclusions(self):
+        from unittest.mock import Mock
+        provider = Mock()
+        provider.search_around.return_value = ProviderResponse("success",
+            (POI("coffee", "A", 31, 121, ("咖啡厅",), 50),), "fixture", self.response.fetched_at)
+        for excluded in ((), ("咖啡厅",)):
+            result = select_restaurants_for_areas(provider, {"A": GeoPoint(31, 121)},
+                SelectedAreasRestaurantRequest(("A",), True, 100, 2, ("咖啡厅",), excluded))
+            self.assertEqual(bool(result.areas[0].recommendations), not excluded)
+            self.assertEqual(provider.search_around.call_args.args[2], "餐厅" if excluded else "咖啡厅")
 
     def test_multi_area_stage_checks_approval_before_any_provider_call(self) -> None:
         class RecordingProvider:

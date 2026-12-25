@@ -63,7 +63,7 @@ QQ shadow refusal to substitute Metro.
 Acceptance evidence: a 2-Metro + 1-Taxi regression completes without a metro
 station for the Taxi participant and records Taxi cost/distance in each area.
 
-### T3 — Real Taxi-only participant case (`planned`)
+### T3 — Real Taxi-only participant case (`done`)
 
 Freeze one consented real/sanitized case with 2-4 Metro riders and one Taxi
 rider whose origin has real coordinates but unusable metro access. Run:
@@ -73,10 +73,14 @@ chat -> extraction -> geocode/origin resolution -> L1 shortlist
      -> Amap Transit + Driving -> mixed fairness -> accepted area -> POI
 ```
 
-Required evidence: secret-free tool log, per-mode API counts, route timestamps,
-estimated-fare caveats, no silent mode switch, and no automatic QQ send.
+Acceptance evidence: the sanitized public-landmark case completed with a Taxi
+origin 1,455 m from its nearest station, live Top-3 Transit + Driving, explicit
+controlled Top-1 approval, and accepted-area POI. The accepted batch made 11
+successful Amap calls (1 geocode, 6 Transit, 3 Driving, 1 POI), retained route
+time and fare caveats, preserved Taxi mode, and never sent to QQ. See
+`docs/MIXED_MODE_LIVE_CALIBRATION_REPORT.md`.
 
-### T4 — TravelMode-50 (`planned`)
+### T4 — TravelMode-50 (`in progress`)
 
 Create a new dataset rather than rewriting Sim-1K:
 
@@ -88,6 +92,16 @@ Create a new dataset rather than rewriting Sim-1K:
 
 Score extraction, corrections, origin resolution, provider switching, mixed
 fairness, hard violations, and unnecessary Taxi assumptions.
+
+Generation acceptance is complete: the independent 50-case dataset has exact
+quotas, contextual Taxi counterexamples, evidence ownership and correction
+labels, provider/fairness expectations, split isolation, manifest hashes, and
+byte-identical regeneration. A fresh Luna Max test-split run is also complete:
+10/10 whole-case exact, 30/30 travel/provider exact, and zero unsupported or
+missed Taxi assumptions. The test split does not contain Metro-to-Taxi
+correction, and the current executor does not expose native token/cost/latency
+metadata. See `docs/TRAVELMODE_50_DATASET.md` and
+`docs/TRAVELMODE_50_LUNA_MAX_REPORT.md`.
 
 ### T5 — New baseline / Qwen / QQ (`planned`)
 
@@ -104,11 +118,11 @@ live case and TravelMode-50 pass.
   injected before it can draft a mixed recommendation.
 - Conditional Taxi is emitted by the fixture resolver; `last_resort` remains a
   contract/router capability without a fixture-language rule.
-- No new live Amap call was made for this change. The Driving adapter is covered
-  with deterministic payloads first.
+- The first real sanitized mixed case is complete. Raw reports stay under
+  ignored `runs/`; only secret-free normalized evidence is committed.
 
 ## Single next action
 
-Add one sanitized, explicitly consented mixed-mode real case with coordinates
-and run a throttled Amap Transit + Driving smoke calibration before building
-TravelMode-50.
+Run the frozen TravelMode-50 validation split through a fresh label-isolated
+Luna Max executor, capturing dispatch/completion timestamps and covering the
+Metro-to-Taxi correction category.
